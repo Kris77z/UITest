@@ -1,0 +1,26 @@
+{
+  "name": "ui-tests",
+  "version": "1.0.0",
+  "description": "Playwright + Testla Screenplay UI/UX tests",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test:full",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:full": "npx playwright test",
+    "test:axe": "npx playwright test --config playwright.config.ts --project=axe",
+    "test:visual": "npx playwright test --config playwright.config.ts --project=visual"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.57.0",
+    "@testla/screenplay-playwright": "^1.8.0",
+    "@types/node": "^24.10.2",
+    "dotenv": "^17.2.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

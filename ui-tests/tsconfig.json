@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "noEmit": true,
+    "types": ["node", "jest"],
+    "baseUrl": ".",
+    "paths": {
+      "@abilities/*": ["src/abilities/*"],
+      "@tasks/*": ["src/tasks/*"],
+      "@questions/*": ["src/questions/*"]
+    }
+  },
+  "include": ["src", "tests", "playwright.config.ts", ".cursorrules"]
+}
+
+
