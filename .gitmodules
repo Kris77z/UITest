@@ -1,0 +1,24 @@
+[submodule "reference_code/BrowserOS"]
+	path = reference_code/BrowserOS
+	url = https://github.com/browseros-ai/BrowserOS.git
+[submodule "reference_code/HyperAgent"]
+	path = reference_code/HyperAgent
+	url = https://github.com/hyperbrowserai/HyperAgent.git
+[submodule "reference_code/browser-use"]
+	path = reference_code/browser-use
+	url = https://github.com/browser-use/browser-use.git
+[submodule "reference_code/browser"]
+	path = reference_code/browser
+	url = https://github.com/lightpanda-io/browser.git
+[submodule "reference_code/chrome-devtools-mcp"]
+	path = reference_code/chrome-devtools-mcp
+	url = https://github.com/ChromeDevTools/chrome-devtools-mcp.git
+[submodule "reference_code/pinokio"]
+	path = reference_code/pinokio
+	url = https://github.com/pinokiocomputer/pinokio.git
+[submodule "reference_code/stagehand"]
+	path = reference_code/stagehand
+	url = https://github.com/browserbase/stagehand.git
+[submodule "reference_code/web-ui"]
+	path = reference_code/web-ui
+	url = https://github.com/browser-use/web-ui.git

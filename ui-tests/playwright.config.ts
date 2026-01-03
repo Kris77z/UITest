@@ -5,6 +5,8 @@ dotenv.config();
 
 const baseURL = process.env.BASE_URL || 'http://localhost:3000'; // TODO: 填入真实 baseURL
 
+const headless = process.env.HEADLESS !== 'false';
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -17,7 +19,7 @@ export default defineConfig({
   ],
   use: {
     baseURL,
-    headless: true,
+    headless,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -44,5 +46,4 @@ export default defineConfig({
     },
   ],
 });
-
 

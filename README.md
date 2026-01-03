@@ -4,6 +4,41 @@
 
 ## 🚀 快速开始
 
+### 0. 一键启动本地服务
+
+推荐使用交互式管理脚本：
+```bash
+./manage-services.command
+```
+
+```bash
+./start-all.command all
+```
+
+按需启动单个服务：
+```bash
+./start-all.command demo-app
+./start-all.command platform
+./start-all.command agent-service
+```
+
+默认端口：
+- demo-app: http://127.0.0.1:3002
+- platform: http://127.0.0.1:3003
+- agent-service: http://127.0.0.1:8000
+
+一键停止：
+```bash
+./stop-all.command all
+```
+
+按需停止单个服务：
+```bash
+./stop-all.command demo-app
+./stop-all.command platform
+./stop-all.command agent-service
+```
+
 ### 1. 安装依赖
 
 ```bash
@@ -75,4 +110,3 @@ TestUI/
 ## 📄 许可证
 
 ISC
-
