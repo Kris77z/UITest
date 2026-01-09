@@ -48,21 +48,16 @@ export function MarkdownView({ source, className }: MarkdownViewProps) {
                 source={source}
                 style={{
                     backgroundColor: "transparent",
-                    fontSize: "12px",
+                    fontSize: "13px",
                     lineHeight: "1.6",
+                    fontFamily: "var(--font-mono), monospace",
+                    color: "inherit",
                 }}
-                rehypeRewrite={(node, index, parent) => {
-                    // Remove anchor links from headings for cleaner display
-                    if (
-                        node.type === "element" &&
-                        node.tagName === "a" &&
-                        parent &&
-                        typeof parent === "object" &&
-                        "tagName" in parent &&
-                        /^h[1-6]$/.test(parent.tagName as string)
-                    ) {
-                        (parent as any).children = (parent as any).children.slice(1);
-                    }
+                wrapperElement={{
+                    "data-color-mode": resolvedTheme === "dark" ? "dark" : "light"
+                }}
+                components={{
+                    // Override default styles if needed, e.g. code blocks
                 }}
             />
         </div>

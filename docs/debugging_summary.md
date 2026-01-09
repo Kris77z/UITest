@@ -45,3 +45,46 @@ Create a `GeminiNativeWrapper` class that:
     - Gemini `response` -> LangChain `AIMessage` + `tool_calls`.
 
 **Estimate:** This requires writing ~50 lines of conversion code. Once implemented, the agent should function immediately without library errors.
+
+---
+
+## 9. 执行逻辑问题总结 (当前阻塞点 2026-01-09)
+
+### 现象
+尽管测试计划中生成了多个场景（如：登录、项目创建、实验室功能等），Agent 在执行时**仅完成了第一个场景（通常是登录）**后就停止了，并输出了最终报告。
+
+### 尝试方案
+我们尝试修改了 System Prompt (Guardrails)，明确要求：
+> "You must execute ALL scenarios... Do NOT stop after the first scenario."
+
+**结果**：依然无效。Agent 在登录成功跳转到 Dashboard 后，仍然判定任务已完成。
+
+### 根本原因分析
+1.  **Agent 的"短视"特性**：基于 LLM 的 Browser Agent 倾向于在完成一个明确的、高回报的动作（如登录成功、页面跳转）后，产生强烈的"任务完成"幻觉，从而忽略 Prompt 中后续的文本指令。
+2.  **架构局限性**：目前我们是将整个复杂的测试计划作为一个长文本 Prompt 一次性投喂给 Agent。这在 AI Agent 设计中属于**反模式**。对于多步骤、多阶段、状态跨度大的任务，依赖单次 Prompt 的约束力极其有限。
+3.  **状态干扰**：登录后的页面 DOM 结构完全改变，Agent 的上下文焦点被新页面吸引，丢失了对原始长计划的追踪。
+
+### 建议解决方案 (Refactoring Required)
+**不能继续依赖 Prompt 修复，必须重构后端执行逻辑。**
+
+我们需要从 **"单次执行 (Single Session)"** 转向 **"编排执行 (Orchestrated Execution)"**：
+1.  **解析计划**：后端 Python 服务不直接把 Plan 给 Agent，而是先解析 JSON，提取出 `scenarios` 列表。
+2.  **循环执行**：在后端代码中遍历 `scenarios`。
+    ```python
+    browser = Browser() # 保持浏览器实例（保持登录态）
+    results = []
+    
+    for scenario in plan['scenarios']:
+        # 每次只给 Agent 一个具体的场景任务
+        agent = Agent(task=scenario['steps'], browser=browser)
+        result = await agent.run()
+        results.append(result)
+    
+    # 最后汇总生成报告
+    generate_final_report(results)
+    ```
+3.  **优势**：
+    - **专注**：Agent 每次只关注一个任务，不会被干扰。
+    - **可控**：我们可以精确控制每个步骤的超时和重试。
+    - **稳定**：即使某个场景失败，也不会影响后续场景的执行（如果不是阻塞性的）。
+

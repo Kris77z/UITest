@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Copy, FileCode2, Loader2, RefreshCw, Terminal, Wand2, Play, MessageSquare, Sparkles, XCircle, Upload, Check } from "lucide-react";
+// Add imports
+import { CheckCircle2, Copy, FileCode2, Loader2, RefreshCw, Terminal, Wand2, Play, MessageSquare, Sparkles, XCircle, Upload, Check, AlertTriangle, Activity } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,8 +12,6 @@ import { Badge } from "@/components/ui/badge";
 import { Loader } from "@/components/ui/loader";
 import { Separator } from "@/components/ui/separator";
 import { MarkdownView } from "@/components/ui/markdown-view";
-
-// --- AUTHENTIC REPLICA COMPONENTS ---
 
 // 1. Preparation View Replica
 function PreviewPreparationView({
@@ -138,6 +137,67 @@ function PreviewPreparationView({
   )
 }
 
+// New Component: AI Analysis Dashboard
+function AIAnalysisDashboard({ analysis }: { analysis: any }) {
+  if (!analysis) return null;
+
+  const getComplexityColor = (level: string) => {
+    switch (level?.toLowerCase()) {
+      case "high": return "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 border-red-200 dark:border-red-800";
+      case "medium": return "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border-amber-200 dark:border-amber-800";
+      case "low": return "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border-green-200 dark:border-green-800";
+      default: return "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-400";
+    }
+  };
+
+  return (
+    <div className="space-y-4 animate-in fade-in duration-500">
+      {/* Header: Summary & Complexity */}
+      <div className="flex items-start justify-between gap-4">
+        <div className="text-sm text-foreground/90 leading-relaxed font-medium">
+          {analysis.summary}
+        </div>
+        <Badge variant="outline" className={`shrink-0 font-mono text-[10px] uppercase border px-2 py-0.5 h-6 capitalize ${getComplexityColor(analysis.complexity)}`}>
+          <Activity className="w-3 h-3 mr-1" />
+          {analysis.complexity} Complexity
+        </Badge>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Key Findings */}
+        <div className="space-y-2">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground flex items-center gap-1.5">
+            <Sparkles className="w-3 h-3" /> Key Findings
+          </div>
+          <div className="bg-white dark:bg-zinc-900/30 border rounded-md p-3 space-y-2">
+            {analysis.key_findings?.map((finding: string, i: number) => (
+              <div key={i} className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+                <CheckCircle2 className="w-3.5 h-3.5 text-green-500 mt-0.5 shrink-0" />
+                <span>{finding}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Risks */}
+        <div className="space-y-2">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground flex items-center gap-1.5">
+            <AlertTriangle className="w-3 h-3" /> Potential Risks
+          </div>
+          <div className="bg-red-50/50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-md p-3 space-y-2">
+            {analysis.risks?.map((risk: string, i: number) => (
+              <div key={i} className="flex items-start gap-2 text-xs text-zinc-700 dark:text-zinc-300">
+                <AlertTriangle className="w-3.5 h-3.5 text-red-500/80 mt-0.5 shrink-0" />
+                <span>{risk}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // 2. Strategy Card Replica
 function PreviewStrategyCard({
   plan,
@@ -188,9 +248,15 @@ function PreviewStrategyCard({
               </div>
             </div>
           ) : (
-            <div className="text-xs text-zinc-600 dark:text-zinc-400 font-mono leading-relaxed whitespace-pre-wrap animate-in fade-in duration-500">
-              {plan?.reasoning}
-            </div>
+            <>
+              {plan?.analysis ? (
+                <AIAnalysisDashboard analysis={plan.analysis} />
+              ) : (
+                <div className="text-xs text-zinc-600 dark:text-zinc-400 font-mono leading-relaxed whitespace-pre-wrap animate-in fade-in duration-500">
+                  {plan?.reasoning}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -198,13 +264,13 @@ function PreviewStrategyCard({
       {/* Test Plan Details */}
       {!isLoading && plan && !isAdjusting && (
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-700 space-y-4">
-          <div className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 p-4">
-            <div className="flex items-center gap-2 text-xs font-medium text-zinc-500 mb-3 select-none">
+          <div className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50">
+            <div className="h-9 flex items-center gap-2 px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800 select-none">
               <FileCode2 className="w-3.5 h-3.5" />
-              <span>tests/generated.spec.ts</span>
+              <span>test-plan.md</span>
             </div>
-            <div className="font-mono text-xs text-foreground/80 leading-relaxed whitespace-pre-wrap max-h-[300px] overflow-y-auto">
-              {plan.raw_plan}
+            <div className="p-4 max-h-[400px] overflow-y-auto">
+              <MarkdownView source={plan.raw_plan} />
             </div>
           </div>
 
@@ -299,8 +365,69 @@ function PreviewExecutionView({
 export default function FlowStylePreviewPage() {
   // --- MOCK DATA ---
   const mockPlan = {
+    analysis: {
+      summary: "识别到标准的登录页面结构。检测到两个核心输入框（邮箱/密码）和一个提交按钮。页面包含表单验证逻辑，但似乎缺少 CSRF 防护措施。",
+      complexity: "Medium",
+      key_findings: [
+        "发现标准的邮箱/密码输入组合",
+        "检测到客户端表单验证逻辑 (Zod)",
+        "Submit 按钮在加载状态下会禁用"
+      ],
+      risks: [
+        "未发现明显的 CSRF Token",
+        "网络超时处理逻辑可能缺失",
+        "错误提示信息可能不够语义化 (a11y)"
+      ]
+    },
     reasoning: "识别到登录页面，包含邮箱和密码输入框。\n已设计正常登录和异常边界测试用例。",
-    raw_plan: `# Test Plan\n1. Enter valid email\n2. Enter valid password\n3. Click login\n4. Verify redirection to dashboard`
+    raw_plan: `# 🧪 登录功能回归测试方案
+
+## 测试概要
+
+| 项目 | 值 |
+|------|----|
+| **目标页面** | \`/login\` |
+| **测试范围** | 表单验证、登录流程、错误处理 |
+| **预计耗时** | ~30 秒 |
+
+---
+
+## 测试场景
+
+### 场景 1: 正常登录
+
+| 步骤 | 动作 | 目标 / 输入 |
+|------|------|-------------|
+| 1 | 🌐 访问 | \`http://localhost:3002/\` |
+| 2 | ⌨️ 输入 | **邮箱**: \`test@example.com\` |
+| 3 | ⌨️ 输入 | **密码**: \`password123\` |
+| 4 | 🖱️ 点击 | **登录按钮** |
+| 5 | 👁️ 验证 | 跳转至 \`/dashboard\` |
+
+---
+
+### 场景 2: 空表单提交
+
+| 步骤 | 动作 | 预期结果 |
+|------|------|----------|
+| 1 | 🌐 访问 | \`/login\` |
+| 2 | 🖱️ 点击 | **登录按钮** (不填任何内容) |
+| 3 | 👁️ 验证 | 显示 \`[data-testid="error-message"]\` |
+
+---
+
+### 场景 3: 无效邮箱格式
+
+| 步骤 | 动作 | 输入 / 预期 |
+|------|------|-------------|
+| 1 | ⌨️ 输入 | **邮箱**: \`not-an-email\` |
+| 2 | 🖱️ 点击 | **登录按钮** |
+| 3 | 👁️ 验证 | 显示格式错误提示 |
+
+---
+
+> **注意**: 以上测试用例基于代码静态分析自动生成，可能需要根据实际业务逻辑调整。
+`
   };
 
   const mockLogsRunning = [
@@ -524,7 +651,176 @@ Timeout: 30000ms exceeded.
           </div>
         </section>
 
+        <Separator />
+
+        {/* STEP 4: SSE LIVE DEMO */}
+        <section className="space-y-6">
+          <div className="flex items-center gap-2">
+            <Badge variant="outline" className="h-6 w-6 rounded-full flex items-center justify-center p-0">4</Badge>
+            <h2 className="text-xl font-semibold">SSE Streaming Demo (Live)</h2>
+          </div>
+
+          <p className="text-sm text-muted-foreground">
+            点击下方按钮，实时体验 "Active Exploration → LLM 生成" 的流式反馈效果。
+            <br />
+            <span className="text-amber-600 dark:text-amber-400">⚠️ 需要先启动 agent-service (localhost:8000)</span>
+          </p>
+
+          <StreamingDemo />
+        </section>
+
       </div>
     </DashboardShell>
+  );
+}
+
+// SSE Streaming Demo Component
+function StreamingDemo() {
+  const [isStreaming, setIsStreaming] = React.useState(false);
+  const [logs, setLogs] = React.useState<{ timestamp: string, message: string }[]>([]);
+  const [result, setResult] = React.useState<any>(null);
+  const [error, setError] = React.useState<string | null>(null);
+  const logsEndRef = React.useRef<HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    logsEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  React.useEffect(() => {
+    scrollToBottom();
+  }, [logs]);
+
+  const handleStart = async () => {
+    setIsStreaming(true);
+    setLogs([]);
+    setResult(null);
+    setError(null);
+
+    try {
+      const response = await fetch("http://localhost:8000/api/generate-plan-stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target_url: "http://localhost:3002" }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const reader = response.body?.getReader();
+      if (!reader) throw new Error("No response body");
+
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+
+        for (const line of lines) {
+          if (line.startsWith("data: ")) {
+            try {
+              const event = JSON.parse(line.slice(6));
+              if (event.type === "status") {
+                setLogs((prev) => [...prev, { timestamp: event.timestamp, message: event.message }]);
+              } else if (event.type === "result") {
+                setResult(event.data);
+              } else if (event.type === "error") {
+                setError(event.message);
+              }
+            } catch (e) {
+              console.warn("Parse error:", line);
+            }
+          }
+        }
+      }
+    } catch (err: any) {
+      setError(err.message || "Connection failed");
+    } finally {
+      setIsStreaming(false);
+    }
+  };
+
+  return (
+    <div className="space-y-4 max-w-3xl">
+      <div className="flex gap-3">
+        <Button
+          onClick={handleStart}
+          disabled={isStreaming}
+          className="gap-2 h-8 text-xs"
+        >
+          {isStreaming ? (
+            <><Loader variant="circular" size="sm" className="w-3 h-3" /> 处理中...</>
+          ) : (
+            <><Sparkles className="w-3.5 h-3.5" /> 开始 SSE 流式生成</>
+          )}
+        </Button>
+        {logs.length > 0 && !isStreaming && (
+          <Button variant="outline" className="h-8 text-xs" onClick={() => { setLogs([]); setResult(null); setError(null); }}>
+            清空日志
+          </Button>
+        )}
+      </div>
+
+      {/* Log Viewer - Consistent Card Style */}
+      <div className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50">
+        <div className="h-9 flex items-center justify-between px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="flex items-center gap-2">
+            {isStreaming ? (
+              <>
+                <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
+                <Loader variant="loading-dots" text="处理中" size="sm" className="text-zinc-500" />
+              </>
+            ) : logs.length > 0 ? (
+              <>
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                <span className="text-foreground">处理完成</span>
+              </>
+            ) : (
+              <>
+                <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
+                <span>等待开始</span>
+              </>
+            )}
+          </div>
+          <span className="text-[10px] uppercase tracking-wide text-muted-foreground">Agent Output</span>
+        </div>
+        <div className="p-3 min-h-[150px] max-h-[250px] overflow-y-auto text-xs text-zinc-600 dark:text-zinc-400 font-mono leading-relaxed">
+          {logs.length === 0 && !error && (
+            <span className="text-muted-foreground">点击上方按钮开始...</span>
+          )}
+          {logs.map((log, i) => (
+            <div key={i} className="flex gap-2">
+              <span className="text-muted-foreground shrink-0">[{log.timestamp}]</span>
+              <span className="text-foreground">{log.message}</span>
+            </div>
+          ))}
+          {error && (
+            <div className="text-red-500 mt-2">❌ Error: {error}</div>
+          )}
+          {result && (
+            <div className="text-green-600 dark:text-green-400 mt-2">✅ 结果已接收 (查看下方)</div>
+          )}
+          <div ref={logsEndRef} />
+        </div>
+      </div>
+
+      {/* Result Preview */}
+      {result && (
+        <div className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 animate-in fade-in duration-500">
+          <div className="h-9 flex items-center gap-2 px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b">
+            <FileCode2 className="w-3.5 h-3.5" />
+            <span>生成的测试方案 (analysis.summary)</span>
+          </div>
+          <div className="p-4">
+            <AIAnalysisDashboard analysis={result.analysis} />
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

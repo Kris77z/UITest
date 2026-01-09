@@ -5,6 +5,7 @@ import uvicorn
 import asyncio
 import requests
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, SecretStr
 from typing import Optional, List, Dict, Any
@@ -62,8 +63,15 @@ class TestScenario(BaseModel):
     steps: List[str]
     expected: str # Changed to string to match simple output
 
+class AnalysisResult(BaseModel):
+    summary: str
+    complexity: str # High/Medium/Low
+    key_findings: List[str]
+    risks: List[str]
+
 class TestPlan(BaseModel):
-    reasoning: str
+    analysis: AnalysisResult
+    reasoning: Optional[str] = None # Keep for backward compatibility
     scenarios: List[TestScenario]
     raw_plan: str
 
@@ -97,6 +105,39 @@ class PlanPatchResponse(BaseModel):
 async def root():
     return {"status": "ok", "service": "agent-service"}
 
+
+@app.get("/api/git-changes")
+async def get_git_changes():
+    """
+    Detect local Git changes in the demo-app project.
+    This is a LOCAL-ONLY operation - no network required.
+    """
+    try:
+        from tools.git_tools import get_local_changes_impl
+        
+        # Determine target project path
+        project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        target_project = os.path.join(project_root, "demo-app")
+        
+        if not os.path.exists(target_project):
+            return {
+                "success": False,
+                "error": f"Target project not found: {target_project}"
+            }
+        
+        result = await get_local_changes_impl(target_project)
+        return result
+        
+    except Exception as e:
+        print(f"Git changes detection failed: {e}")
+        import traceback
+        traceback.print_exc()
+        return {
+            "success": False,
+            "error": str(e)
+        }
+
+
 @app.post("/api/generate-plan", response_model=TestPlan)
 async def generate_plan(request: PlanRequest):
     print("--------------------------------------------------")
@@ -104,49 +145,74 @@ async def generate_plan(request: PlanRequest):
     print(f"DEBUG: GEMINI_MODEL='{GEMINI_MODEL}'")
     print("--------------------------------------------------")
 
-    # Auto-load structured LLM index if not provided
+    # =========================================================================
+    # Active Exploration: Auto-scan project for UI context
+    # =========================================================================
+    if not request.code_context:
+        try:
+            from tools.codebase_indexer import (
+                scan_project_routes_impl,
+                scan_page_ui_elements_impl,
+                get_project_overview_impl,
+            )
+            import json as json_lib
+            
+            # Determine target project path
+            project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+            # Try demo-app first, can be made configurable later
+            target_project = os.path.join(project_root, "demo-app")
+            
+            if os.path.exists(target_project):
+                print("🔍 Active Exploration: Scanning project...")
+                
+                # Step 1: Get project overview
+                overview = await get_project_overview_impl(target_project)
+                tech_stack = overview.get("tech_stack", {})
+                print(f"   Framework: {tech_stack.get('framework', 'Unknown')}")
+                
+                # Step 2: Scan routes
+                routes_result = await scan_project_routes_impl(target_project)
+                routes = routes_result.get("routes", [])
+                pages = [r for r in routes if r["type"] == "page"]
+                print(f"   Found {len(pages)} pages")
+                
+                # Step 3: Extract UI elements from each page
+                ui_surface_map = {}
+                for page in pages:
+                    elements = await scan_page_ui_elements_impl(page["file_path"])
+                    route = page["route"]
+                    ui_surface_map[route] = {
+                        "testids": [e["value"] for e in elements.get("elements", {}).get("testids", [])],
+                        "components": list(set(e["component"] for e in elements.get("elements", {}).get("components", [])))
+                    }
+                    print(f"   {route}: {len(ui_surface_map[route]['testids'])} testids")
+                
+                # Compose UI Surface Map context
+                context = {
+                    "project": {"tech_stack": tech_stack},
+                    "routes": [{"route": r["route"], "type": r["type"]} for r in routes],
+                    "ui_surface_map": ui_surface_map
+                }
+                
+                request.code_context = f"UI_SURFACE_MAP (Auto-Generated)\n```json\n{json_lib.dumps(context, ensure_ascii=False, indent=2)}\n```"
+                print("✅ Active Exploration complete. UI Surface Map generated.")
+            else:
+                print(f"Target project not found: {target_project}")
+                
+        except Exception as e:
+            print(f"Warning: Active Exploration failed: {e}")
+            import traceback
+            traceback.print_exc()
+    
+    # Fallback: Try legacy LLM index if Active Exploration didn't provide context
     if not request.code_context:
         try:
             index_json = build_llm_index_json()
             if index_json and index_json != "{}":
                 request.code_context = f"LLM_INDEX\n{index_json}"
-                print("Loaded LLM index for context.")
+                print("Loaded legacy LLM index for context.")
         except Exception as e:
             print(f"Warning: Failed to load LLM index: {e}")
-
-    # Fallback to local source code snippets if index is unavailable
-    if not request.code_context:
-        try:
-            project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-            demo_app_path = os.path.join(project_root, "demo-app", "src", "app")
-
-            code_snippets = []
-            files_to_read = [
-                "page.tsx",
-                "layout.tsx",
-                "login/page.tsx",
-                "dashboard/page.tsx",
-                "components/ui/button.tsx",
-                "components/ui/input.tsx",
-            ]
-
-            for file_name in files_to_read:
-                file_path = os.path.join(demo_app_path, file_name)
-                if os.path.exists(file_path):
-                    with open(file_path, "r", encoding="utf-8") as f:
-                        content = f.read()
-                        if len(content) > 5000:
-                            content = content[:5000] + "...(truncated)"
-                        code_snippets.append(f"--- {file_name} ---\n{content}\n")
-
-            if code_snippets:
-                request.code_context = "\n".join(code_snippets)
-                print(f"Loaded {len(code_snippets)} source files for context.")
-            else:
-                print("No source files found in expected locations.")
-
-        except Exception as e:
-            print(f"Warning: Failed to read local source code: {e}")
 
     # Use Custom Gemini LLM if configured, otherwise fallback to OpenAI
     if os.getenv("GEMINI_BASE_URL") and os.getenv("GEMINI_MODEL"): 
@@ -167,11 +233,16 @@ async def generate_plan(request: PlanRequest):
     system_prompt = """
     You are an expert QA Automation Engineer acting as an autonomous agent.
     Your goal is to analyze a web application based on provided source code context AND user description, then generate a comprehensive regression test plan.
-    Respond in Simplified Chinese for reasoning and raw_plan.
+    Respond in Simplified Chinese for specific content fields.
 
     You must output a JSON object with the following structure:
     {
-        "reasoning": "Brief analysis of the application logic and why you chose these tests. (Max 3 sentences)",
+        "analysis": {
+            "summary": "Brief summary of the application logic and test scope (1-2 sentences)",
+            "complexity": "High" | "Medium" | "Low",
+            "key_findings": ["Finding 1", "Finding 2"],
+            "risks": ["Risk 1", "Risk 2"]
+        },
         "scenarios": [
             {
                 "name": "Scenario Name",
@@ -221,11 +292,224 @@ async def generate_plan(request: PlanRequest):
             if isinstance(scenario.get("expected"), list):
                 scenario["expected"] = "; ".join(scenario["expected"])
 
+        # Backward compatibility for 'reasoning'
+        if "reasoning" not in plan_data and "analysis" in plan_data:
+            plan_data["reasoning"] = plan_data["analysis"].get("summary", "")
+
         return TestPlan(**plan_data)
 
     except Exception as e:
         print(f"Error generating plan: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# =============================================================================
+# Streaming Version: /api/generate-plan-stream (SSE)
+# =============================================================================
+
+@app.post("/api/generate-plan-stream")
+async def generate_plan_stream(request: PlanRequest):
+    """
+    SSE endpoint for streaming plan generation with real-time progress updates.
+    Returns Server-Sent Events in the format:
+        data: {"type": "status", "message": "..."}\n\n
+        data: {"type": "result", "data": {...}}\n\n
+    """
+    import json as json_lib
+    from datetime import datetime
+    
+    async def event_stream():
+        def emit(event_type: str, message: str = None, data: dict = None):
+            timestamp = datetime.now().strftime("%H:%M:%S")
+            if event_type == "status":
+                payload = {"type": "status", "timestamp": timestamp, "message": message}
+            elif event_type == "error":
+                payload = {"type": "error", "timestamp": timestamp, "message": message}
+            elif event_type == "result":
+                payload = {"type": "result", "timestamp": timestamp, "data": data}
+            else:
+                payload = {"type": event_type, "timestamp": timestamp, "message": message}
+            return f"data: {json_lib.dumps(payload, ensure_ascii=False)}\n\n"
+
+        try:
+            # =========================================================================
+            # Active Exploration: Auto-scan project for UI context (with streaming)
+            # =========================================================================
+            code_context = request.code_context
+            
+            if not code_context:
+                try:
+                    from tools.codebase_indexer import (
+                        scan_project_routes_impl,
+                        scan_page_ui_elements_impl,
+                        get_project_overview_impl,
+                    )
+                    
+                    project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+                    target_project = os.path.join(project_root, "demo-app")
+                    
+                    if os.path.exists(target_project):
+                        yield emit("status", "🔍 启动 Active Exploration...")
+                        await asyncio.sleep(0.1)  # Allow event to flush
+                        
+                        # Step 1: Get project overview
+                        overview = await get_project_overview_impl(target_project)
+                        tech_stack = overview.get("tech_stack", {})
+                        framework = tech_stack.get('framework', 'Unknown')
+                        language = tech_stack.get('language', '')
+                        yield emit("status", f"✅ 检测到框架: {framework} + {language}")
+                        await asyncio.sleep(0.1)
+                        
+                        # Step 2: Scan routes
+                        yield emit("status", "🗺️  扫描路由中...")
+                        await asyncio.sleep(0.1)
+                        routes_result = await scan_project_routes_impl(target_project)
+                        routes = routes_result.get("routes", [])
+                        pages = [r for r in routes if r["type"] == "page"]
+                        route_list = ", ".join([r["route"] for r in pages])
+                        yield emit("status", f"✅ 发现 {len(pages)} 个页面: {route_list}")
+                        await asyncio.sleep(0.1)
+                        
+                        # Step 3: Extract UI elements from each page
+                        ui_surface_map = {}
+                        for page in pages:
+                            route = page["route"]
+                            yield emit("status", f"🔎 提取 {route} 页面 UI 元素...")
+                            await asyncio.sleep(0.05)
+                            elements = await scan_page_ui_elements_impl(page["file_path"])
+                            ui_surface_map[route] = {
+                                "testids": [e["value"] for e in elements.get("elements", {}).get("testids", [])],
+                                "components": list(set(e["component"] for e in elements.get("elements", {}).get("components", [])))
+                            }
+                            testid_count = len(ui_surface_map[route]['testids'])
+                            yield emit("status", f"✅ {route}: {testid_count} 个 data-testid")
+                            await asyncio.sleep(0.05)
+                        
+                        # Compose UI Surface Map context
+                        context = {
+                            "project": {"tech_stack": tech_stack},
+                            "routes": [{"route": r["route"], "type": r["type"]} for r in routes],
+                            "ui_surface_map": ui_surface_map
+                        }
+                        
+                        code_context = f"UI_SURFACE_MAP (Auto-Generated)\n```json\n{json_lib.dumps(context, ensure_ascii=False, indent=2)}\n```"
+                        yield emit("status", "✅ UI Surface Map 生成完成")
+                        await asyncio.sleep(0.1)
+                    else:
+                        yield emit("status", f"⚠️ 目标项目未找到: {target_project}")
+                        
+                except Exception as e:
+                    yield emit("status", f"⚠️ Active Exploration 失败: {str(e)}")
+            
+            # Fallback: Legacy LLM index
+            if not code_context:
+                try:
+                    yield emit("status", "📚 尝试加载 LLM 索引...")
+                    index_json = build_llm_index_json()
+                    if index_json and index_json != "{}":
+                        code_context = f"LLM_INDEX\n{index_json}"
+                        yield emit("status", "✅ LLM 索引加载成功")
+                except Exception as e:
+                    yield emit("status", f"⚠️ LLM 索引加载失败: {str(e)}")
+
+            # =========================================================================
+            # LLM Call
+            # =========================================================================
+            yield emit("status", "🤖 调用 LLM 生成测试方案...")
+            await asyncio.sleep(0.1)
+            
+            # Select LLM
+            if os.getenv("GEMINI_BASE_URL") and os.getenv("GEMINI_MODEL"):
+                llm = CustomGeminiLLM(
+                    model_name=GEMINI_MODEL,
+                    api_key=GEMINI_API_KEY,
+                    base_url=GEMINI_BASE_URL,
+                    temperature=0.2
+                )
+            else:
+                llm = ChatOpenAI(model="gpt-4", temperature=0.2)
+            
+            system_prompt = """
+            You are an expert QA Automation Engineer acting as an autonomous agent.
+            Your goal is to analyze a web application based on provided source code context AND user description, then generate a comprehensive regression test plan.
+            Respond in Simplified Chinese for specific content fields.
+
+            You must output a JSON object with the following structure:
+            {
+                "analysis": {
+                    "summary": "Brief summary of the application logic and test scope (1-2 sentences)",
+                    "complexity": "High" | "Medium" | "Low",
+                    "key_findings": ["Finding 1", "Finding 2"],
+                    "risks": ["Risk 1", "Risk 2"]
+                },
+                "scenarios": [
+                    {
+                        "name": "Scenario Name",
+                        "steps": ["Step 1", "Step 2", ...],
+                        "expected": "Expected result description"
+                    }
+                ],
+                "raw_plan": "A markdown formatted detailed test plan representation."
+            }
+            
+            Important:
+            - Adapt the test steps to the provided source code (e.g. use specific data-testids if seen in code).
+            - If source code is provided, REASON about the logic (e.g. 'I see a validation check for email format in page.tsx, so I will test invalid emails').
+            """
+
+            user_prompt = f"Target URL: {request.target_url}\n"
+            if request.previous_plan:
+                user_prompt += f"Previous Plan (for refinement): {request.previous_plan}\n"
+            if request.user_feedback:
+                user_prompt += f"User Feedback: {request.user_feedback}\n"
+            if code_context:
+                user_prompt += f"\nSource Code Context:\n{code_context}\n"
+
+            response = await llm.ainvoke([
+                SystemMessage(content=system_prompt),
+                HumanMessage(content=user_prompt)
+            ])
+            
+            yield emit("status", "✅ LLM 响应完成")
+            await asyncio.sleep(0.1)
+            
+            content = response.content
+            # Extract JSON if wrapped in markdown code blocks
+            if "```json" in content:
+                content = content.split("```json")[1].split("```")[0].strip()
+            elif "```" in content:
+                content = content.split("```")[1].split("```")[0].strip()
+            
+            plan_data = json_lib.loads(content)
+            
+            # Ensure 'expected' is a string in scenarios
+            for scenario in plan_data.get("scenarios", []):
+                if isinstance(scenario.get("expected"), list):
+                    scenario["expected"] = "; ".join(scenario["expected"])
+
+            # Backward compatibility for 'reasoning'
+            if "reasoning" not in plan_data and "analysis" in plan_data:
+                plan_data["reasoning"] = plan_data["analysis"].get("summary", "")
+            
+            yield emit("status", "📊 测试方案生成完成")
+            await asyncio.sleep(0.1)
+            
+            # Final result
+            yield emit("result", data=plan_data)
+
+        except Exception as e:
+            yield emit("error", message=str(e))
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",  # Disable nginx buffering
+        }
+    )
+
 
 @app.post("/api/generate-plan-dsl", response_model=PlanDsl)
 async def generate_plan_dsl(request: PlanDslRequest):
@@ -648,13 +932,14 @@ async def run_agent(websocket: WebSocket):
         
         guardrail = (
             "Rules:\n"
-            "1) Execute only the single scenario described in the user task; do not expand into multiple scenarios.\n"
-            "2) After you verify the required assertion, stop and report success/failure.\n"
-            "3) If the form is loading or the submit button is disabled, do NOT re-type or re-click; wait until idle.\n"
-            "4) Final output must be in Simplified Chinese and Markdown, using this template:\n"
+            "1) You must execute ALL scenarios listed in the user task sequentially. Do NOT stop after the first scenario.\n"
+            "2) For each scenario, perform the steps and verify the assertion.\n"
+            "3) If a scenario fails, log the failure but continue to the next scenario if possible.\n"
+            "4) If the form is loading or the submit button is disabled, do NOT re-type or re-click; wait until idle.\n"
+            "5) Final output must be in Simplified Chinese and Markdown, using this template:\n"
             "   # 最终结论\n"
             "   - 结论状态: PASS/FAIL\n"
-            "   - 场景范围: <简述>\n"
+            "   - 场景范围: <已执行的场景列表>\n"
             "   - 关键发现: <要点列表>\n"
             "   - 风险与影响: <要点列表>\n"
             "   - 建议补测: <要点列表>\n"

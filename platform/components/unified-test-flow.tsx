@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { CheckCircle2, Play, FileCode2, Terminal, XCircle, Sparkles, RefreshCw, MessageSquare, Copy, Check, Upload } from "lucide-react";
+import { CheckCircle2, Play, FileCode2, Terminal, XCircle, Sparkles, RefreshCw, MessageSquare, Copy, Check, Upload, AlertTriangle, Activity, GitBranch, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
@@ -18,11 +18,16 @@ import {
     AnimatePresence
 } from "framer-motion";
 
-// Import WebPreview components
-// WebPreview is intentionally hidden for now; keep imports removed.
-
 // --- TYPES ---
+interface AnalysisResult {
+    summary: string;
+    complexity: string;
+    key_findings: string[];
+    risks: string[];
+}
+
 interface TestPlan {
+    analysis?: AnalysisResult;
     reasoning: string;
     scenarios: { name: string; steps: string[]; expected: string }[];
     raw_plan: string;
@@ -33,41 +38,157 @@ interface ServiceStatus {
     demoApp?: { ok?: boolean; url?: string; configured?: boolean };
 }
 
-interface ChangeDoc {
-    dir: string;
-    files: string[];
-    name?: string;
-    content?: string;
+interface GitChangeInfo {
+    success: boolean;
+    summary?: string;
+    affected_routes?: string[];
+    changes?: {
+        modified: string[];
+        added: string[];
+        untracked: string[];
+    };
     error?: string;
 }
 
-interface RunHistoryItem {
-    runId: string;
-    createdAt?: string;
-    changeDocName?: string;
-    targetUrl?: string;
-    status: "PASS" | "FAIL" | "UNKNOWN";
-    preview?: string;
-}
-
-interface RunDetail {
-    meta: { changeDocName?: string; targetUrl?: string; createdAt?: string };
-    result: string;
-}
-
 // --- COMPONENTS ---
+
+// AI Analysis Dashboard Component
+function AIAnalysisDashboard({ analysis }: { analysis: AnalysisResult }) {
+    const getComplexityColor = (level: string) => {
+        switch (level?.toLowerCase()) {
+            case "high": return "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 border-red-200 dark:border-red-800";
+            case "medium": return "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border-amber-200 dark:border-amber-800";
+            case "low": return "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border-green-200 dark:border-green-800";
+            default: return "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-400";
+        }
+    };
+
+    return (
+        <div className="space-y-4 animate-in fade-in duration-500">
+            <div className="flex items-start justify-between gap-4">
+                <div className="text-sm text-foreground/90 leading-relaxed font-medium">
+                    {analysis.summary}
+                </div>
+                <span className={`shrink-0 font-mono text-[10px] uppercase border px-2 py-0.5 h-6 rounded-md flex items-center capitalize ${getComplexityColor(analysis.complexity)}`}>
+                    <Activity className="w-3 h-3 mr-1" />
+                    {analysis.complexity} Complexity
+                </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                    <div className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground flex items-center gap-1.5">
+                        <Sparkles className="w-3 h-3" /> Key Findings
+                    </div>
+                    <div className="bg-white dark:bg-zinc-900/30 border rounded-md p-3 space-y-2">
+                        {analysis.key_findings?.map((finding, i) => (
+                            <div key={i} className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-green-500 mt-0.5 shrink-0" />
+                                <span>{finding}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="space-y-2">
+                    <div className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground flex items-center gap-1.5">
+                        <AlertTriangle className="w-3 h-3" /> Potential Risks
+                    </div>
+                    <div className="bg-red-50/50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-md p-3 space-y-2">
+                        {analysis.risks?.map((risk, i) => (
+                            <div key={i} className="flex items-start gap-2 text-xs text-zinc-700 dark:text-zinc-300">
+                                <AlertTriangle className="w-3.5 h-3.5 text-red-500/80 mt-0.5 shrink-0" />
+                                <span>{risk}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+// Git Changes Display Component
+function GitChangesCard({ gitInfo, isLoading }: { gitInfo: GitChangeInfo | null; isLoading: boolean }) {
+    if (isLoading) {
+        return (
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Loader variant="circular" size="sm" className="w-3 h-3" />
+                <span>检测 Git 变更中...</span>
+            </div>
+        );
+    }
+
+    if (!gitInfo?.success) {
+        return (
+            <div className="text-xs text-muted-foreground">
+                {gitInfo?.error || "无法检测 Git 变更"}
+            </div>
+        );
+    }
+
+    const totalChanges = (gitInfo.changes?.modified?.length || 0) +
+        (gitInfo.changes?.added?.length || 0) +
+        (gitInfo.changes?.untracked?.length || 0);
+
+    if (totalChanges === 0) {
+        return (
+            <div className="text-xs text-muted-foreground">
+                ✅ 无本地变更
+            </div>
+        );
+    }
+
+    return (
+        <div className="space-y-2">
+            <div className="text-xs text-foreground font-medium">
+                📊 {gitInfo.summary}
+            </div>
+            {gitInfo.affected_routes && gitInfo.affected_routes.length > 0 && (
+                <div className="flex items-center gap-2 text-xs">
+                    <span className="text-muted-foreground">🎯 受影响路由:</span>
+                    <div className="flex gap-1.5 flex-wrap">
+                        {gitInfo.affected_routes.map((route) => (
+                            <span key={route} className="px-1.5 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded text-[10px] font-mono">
+                                {route}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            )}
+            <div className="flex gap-3 text-[11px] text-muted-foreground">
+                {(gitInfo.changes?.modified?.length || 0) > 0 && (
+                    <span>📝 {gitInfo.changes!.modified.length} modified</span>
+                )}
+                {(gitInfo.changes?.untracked?.length || 0) > 0 && (
+                    <span>✨ {gitInfo.changes!.untracked.length} new</span>
+                )}
+            </div>
+        </div>
+    );
+}
+
+// Streaming Message Type
+interface StreamingMessage {
+    type: "status" | "result" | "error";
+    timestamp?: string;
+    message?: string;
+    data?: any;
+}
 
 // 1. Strategy Card (AI 生成的测试方案 + 调整输入框)
 function StrategyCard({
     plan,
     isLoading,
     isAdjusting,
+    streamingMessages,
     onExecute,
     onAdjust
 }: {
     plan: TestPlan | null;
     isLoading: boolean;
     isAdjusting: boolean;
+    streamingMessages: StreamingMessage[];
     onExecute: () => void;
     onAdjust: (feedback: string) => void;
 }) {
@@ -82,10 +203,12 @@ function StrategyCard({
         }
     };
 
+    // Get status messages for display
+    const statusMessages = streamingMessages.filter(m => m.type === "status");
+
     return (
         <div className="w-full max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-4">
-
-            {/* 0. Previous Plan (Collapsed during adjust) */}
+            {/* Previous Plan (Collapsed during adjust) */}
             {isAdjusting && plan && (
                 <details className="border rounded-lg bg-zinc-50 dark:bg-zinc-900/50 p-3 text-xs">
                     <summary className="cursor-pointer text-muted-foreground">
@@ -97,9 +220,8 @@ function StrategyCard({
                 </details>
             )}
 
-            {/* 1. Reasoning / Analysis Panel (Seamless Transition) */}
+            {/* Reasoning / Analysis Panel */}
             <div className="my-2 border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 transition-all duration-300">
-                {/* Header */}
                 <div className="w-full h-9 flex items-center justify-between px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
                     <div className="flex items-center gap-2">
                         {isLoading ? (
@@ -121,54 +243,68 @@ function StrategyCard({
                     </div>
                 </div>
 
-                {/* Content */}
                 <div className="px-3 py-3 min-h-[100px]">
                     {isLoading ? (
                         <div className="text-xs text-zinc-600 dark:text-zinc-400 font-mono leading-relaxed space-y-2 animate-in fade-in duration-300">
-                            <div className="flex items-center gap-3">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
-                                <span>扫描项目结构...</span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
-                                <span>识别页面组件...</span>
-                            </div>
-                            <div className="flex items-center gap-3 text-zinc-800 dark:text-zinc-200 font-medium">
-                                <div className="w-3.5 h-3.5 flex items-center justify-center">
-                                    <Loader variant="circular" size="sm" className="w-3 h-3 border-zinc-500 border-t-transparent" />
+                            {statusMessages.length > 0 ? (
+                                // Show real streaming messages
+                                statusMessages.map((msg, idx) => {
+                                    const isLast = idx === statusMessages.length - 1;
+                                    return (
+                                        <div key={idx} className={`flex items-center gap-3 ${isLast ? 'text-zinc-800 dark:text-zinc-200 font-medium' : ''}`}>
+                                            {isLast ? (
+                                                <div className="w-3.5 h-3.5 flex items-center justify-center">
+                                                    <Loader variant="circular" size="sm" className="w-3 h-3 border-zinc-500 border-t-transparent" />
+                                                </div>
+                                            ) : (
+                                                <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                                            )}
+                                            <span>{msg.message}</span>
+                                            {msg.timestamp && (
+                                                <span className="text-[10px] text-muted-foreground/50 ml-auto">{msg.timestamp}</span>
+                                            )}
+                                        </div>
+                                    );
+                                })
+                            ) : (
+                                // Fallback static loading
+                                <div className="flex items-center gap-3 text-zinc-800 dark:text-zinc-200 font-medium">
+                                    <div className="w-3.5 h-3.5 flex items-center justify-center">
+                                        <Loader variant="circular" size="sm" className="w-3 h-3 border-zinc-500 border-t-transparent" />
+                                    </div>
+                                    <span>正在连接 AI 服务...</span>
                                 </div>
-                                <span>分析交互逻辑...</span>
-                            </div>
-                            <div className="flex items-center gap-3 text-muted-foreground/40">
-                                <div className="w-3.5 h-3.5 flex items-center justify-center">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800" />
-                                </div>
-                                <span>生成测试方案...</span>
-                            </div>
+                            )}
                         </div>
                     ) : (
-                        <div className="text-xs text-zinc-600 dark:text-zinc-400 font-mono leading-relaxed whitespace-pre-wrap animate-in fade-in duration-500">
-                            {plan?.reasoning || "分析完成，未生成具体原因。"}
-                        </div>
+                        <>
+                            {plan?.analysis ? (
+                                <AIAnalysisDashboard analysis={plan.analysis} />
+                            ) : (
+                                <div className="text-xs text-zinc-600 dark:text-zinc-400 font-mono leading-relaxed whitespace-pre-wrap animate-in fade-in duration-500">
+                                    {plan?.reasoning || "分析完成，未生成具体原因。"}
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
             </div>
 
-            {/* 2. Test Plan Details (Only visible when ready) */}
+            {/* Test Plan Details */}
             {!isLoading && plan && !isAdjusting && (
                 <div className="animate-in fade-in slide-in-from-bottom-2 duration-700 space-y-4">
-                    <div className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 p-4">
-                        <div className="flex items-center gap-2 text-xs font-medium text-zinc-500 mb-3 select-none">
+                    <div className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50">
+                        <div className="h-9 flex items-center gap-2 px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800 select-none">
                             <FileCode2 className="w-3.5 h-3.5" />
-                            <span>tests/generated.spec.ts</span>
+                            <span>test-plan.md</span>
                         </div>
-                        <div className="font-mono text-xs text-foreground/80 leading-relaxed whitespace-pre-wrap max-h-[300px] overflow-y-auto">
-                            {plan.raw_plan}
+                        <div className="p-4 max-h-[400px] overflow-y-auto">
+                            <MarkdownView source={plan.raw_plan} />
                         </div>
                     </div>
 
                     {/* Feedback Input */}
-                    {showFeedbackInput ? (
+                    {showFeedbackInput && (
                         <div className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 animate-in fade-in">
                             <div className="flex items-center gap-2 px-3 py-1.5 bg-muted/40 border-b text-xs font-medium text-muted-foreground select-none">
                                 <MessageSquare className="w-3 h-3" />
@@ -198,7 +334,7 @@ function StrategyCard({
                                 </div>
                             </div>
                         </div>
-                    ) : null}
+                    )}
 
                     {/* Actions */}
                     <div className="flex gap-3">
@@ -228,14 +364,12 @@ function StrategyCard({
 function ExecutionView({
     plan,
     targetUrl,
-    changeDocName,
     onRetry,
     onBack,
     onComplete
 }: {
     plan: TestPlan | null;
     targetUrl: string;
-    changeDocName?: string;
     onRetry: () => void;
     onBack: () => void;
     onComplete: () => void;
@@ -247,33 +381,35 @@ function ExecutionView({
     const [wsError, setWsError] = useState<string | null>(null);
     const [wsCloseInfo, setWsCloseInfo] = useState<string | null>(null);
     const [stoppedByUser, setStoppedByUser] = useState(false);
-    const [archiveStatus, setArchiveStatus] = useState<"idle" | "saving" | "saved" | "failed">("idle");
+    const [logSaved, setLogSaved] = useState(false);
     const logContainerRef = useRef<HTMLDivElement>(null);
     const wsRef = useRef<WebSocket | null>(null);
     const startedRef = useRef(false);
     const retryRef = useRef({ count: 0, timer: null as ReturnType<typeof setTimeout> | null });
     const isDoneRef = useRef(false);
-    const archivedRef = useRef(false);
-    // WebPreview hidden; console logs still used below.
 
     const connectWebSocket = () => {
         setWsError(null);
         setWsCloseInfo(null);
-        // Connect to Python Agent Service WebSocket
         const ws = new WebSocket('ws://localhost:8000/ws/run');
         wsRef.current = ws;
 
-        setLines(['$ Initializing AI Agent...', '']);
+        // Show connecting state on first attempt, connecting message on retry
+        if (retryRef.current.count === 0) {
+            setLines(['$ Initializing AI Agent...', '']);
+        } else {
+            setLines(prev => [...prev, `$ Reconnecting... (attempt ${retryRef.current.count + 1})`]);
+        }
 
         ws.onopen = () => {
             retryRef.current.count = 0;
             setWsError(null);
-            // Construct task from the plan
+            setLines(prev => [...prev, '$ Connected to Agent Service', '']);
+
             const taskDescription = plan
                 ? `Test the web app at ${targetUrl}. Follow this test plan:\n${plan.raw_plan}\nReport any bugs found or confirm success.`
                 : `Test the web app at ${targetUrl}. Perform a sanity check.`;
 
-            // Send configuration
             ws.send(JSON.stringify({
                 task: taskDescription,
                 max_steps: 30
@@ -288,9 +424,7 @@ function ExecutionView({
                     setLines(prev => [...prev, `> ${msg.message}`]);
                 }
                 else if (msg.type === 'step') {
-                    // Agent performed a step
-                    const { step, url, title, action, thought, screenshot } = msg.data;
-
+                    const { step, action } = msg.data;
                     const stepLog = `Step ${step}: ${action || 'Thinking...'}`;
                     setLines(prev => [...prev, stepLog]);
                 }
@@ -300,14 +434,8 @@ function ExecutionView({
                     const rawResult = String(msg.data.final_result || "");
                     setFinalResult(rawResult);
                     const normalized = rawResult.toLowerCase();
-                    const hasPass =
-                        normalized.includes("结论状态: pass") || normalized.includes("结论状态：pass") ||
-                        normalized.includes("结论状态: ✅ pass") || normalized.includes("结论状态：✅ pass") ||
-                        normalized.includes("pass");
-                    const hasFail =
-                        normalized.includes("结论状态: fail") || normalized.includes("结论状态：fail") ||
-                        normalized.includes("结论状态: ❌ fail") || normalized.includes("结论状态：❌ fail") ||
-                        normalized.includes("fail");
+                    const hasPass = normalized.includes("pass");
+                    const hasFail = normalized.includes("fail");
                     const fallbackSuccess = Boolean(msg.data.success);
                     const success = hasPass ? true : hasFail ? false : fallbackSuccess;
                     setTestStatus(success ? 'passed' : 'failed');
@@ -327,21 +455,29 @@ function ExecutionView({
             }
         };
 
-        ws.onerror = (e) => {
-            console.error("WebSocket error", e);
+        ws.onerror = () => {
             if (isDoneRef.current) return;
-            setWsError("无法连接 Agent Service（ws://localhost:8000）");
-            setLines(prev => [...prev, 'Error: Could not connect to Agent Service (ws://localhost:8000).']);
+            // Don't show error immediately - let onclose handle retry
+            // Only show error if we've exhausted all retries
+            console.warn('WebSocket error, will retry...');
         };
 
         ws.onclose = (event) => {
-            setWsCloseInfo(`WebSocket closed: code=${event.code} reason=${event.reason || "none"}`);
+            setWsCloseInfo(`WebSocket closed: code=${event.code}`);
             if (isDoneRef.current) return;
             if (event.code === 1005) return;
             if (stoppedByUser) return;
-            if (retryRef.current.count >= 2) return;
+
+            // Max 3 retries (0, 1, 2)
+            if (retryRef.current.count >= 3) {
+                // Show error only after all retries failed
+                setWsError("无法连接 Agent Service（ws://localhost:8000），请确保服务已启动");
+                setLines(prev => [...prev, '', '❌ Failed to connect after multiple attempts.']);
+                return;
+            }
+
             retryRef.current.count += 1;
-            const delay = retryRef.current.count === 1 ? 2000 : 5000;
+            const delay = retryRef.current.count === 1 ? 1000 : retryRef.current.count === 2 ? 2000 : 3000;
             retryRef.current.timer = setTimeout(() => {
                 connectWebSocket();
             }, delay);
@@ -359,33 +495,34 @@ function ExecutionView({
                 if (current && (current.readyState === WebSocket.OPEN || current.readyState === WebSocket.CONNECTING)) {
                     current.close();
                 }
-            } catch {
-                // ignore
-            }
+            } catch { /* ignore */ }
             if (retryRef.current.timer) {
                 clearTimeout(retryRef.current.timer);
-                retryRef.current.timer = null;
             }
         };
-    }, []); // Run once on mount
+    }, []);
+
+    // Optional: Save execution log
+    useEffect(() => {
+        if (!isDone || logSaved) return;
+
+        // Simple log save - just to console for now
+        // Can be extended to call an API endpoint if needed
+        console.log("[Execution Log]", {
+            timestamp: new Date().toISOString(),
+            targetUrl,
+            status: testStatus,
+            lines: lines.length,
+            hasResult: !!finalResult
+        });
+        setLogSaved(true);
+    }, [isDone, logSaved, targetUrl, testStatus, lines, finalResult]);
 
     useEffect(() => {
-        if (!isDone || !finalResult || archivedRef.current) return;
-        archivedRef.current = true;
-        setArchiveStatus("saving");
-        fetch("/api/archive-result", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                finalResult,
-                changeDocName,
-                targetUrl,
-            }),
-        })
-            .then((res) => res.ok ? res.json() : Promise.reject(new Error("archive failed")))
-            .then(() => setArchiveStatus("saved"))
-            .catch(() => setArchiveStatus("failed"));
-    }, [isDone, finalResult, changeDocName, targetUrl]);
+        if (logContainerRef.current) {
+            logContainerRef.current.scrollTop = logContainerRef.current.scrollHeight;
+        }
+    }, [lines]);
 
     const handleStopExecution = () => {
         setStoppedByUser(true);
@@ -399,19 +536,40 @@ function ExecutionView({
         }
     };
 
+    // Collapsible state for Agent Output after completion
+    const [isOutputCollapsed, setIsOutputCollapsed] = useState(false);
+
+    // Auto-collapse Agent Output when done
     useEffect(() => {
-        if (logContainerRef.current) {
-            logContainerRef.current.scrollTop = logContainerRef.current.scrollHeight;
+        if (isDone && finalResult) {
+            // Small delay for animation
+            const timer = setTimeout(() => setIsOutputCollapsed(true), 500);
+            return () => clearTimeout(timer);
         }
-    }, [lines]);
+    }, [isDone, finalResult]);
 
     return (
-        <div className="w-full h-full max-w-5xl flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
-
-
-
-            <div className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 transition-all duration-300">
-                <div className="w-full h-9 flex items-center justify-between px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
+        <div className={cn(
+            "w-full max-w-5xl flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500 transition-all",
+            // Center during execution, top-align after completion
+            !isDone ? "h-full justify-center" : "h-auto"
+        )}>
+            {/* Agent Output - collapsible after completion */}
+            <motion.div
+                className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50"
+                layout
+                animate={{
+                    opacity: 1,
+                }}
+                transition={{ duration: 0.3 }}
+            >
+                <div
+                    className={cn(
+                        "w-full h-9 flex items-center justify-between px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800",
+                        isDone && "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                    )}
+                    onClick={() => isDone && setIsOutputCollapsed(!isOutputCollapsed)}
+                >
                     <div className="flex items-center gap-2">
                         {isDone ? (
                             <>
@@ -427,21 +585,62 @@ function ExecutionView({
                             </>
                         )}
                     </div>
-                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                        Agent Output
+                    <div className="flex items-center gap-2">
+                        <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                            Agent Output
+                        </span>
+                        {isDone && (
+                            <motion.div
+                                animate={{ rotate: isOutputCollapsed ? 0 : 180 }}
+                                transition={{ duration: 0.2 }}
+                            >
+                                <ChevronDown className="w-4 h-4" />
+                            </motion.div>
+                        )}
                     </div>
                 </div>
-                <div ref={logContainerRef} className="min-h-[220px] max-h-[320px] overflow-y-auto px-3 py-3 text-xs font-mono text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-wrap">
-                    {lines.length === 0 ? "等待 Agent 输出..." : lines.join("\n")}
-                </div>
-            </div>
+                <AnimatePresence>
+                    {!isOutputCollapsed && (
+                        <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                        >
+                            <div
+                                ref={logContainerRef}
+                                className={cn(
+                                    "overflow-y-auto px-3 py-3 text-xs font-mono text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-wrap",
+                                    isDone ? "max-h-[160px]" : "min-h-[280px] max-h-[400px]"
+                                )}
+                            >
+                                {lines.length === 0 ? "等待 Agent 输出..." : lines.join("\n")}
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </motion.div>
 
+            {/* Final Result - primary focus after completion */}
             {finalResult && (
-                <div className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 animate-in fade-in slide-in-from-top-2 duration-500">
-                    <div className="h-9 flex items-center justify-between px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
+                <motion.div
+                    className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                >
+                    <div className="h-9 flex items-center justify-between px-3 text-xs font-medium bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
                         <div className="flex items-center gap-2">
                             <FileCode2 className="w-3.5 h-3.5" />
-                            <span>final-result.md</span>
+                            <span className="text-foreground font-semibold">测试报告</span>
+                            <span className={cn(
+                                "px-1.5 py-0.5 rounded text-[10px] font-mono uppercase",
+                                testStatus === 'passed'
+                                    ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                                    : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
+                            )}>
+                                {testStatus === 'passed' ? 'PASS' : 'FAIL'}
+                            </span>
                         </div>
                         <Button
                             size="icon"
@@ -460,41 +659,55 @@ function ExecutionView({
                         </Button>
                     </div>
                     <div className="p-4">
-                        <div className="max-h-[400px] overflow-y-auto">
+                        <div className="max-h-[450px] overflow-y-auto prose prose-sm dark:prose-invert prose-headings:mt-3 prose-headings:mb-2 prose-p:my-1 prose-li:my-0.5">
                             <MarkdownView source={finalResult} />
                         </div>
-                        <div className="mt-3 text-[11px] text-muted-foreground">
-                            {archiveStatus === "saving" && "结论归档中..."}
-                            {archiveStatus === "saved" && "结论已归档"}
-                            {archiveStatus === "failed" && "结论归档失败"}
-                        </div>
                     </div>
-                </div>
+                </motion.div>
             )}
 
-            <div className={`flex ${!isDone ? 'justify-end' : 'justify-start'} gap-3`}>
-                {!isDone && (
-                    <Button variant="outline" size="sm" className="h-8 text-xs text-destructive hover:bg-destructive/10" onClick={handleStopExecution}>
-                        停止执行
-                    </Button>
+            {/* Action Buttons */}
+            <div className={`flex ${!isDone ? 'justify-end' : 'justify-between'} items-center gap-3`}>
+                {isDone && testStatus === 'failed' && (
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <AlertTriangle className="w-4 h-4 text-amber-500" />
+                        <span>测试发现问题，请检查目标应用或调整测试方案</span>
+                    </div>
                 )}
-                {isDone && (
-                    <Button
-                        variant="outline"
-                        onClick={onComplete}
-                        className="gap-2 h-8 text-xs"
-                    >
-                        <RefreshCw className="w-3.5 h-3.5" /> 返回调整方案
-                    </Button>
-                )}
+                <div className="flex gap-2">
+                    {!isDone && (
+                        <Button variant="outline" size="sm" className="h-8 text-xs text-destructive hover:bg-destructive/10" onClick={handleStopExecution}>
+                            停止执行
+                        </Button>
+                    )}
+                    {isDone && (
+                        <>
+                            {testStatus === 'failed' && (
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={onRetry}
+                                    className="gap-2 h-8 text-xs"
+                                >
+                                    <Play className="w-3 h-3" /> 重新执行
+                                </Button>
+                            )}
+                            <Button
+                                variant={testStatus === 'failed' ? "default" : "outline"}
+                                size="sm"
+                                onClick={onComplete}
+                                className="gap-2 h-8 text-xs"
+                            >
+                                <RefreshCw className="w-3.5 h-3.5" /> 返回调整方案
+                            </Button>
+                        </>
+                    )}
+                </div>
             </div>
 
             {wsError && (
                 <div className="border rounded-lg bg-zinc-50 dark:bg-zinc-900/50 p-4 text-xs space-y-3">
                     <div className="text-red-500">{wsError}</div>
-                    {wsCloseInfo && (
-                        <div className="text-muted-foreground">{wsCloseInfo}</div>
-                    )}
                     <div className="flex items-center gap-2">
                         <Button size="sm" onClick={onRetry}>
                             重试连接
@@ -505,14 +718,6 @@ function ExecutionView({
                     </div>
                 </div>
             )}
-
-            {!wsError && wsCloseInfo && (
-                <div className="border rounded-lg bg-zinc-50 dark:bg-zinc-900/50 p-4 text-xs">
-                    <div className="text-muted-foreground">{wsCloseInfo}</div>
-                </div>
-            )}
-
-
         </div>
     );
 }
@@ -554,47 +759,57 @@ export function UnifiedTestFlow() {
     const [isLoadingPlan, setIsLoadingPlan] = useState(false);
     const [isAdjusting, setIsAdjusting] = useState(false);
     const [serviceStatus, setServiceStatus] = useState<ServiceStatus | null>(null);
-    const [changeDocs, setChangeDocs] = useState<ChangeDoc | null>(null);
-    const [selectedDoc, setSelectedDoc] = useState<string>("");
-    const [docContent, setDocContent] = useState<string>("");
-    const [isLoadingDocs, setIsLoadingDocs] = useState(false);
-    const [isLoadingDocContent, setIsLoadingDocContent] = useState(false);
     const [execKey, setExecKey] = useState(0);
     const [targetUrl, setTargetUrl] = useState("http://localhost:3002");
     const [targetStatus, setTargetStatus] = useState<{ ok?: boolean; error?: string } | null>(null);
     const [isCheckingTarget, setIsCheckingTarget] = useState(false);
-    const [runHistory, setRunHistory] = useState<RunHistoryItem[]>([]);
-    const [isLoadingHistory, setIsLoadingHistory] = useState(false);
-    const [selectedRun, setSelectedRun] = useState<RunDetail | null>(null);
-    const [compareRun, setCompareRun] = useState<RunDetail | null>(null);
-    const [uploadFile, setUploadFile] = useState<File | null>(null);
-    const [isUploading, setIsUploading] = useState(false);
+
+    // Agent Service URL state
+    const [agentUrl, setAgentUrl] = useState("http://localhost:8000");
+    const [agentStatus, setAgentStatus] = useState<{ ok?: boolean; error?: string } | null>(null);
+    const [isCheckingAgentStatus, setIsCheckingAgentStatus] = useState(false);
+
+    const [gitInfo, setGitInfo] = useState<GitChangeInfo | null>(null);
+    const [isLoadingGit, setIsLoadingGit] = useState(false);
+    const [streamingMessages, setStreamingMessages] = useState<StreamingMessage[]>([]);
+
+    // Check Agent Service connectivity
+    const checkAgent = async (options?: { silent?: boolean }) => {
+        if (!options?.silent) setIsCheckingAgentStatus(true);
+        try {
+            // Use health-check endpoint to verify connectivity
+            const res = await fetch(`/api/health-check?url=${encodeURIComponent(agentUrl)}`);
+            const data = await res.json();
+            // Also check if it's actually our agent service by hitting a known endpoint if possible,
+            // but simple connectivity is a good start. 
+            // Better: use the service-status API but ignore env vars if we want to check custom URL?
+            // For now, simple reachability.
+            setAgentStatus({ ok: data.ok, error: data.ok ? undefined : "无法连接" });
+            return data.ok;
+        } catch {
+            setAgentStatus({ ok: false, error: "检查失败" });
+            return false;
+        } finally {
+            if (!options?.silent) setIsCheckingAgentStatus(false);
+        }
+    };
 
     const ensureServices = async (options?: { silent?: boolean }) => {
+        // Initial check using default env config
         try {
             const res = await fetch("/api/service-status");
-            if (!res.ok) {
-                if (!options?.silent) {
-                    toast.error("无法检测服务状态，请检查平台服务");
+            if (res.ok) {
+                const data = await res.json();
+                // Sync initial state if needed, or just use it to validate
+                if (data.agentService?.url && agentUrl === "http://localhost:8000") {
+                    // Optional: enable this if we want to sync env to input
+                    // setAgentUrl(data.agentService.url);
                 }
-                return false;
+                setAgentStatus({ ok: data.agentService?.ok });
+                return Boolean(data.agentService?.ok);
             }
-            const data = await res.json();
-            setServiceStatus(data);
-            if (!data.agentService?.ok) {
-                const hint = data.agentService?.configured
-                    ? `Agent Service 未启动：${data.agentService?.url}`
-                    : "Agent Service 未配置：请设置 AGENT_SERVICE_URL";
-                if (!options?.silent) {
-                    toast.error(hint);
-                }
-                return false;
-            }
-            return true;
-        } catch (error) {
-            if (!options?.silent) {
-                toast.error("服务状态检查失败");
-            }
+            return false;
+        } catch {
             return false;
         }
     };
@@ -614,7 +829,7 @@ export function UnifiedTestFlow() {
                 return false;
             }
             return true;
-        } catch (error) {
+        } catch {
             if (!options?.silent) {
                 toast.error("目标服务检查失败");
             }
@@ -626,176 +841,133 @@ export function UnifiedTestFlow() {
         }
     };
 
-    const loadChangeDocs = async (options?: { silent?: boolean }): Promise<ChangeDoc | null> => {
+    const detectGitChanges = async (options?: { silent?: boolean }) => {
         if (!options?.silent) {
-            setIsLoadingDocs(true);
+            setIsLoadingGit(true);
         }
         try {
-            const res = await fetch("/api/change-docs");
+            const res = await fetch("/api/git-changes");
             if (!res.ok) {
-                if (!options?.silent) {
-                    toast.error("无法获取改动文档");
-                }
-                return null;
-            }
-            const data = (await res.json()) as ChangeDoc;
-            setChangeDocs(data);
-            return data;
-        } catch (error) {
-            if (!options?.silent) {
-                toast.error("改动文档加载失败");
-            }
-            return null;
-        } finally {
-            if (!options?.silent) {
-                setIsLoadingDocs(false);
-            }
-        }
-    };
-
-    const loadChangeDocContent = async (name: string) => {
-        if (!name) return;
-        setIsLoadingDocContent(true);
-        try {
-            const res = await fetch(`/api/change-docs?name=${encodeURIComponent(name)}`);
-            if (!res.ok) {
-                toast.error("无法读取改动文档");
-                return;
-            }
-            const data = (await res.json()) as ChangeDoc;
-            setDocContent(data.content ?? "");
-        } catch (error) {
-            toast.error("改动文档读取失败");
-        } finally {
-            setIsLoadingDocContent(false);
-        }
-    };
-
-    const uploadChangeDoc = async () => {
-        if (!uploadFile) {
-            toast.error("请选择要上传的文件");
-            return;
-        }
-        setIsUploading(true);
-        try {
-            const formData = new FormData();
-            formData.append("file", uploadFile);
-            const res = await fetch("/api/change-docs/upload", {
-                method: "POST",
-                body: formData,
-            });
-            if (!res.ok) throw new Error("Upload failed");
-            const data = await res.json();
-            toast.success("文档已上传");
-            setUploadFile(null);
-            await loadChangeDocs();
-            if (data?.name) {
-                setSelectedDoc(data.name);
-                loadChangeDocContent(data.name);
-            }
-        } catch (error) {
-            toast.error("上传失败");
-        } finally {
-            setIsUploading(false);
-        }
-    };
-
-    const loadRunHistory = async (options?: { silent?: boolean }) => {
-        if (!options?.silent) {
-            setIsLoadingHistory(true);
-        }
-        try {
-            const res = await fetch("/api/archive-result/history");
-            if (!res.ok) {
-                if (!options?.silent) {
-                    toast.error("无法加载运行历史");
-                }
+                setGitInfo({ success: false, error: "无法检测 Git 变更" });
                 return;
             }
             const data = await res.json();
-            setRunHistory(Array.isArray(data.runs) ? data.runs : []);
-        } catch (error) {
-            if (!options?.silent) {
-                toast.error("运行历史加载失败");
-            }
-        } finally {
-            if (!options?.silent) {
-                setIsLoadingHistory(false);
-            }
-        }
-    };
-
-    const loadRunDetail = async (runId: string, mode: "primary" | "compare") => {
-        if (!runId) return;
-        try {
-            const res = await fetch(`/api/archive-result/read?run=${encodeURIComponent(runId)}`);
-            if (!res.ok) throw new Error("Failed to read run");
-            const data = (await res.json()) as RunDetail;
-            if (mode === "primary") {
-                setSelectedRun(data);
-            } else {
-                setCompareRun(data);
-            }
+            setGitInfo(data);
         } catch {
-            toast.error("运行结果读取失败");
+            setGitInfo({ success: false, error: "Git 检测失败" });
+        } finally {
+            if (!options?.silent) {
+                setIsLoadingGit(false);
+            }
         }
     };
 
-    // Generate initial plan
+    // Generate plan with SSE streaming for real-time status updates
     const generatePlan = async (feedback?: string) => {
         setIsLoadingPlan(true);
+        setStreamingMessages([]);
+
         try {
-            const changeDocPayload =
-                selectedDoc || docContent.trim()
-                    ? { name: selectedDoc || "manual", content: docContent }
-                    : undefined;
-            const response = await fetch('/api/generate-plan', {
+            const response = await fetch('/api/generate-plan-stream', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     target_url: targetUrl,
                     previous_plan: plan?.raw_plan,
                     user_feedback: feedback,
-                    change_doc: changeDocPayload,
                 }),
             });
 
-            if (response.ok) {
-                const newPlan = await response.json();
-                setPlan(newPlan);
-            } else {
-                // Fallback to mock plan if agent service is not running
-                setPlan({
-                    reasoning: "扫描项目结构...\n分析 'demo-app/src/app/page.tsx'...\n识别到交互点: [data-testid=\"email-input\"], [data-testid=\"password-input\"], [data-testid=\"submit-button\"]\n检测到表单验证逻辑\n发现登录成功后跳转到 Dashboard",
-                    scenarios: [],
-                    raw_plan: `# 登录页测试（4 个场景）
-1. 正常流程：登录成功
-   - 填写邮箱：test@example.com
-   - 填写密码：password123
-   - 点击提交 → 验证跳转到 /dashboard
+            if (!response.ok) {
+                throw new Error(`HTTP error: ${response.status}`);
+            }
 
-2. 边界情况：邮箱为空
-   - 留空邮箱字段 → 验证显示错误提示
+            if (!response.body) {
+                throw new Error("No response body");
+            }
 
-3. 边界情况：密码为空
-   - 留空密码字段 → 验证显示错误提示
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = "";
 
-4. 边界情况：凭证错误
-   - 输入错误的用户名密码 → 验证显示错误提示`
-                });
+            while (true) {
+                const { done, value } = await reader.read();
+
+                if (done) break;
+
+                buffer += decoder.decode(value, { stream: true });
+
+                // Parse SSE events (format: "data: {...}\n\n")
+                const lines = buffer.split("\n\n");
+                buffer = lines.pop() || "";
+
+                for (const line of lines) {
+                    if (!line.startsWith("data: ")) continue;
+
+                    try {
+                        const jsonStr = line.slice(6);
+                        const msg: StreamingMessage = JSON.parse(jsonStr);
+
+                        setStreamingMessages((prev) => [...prev, msg]);
+
+                        if (msg.type === "result" && msg.data) {
+                            // Plan received
+                            const planData = msg.data;
+                            if (!("reasoning" in planData) && "analysis" in planData) {
+                                planData.reasoning = planData.analysis?.summary || "";
+                            }
+                            setPlan(planData);
+                        } else if (msg.type === "error") {
+                            toast.error(msg.message || "生成失败");
+                        }
+                    } catch (e) {
+                        console.warn("Failed to parse SSE message:", line, e);
+                    }
+                }
             }
         } catch (error) {
             console.error('Failed to generate plan:', error);
-            // Fallback to mock plan
-            setPlan({
-                reasoning: "扫描项目结构...\n分析 'demo-app/src/app/page.tsx'...\n识别到交互点",
-                scenarios: [],
-                raw_plan: `# 登录页测试（Mock）\n1. 正常流程：登录成功\n2. 边界情况：字段为空`
-            });
+            // Fallback to non-streaming
+            try {
+                const response = await fetch('/api/generate-plan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        target_url: targetUrl,
+                        previous_plan: plan?.raw_plan,
+                        user_feedback: feedback,
+                    }),
+                });
+                if (response.ok) {
+                    const newPlan = await response.json();
+                    setPlan(newPlan);
+                }
+            } catch {
+                setPlan({
+                    reasoning: "扫描项目结构...\n分析页面组件...",
+                    scenarios: [],
+                    raw_plan: `# 登录页测试（Mock）\n1. 正常流程：登录成功\n2. 边界情况：字段为空`
+                });
+            }
         } finally {
             setIsLoadingPlan(false);
             setIsAdjusting(false);
         }
+    };
+
+    const handleStartAnalysis = async () => {
+        // Double check services before starting
+        const agentOk = await checkAgent();
+        if (!agentOk) {
+            toast.error("Agent 服务不可用，请检查状态");
+            return;
+        }
+
+        const targetOk = await checkTargetUrl();
+        if (!targetOk) return;
+
+        setViewMode('planning');
+        generatePlan();
     };
 
     const handleTrigger = async () => {
@@ -803,10 +975,11 @@ export function UnifiedTestFlow() {
             const ok = await ensureServices();
             if (!ok) return;
             setViewMode('prepare');
-            await loadChangeDocs();
-            await loadRunHistory();
+            await detectGitChanges();
         }
     };
+
+
 
     const handleExecute = async () => {
         const ok = await ensureServices();
@@ -833,52 +1006,20 @@ export function UnifiedTestFlow() {
         const ok = await ensureServices();
         if (!ok) return;
         setIsAdjusting(true);
-        generatePlan(feedback); // Iteration: adjust based on feedback
-    };
-
-    const handleAnalyzeFromDoc = async () => {
-        const ok = await ensureServices();
-        if (!ok) return;
-        if (!docContent.trim()) {
-            toast.error("改动文档为空");
-            return;
-        }
-        const targetOk = await checkTargetUrl();
-        if (!targetOk) return;
-        setViewMode('planning');
-        generatePlan();
-    };
-
-    const copyPrompt = async () => {
-        const prompt = `你是代码审查与测试工程师。请基于本次改动输出一份“改动摘要.md”，要求尽量具体，包含：
-1) 变更文件列表（完整路径 + 简述改动点）
-2) 涉及页面/路由/组件清单（每项给出定位路径）
-3) 关键交互与状态（包含按钮/输入/弹窗/表格/列表等）
-4) 重要 selector 提示（data-testid/aria-label/role/name/关键文案）
-5) 业务流程（正常流 + 失败/边界流）
-6) 可能风险与建议测试点（分优先级）
-7) 若有权限/多角色，注明角色差异与入口
-输出中文，结构化标题+列表即可（LLM 会自动转成 Markdown）。`;
-        try {
-            await navigator.clipboard.writeText(prompt);
-            toast.success("提示词已复制");
-        } catch (error) {
-            toast.error("复制失败");
-        }
+        generatePlan(feedback);
     };
 
     useEffect(() => {
         if (viewMode !== 'prepare') return;
         const interval = setInterval(() => {
-            loadChangeDocs({ silent: true });
+            detectGitChanges({ silent: true });
             ensureServices({ silent: true });
             if (targetUrl) {
                 checkTargetUrl({ silent: true });
             }
-            loadRunHistory({ silent: true });
-        }, 4000);
+        }, 5000);
         return () => clearInterval(interval);
-    }, [viewMode]);
+    }, [viewMode, targetUrl]);
 
     // --- Infinite Grid Logic ---
     const containerRef = useRef<HTMLDivElement>(null);
@@ -947,7 +1088,7 @@ export function UnifiedTestFlow() {
                         </motion.div>
                     )}
 
-                    {/* PHASE 1: PREPARE */}
+                    {/* PHASE 1: PREPARE (Simplified - No change doc selection) */}
                     {viewMode === 'prepare' && (
                         <motion.div
                             key="prepare"
@@ -959,60 +1100,79 @@ export function UnifiedTestFlow() {
                         >
                             <div className="w-full max-w-2xl border rounded-lg bg-zinc-50 dark:bg-zinc-900/50 p-4 text-xs space-y-4">
                                 <div className="flex items-center justify-between text-muted-foreground mb-1">
-                                    <span>环境与改动文档</span>
-                                    <div className="flex items-center gap-2">
-                                        <Button
-                                            variant="outline"
-                                            size="sm"
-                                            className="h-7 text-xs"
-                                            onClick={() => {
-                                                ensureServices();
-                                                loadChangeDocs();
-                                            }}
-                                            disabled={isLoadingDocs}
-                                        >
-                                            {isLoadingDocs ? "刷新中..." : "刷新"}
-                                        </Button>
-                                        <Button
-                                            size="sm"
-                                            onClick={handleAnalyzeFromDoc}
-                                            disabled={isLoadingPlan || !docContent.trim()}
-                                            className="h-7 text-xs"
-                                        >
-                                            开始分析
-                                        </Button>
-                                    </div>
-                                </div>
-
-                                <div className="space-y-2">
-                                    <div className="text-muted-foreground mb-1 text-[11px] uppercase tracking-wider font-semibold">服务状态</div>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                        <div className="rounded-md border p-3 bg-background flex flex-col gap-1">
-                                            <div className="flex items-center justify-between">
-                                                <span className="text-muted-foreground">Agent 服务</span>
-                                                <div className={serviceStatus?.agentService?.ok ? "text-green-600 flex items-center gap-1" : "text-red-500 flex items-center gap-1"}>
-                                                    <div className={`w-1.5 h-1.5 rounded-full ${serviceStatus?.agentService?.ok ? "bg-green-500" : "bg-red-500"}`} />
-                                                    {serviceStatus?.agentService?.ok ? "已启动" : "未启动"}
-                                                </div>
-                                            </div>
-                                            <div className="text-muted-foreground truncate opacity-70">{serviceStatus?.agentService?.url}</div>
-                                        </div>
-                                        <div className="rounded-md border p-3 bg-background flex flex-col gap-1">
-                                            <div className="flex items-center justify-between">
-                                                <span className="text-muted-foreground">目标服务</span>
-                                                <div className={targetStatus?.ok ? "text-green-600 flex items-center gap-1" : "text-red-500 flex items-center gap-1"}>
-                                                    <div className={`w-1.5 h-1.5 rounded-full ${targetStatus?.ok ? "bg-green-500" : "bg-red-500"}`} />
-                                                    {targetStatus?.ok ? "可用" : "未检查/不可用"}
-                                                </div>
-                                            </div>
-                                            <div className="text-muted-foreground truncate opacity-70">{targetUrl}</div>
-                                        </div>
-                                    </div>
+                                    <span>环境检查</span>
                                 </div>
 
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold">目标地址</div>
+                                        <div className="flex items-center gap-3">
+                                            <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold">Agent 服务</div>
+                                            {/* Inline Status Indicator */}
+                                            {isCheckingAgentStatus && (
+                                                <div className="flex items-center gap-1.5 text-[10px] text-zinc-500">
+                                                    <Loader variant="loading-dots" className="w-3 h-3" />
+                                                    检查中...
+                                                </div>
+                                            )}
+                                            {!isCheckingAgentStatus && agentStatus?.ok && (
+                                                <div className="flex items-center gap-1.5 text-[10px] text-green-600 animate-in fade-in zoom-in">
+                                                    <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                                                    已启动
+                                                </div>
+                                            )}
+                                            {!isCheckingAgentStatus && agentStatus?.ok === false && (
+                                                <div className="flex items-center gap-1.5 text-[10px] text-red-600 animate-in fade-in zoom-in">
+                                                    <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                                                    未启动
+                                                </div>
+                                            )}
+                                        </div>
+                                        <Button
+                                            size="sm"
+                                            variant="outline"
+                                            onClick={() => checkAgent()}
+                                            disabled={isCheckingAgentStatus}
+                                            className="h-6 text-[10px] gap-1 px-2"
+                                        >
+                                            <Check className="w-3 h-3" />
+                                            {isCheckingAgentStatus ? "检查中..." : "检查"}
+                                        </Button>
+                                    </div>
+                                    <input
+                                        className="w-full h-9 rounded-md border border-input bg-background px-3 text-xs"
+                                        value={agentUrl}
+                                        onChange={(event) => setAgentUrl(event.target.value)}
+                                        placeholder="http://localhost:8000"
+                                    />
+                                    {agentStatus?.error && (
+                                        <div className="text-red-500 text-[11px] pl-1">{agentStatus.error}</div>
+                                    )}
+                                </div>
+
+                                <div className="space-y-2">
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-3">
+                                            <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold">目标地址</div>
+                                            {/* Inline Status Indicator */}
+                                            {isCheckingTarget && (
+                                                <div className="flex items-center gap-1.5 text-[10px] text-zinc-500">
+                                                    <Loader variant="loading-dots" className="w-3 h-3" />
+                                                    检查中...
+                                                </div>
+                                            )}
+                                            {!isCheckingTarget && targetStatus?.ok && (
+                                                <div className="flex items-center gap-1.5 text-[10px] text-green-600 animate-in fade-in zoom-in">
+                                                    <CheckCircle2 className="w-3.5 h-3.5" />
+                                                    可用
+                                                </div>
+                                            )}
+                                            {!isCheckingTarget && targetStatus?.ok === false && (
+                                                <div className="flex items-center gap-1.5 text-[10px] text-red-600 animate-in fade-in zoom-in">
+                                                    <XCircle className="w-3.5 h-3.5" />
+                                                    不可用
+                                                </div>
+                                            )}
+                                        </div>
                                         <Button
                                             size="sm"
                                             variant="outline"
@@ -1031,191 +1191,58 @@ export function UnifiedTestFlow() {
                                         placeholder="http://localhost:3002"
                                     />
                                     {targetStatus?.error && (
-                                        <div className="text-red-500 text-[11px]">{targetStatus.error}</div>
+                                        <div className="text-red-500 text-[11px] pl-1">{targetStatus.error}</div>
                                     )}
                                 </div>
 
+                                {/* Git Changes Section (Replaces Change Doc) */}
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold">改动文档</div>
-                                        <div className="flex items-center gap-2">
-                                            <div className="relative">
-                                                <input
-                                                    className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
-                                                    type="file"
-                                                    accept=".md"
-                                                    onChange={(event) => {
-                                                        const file = event.target.files?.[0] ?? null;
-                                                        setUploadFile(file);
-                                                        // Auto upload on select for now, or just set file
-                                                        if (file) uploadChangeDoc(); // Need to adapt uploadChangeDoc to use the file directly or use logic
-                                                    }}
-                                                />
-                                                <Button size="sm" variant="outline" className="h-6 text-[10px] gap-1 px-2" disabled={isUploading}>
-                                                    <Upload className="w-3 h-3" />
-                                                    {isUploading ? "上传中..." : "上传文档"}
-                                                </Button>
-                                            </div>
+                                        <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold flex items-center gap-1.5">
+                                            <GitBranch className="w-3 h-3" />
+                                            Git 变更检测
                                         </div>
-                                    </div>
-
-                                    {!changeDocs ? (
-                                        <div className="text-muted-foreground text-[11px]">暂无改动文档</div>
-                                    ) : (
-                                        <>
-                                            <div className="text-muted-foreground text-[11px] opacity-80">
-                                                目录: {changeDocs.dir}
-                                            </div>
-
-                                            <div className="flex flex-col gap-2">
-                                                {changeDocs.files.length === 0 ? (
-                                                    <div className="text-muted-foreground text-[11px]">未发现 .md 文件</div>
-                                                ) : (
-                                                    changeDocs.files.map((file) => {
-                                                        const isSelected = selectedDoc === file;
-                                                        return (
-                                                            <div
-                                                                key={file}
-                                                                onClick={() => {
-                                                                    if (isSelected) {
-                                                                        setSelectedDoc("");
-                                                                        setDocContent("");
-                                                                    } else {
-                                                                        setSelectedDoc(file);
-                                                                        loadChangeDocContent(file);
-                                                                    }
-                                                                }}
-                                                                className={cn(
-                                                                    "group cursor-pointer flex items-center justify-between rounded-md border px-3 py-2 text-xs transition-all duration-200",
-                                                                    isSelected
-                                                                        ? "bg-zinc-100 dark:bg-zinc-800/50 border-zinc-200 dark:border-zinc-700 text-foreground"
-                                                                        : "bg-background border-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800 text-muted-foreground hover:text-foreground"
-                                                                )}
-                                                            >
-                                                                <div className="flex items-center gap-2">
-                                                                    {isSelected ? (
-                                                                        <FileCode2 className="w-3.5 h-3.5 text-foreground" />
-                                                                    ) : (
-                                                                        <div className="w-3.5 h-3.5 rounded-full border border-zinc-300 dark:border-zinc-600" />
-                                                                    )}
-                                                                    <span className={cn(isSelected && "font-medium")}>{file}</span>
-                                                                </div>
-
-                                                                {isSelected ? (
-                                                                    <div
-                                                                        role="button"
-                                                                        tabIndex={0}
-                                                                        onClick={(e) => {
-                                                                            e.stopPropagation();
-                                                                            setSelectedDoc("");
-                                                                            setDocContent("");
-                                                                        }}
-                                                                        className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
-                                                                    >
-                                                                        <XCircle className="w-4 h-4" />
-                                                                    </div>
-                                                                ) : (
-                                                                    <div className="w-4 h-4" />
-                                                                )}
-                                                            </div>
-                                                        );
-                                                    })
-                                                )}
-                                            </div>
-                                            {/* Removed old file input UI */}
-
-                                        </>
-                                    )}
-                                </div>
-
-                                <div className="space-y-2">
-                                    <div className="flex items-center justify-between mb-1">
-                                        <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold">Run History</div>
                                         <Button
-                                            variant="ghost"
                                             size="sm"
+                                            variant="ghost"
+                                            onClick={() => detectGitChanges()}
+                                            disabled={isLoadingGit}
                                             className="h-6 w-6 p-0"
-                                            onClick={() => loadRunHistory()}
-                                            disabled={isLoadingHistory}
                                         >
                                             <RefreshCw className="w-3 h-3" />
                                         </Button>
                                     </div>
-                                    {runHistory.length === 0 ? (
-                                        <div className="text-muted-foreground">暂无运行历史</div>
-                                    ) : (
-                                        <div className="space-y-3">
-                                            <div className="flex flex-col gap-2">
-                                                <select
-                                                    className="h-8 rounded-md border border-input bg-background px-2 text-xs"
-                                                    onChange={(event) => loadRunDetail(event.target.value, "primary")}
-                                                >
-                                                    <option value="">选择主运行</option>
-                                                    {runHistory.map((item) => (
-                                                        <option key={item.runId} value={item.runId}>
-                                                            {item.createdAt || item.runId} · {item.status}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                                <select
-                                                    className="h-8 rounded-md border border-input bg-background px-2 text-xs"
-                                                    onChange={(event) => loadRunDetail(event.target.value, "compare")}
-                                                >
-                                                    <option value="">选择对比运行</option>
-                                                    {runHistory.map((item) => (
-                                                        <option key={item.runId} value={item.runId}>
-                                                            {item.createdAt || item.runId} · {item.status}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                            </div>
-                                            {(selectedRun || compareRun) && (
-                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                                                    {selectedRun && (
-                                                        <div className="rounded-md border bg-background p-2">
-                                                            <div className="text-muted-foreground text-[11px] mb-2">
-                                                                主运行 · {selectedRun.meta.createdAt || ""}
-                                                            </div>
-                                                            <div className="font-mono text-[11px] whitespace-pre-wrap max-h-[160px] overflow-y-auto">
-                                                                {selectedRun.result}
-                                                            </div>
-                                                        </div>
-                                                    )}
-                                                    {compareRun && (
-                                                        <div className="rounded-md border bg-background p-2">
-                                                            <div className="text-muted-foreground text-[11px] mb-2">
-                                                                对比运行 · {compareRun.meta.createdAt || ""}
-                                                            </div>
-                                                            <div className="font-mono text-[11px] whitespace-pre-wrap max-h-[160px] overflow-y-auto">
-                                                                {compareRun.result}
-                                                            </div>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            )}
-                                        </div>
-                                    )}
-                                </div>
-
-                                <div className="space-y-2">
-                                    <div className="flex items-center justify-between text-muted-foreground mb-1">
-                                        <span>给 IDE 里的 LLM 的提示词</span>
-                                        <Button size="sm" variant="outline" onClick={copyPrompt}>
-                                            <Copy className="w-3 h-3 mr-2" />
-                                            复制
-                                        </Button>
-                                    </div>
-                                    <div className="rounded-md border bg-background p-3 text-[11px] font-mono whitespace-pre-wrap">
-                                        你是代码审查与测试工程师。请基于本次改动输出一份“改动摘要.md”，包含：
-                                        1) 变更文件列表（含路径）
-                                        2) 涉及的页面/路由/组件
-                                        3) 关键交互与边界条件
-                                        4) 潜在风险点与建议测试点
-                                        用中文输出，尽量结构化（标题+列表）。
+                                    <div className="rounded-md border p-3 bg-background">
+                                        <GitChangesCard gitInfo={gitInfo} isLoading={isLoadingGit} />
                                     </div>
                                     <div className="text-muted-foreground text-[11px]">
-                                        将生成的 md 放到目录：{changeDocs?.dir ?? "llm-docs/changes"}
+                                        Agent 将基于 Git 变更自动聚焦测试范围
                                     </div>
+                                </div>
+
+                                <div className="flex items-center justify-end gap-3 pt-2 border-t mt-2">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="h-8 text-xs px-4"
+                                        onClick={() => {
+                                            ensureServices();
+                                            detectGitChanges();
+                                        }}
+                                        disabled={isLoadingGit}
+                                    >
+                                        <RefreshCw className={cn("w-3.5 h-3.5 mr-2", isLoadingGit && "animate-spin")} />
+                                        {isLoadingGit ? "刷新中..." : "刷新"}
+                                    </Button>
+                                    <Button
+                                        size="sm"
+                                        onClick={handleStartAnalysis}
+                                        disabled={!agentStatus?.ok || isLoadingPlan}
+                                        className="h-8 text-xs px-4 bg-primary text-primary-foreground shadow-sm"
+                                    >
+                                        <Sparkles className="w-3.5 h-3.5 mr-2 fill-current" />
+                                        {isLoadingPlan ? "分析中..." : "开始分析"}
+                                    </Button>
                                 </div>
                             </div>
                         </motion.div>
@@ -1235,13 +1262,14 @@ export function UnifiedTestFlow() {
                                 plan={plan}
                                 isLoading={isLoadingPlan}
                                 isAdjusting={isAdjusting}
+                                streamingMessages={streamingMessages}
                                 onExecute={handleExecute}
                                 onAdjust={handleAdjust}
                             />
                         </motion.div>
                     )}
 
-                    {/* PHASE 2: EXECUTING */}
+                    {/* PHASE 3: EXECUTING */}
                     {viewMode === 'executing' && (
                         <motion.div
                             key="executing"
@@ -1254,7 +1282,6 @@ export function UnifiedTestFlow() {
                                 key={execKey}
                                 plan={plan}
                                 targetUrl={targetUrl}
-                                changeDocName={selectedDoc || undefined}
                                 onRetry={handleRetryExecution}
                                 onBack={handleBackToPrepare}
                                 onComplete={handleComplete}
