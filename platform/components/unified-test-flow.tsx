@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { ChainOfThought } from "@/components/ai-elements";
 import { Loader } from "@/components/ui/loader";
 import { AiTrigger } from "@/components/ai-trigger";
+import { MarkdownView } from "@/components/ui/markdown-view";
 import { toast } from "sonner";
 import {
     motion,
@@ -459,8 +460,8 @@ function ExecutionView({
                         </Button>
                     </div>
                     <div className="p-4">
-                        <div className="font-mono text-xs text-foreground/80 leading-relaxed whitespace-pre-wrap max-h-[320px] overflow-y-auto">
-                            {finalResult}
+                        <div className="max-h-[400px] overflow-y-auto">
+                            <MarkdownView source={finalResult} />
                         </div>
                         <div className="mt-3 text-[11px] text-muted-foreground">
                             {archiveStatus === "saving" && "结论归档中..."}

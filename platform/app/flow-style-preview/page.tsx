@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Loader } from "@/components/ui/loader";
 import { Separator } from "@/components/ui/separator";
+import { MarkdownView } from "@/components/ui/markdown-view";
 
 // --- AUTHENTIC REPLICA COMPONENTS ---
 
@@ -248,8 +249,8 @@ function PreviewExecutionView({
             </Button>
           </div>
           <div className="p-4">
-            <div className="font-mono text-xs text-foreground/80 leading-relaxed whitespace-pre-wrap max-h-[320px] overflow-y-auto">
-              {finalResult}
+            <div className="max-h-[400px] overflow-y-auto">
+              <MarkdownView source={finalResult} />
             </div>
             <div className="mt-3 text-[11px] text-muted-foreground">结论已归档</div>
           </div>
