@@ -1,0 +1,4 @@
+# Quick Task Log
+name: Lab: A11y Roles + Labels
+task: Go to http://localhost:3002/lab. Verify the status element has role='status', the form inputs have accessible labels, and the submit button is focusable via keyboard.
+startedAt: 2026-01-06T08:15:18.234Z

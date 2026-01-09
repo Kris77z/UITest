@@ -1,0 +1,15 @@
+{
+  "suite": "Lab drawer overlay and close",
+  "baseUrl": "http://127.0.0.1:3002",
+  "steps": [
+    { "op": "goto", "url": "/lab" },
+    { "op": "click", "target": { "testId": "drawer-open" } },
+    { "op": "expect", "type": "visible", "target": { "testId": "drawer-panel" } },
+    { "op": "click", "target": { "testId": "drawer-overlay" } },
+    { "op": "expect", "type": "hidden", "target": { "testId": "drawer-panel" } },
+    { "op": "click", "target": { "testId": "drawer-open" } },
+    { "op": "expect", "type": "visible", "target": { "testId": "drawer-panel" } },
+    { "op": "click", "target": { "testId": "drawer-close" } },
+    { "op": "expect", "type": "hidden", "target": { "testId": "drawer-panel" } }
+  ]
+}

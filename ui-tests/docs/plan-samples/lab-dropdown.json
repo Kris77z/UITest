@@ -1,0 +1,12 @@
+{
+  "suite": "Lab dropdown search",
+  "baseUrl": "http://127.0.0.1:3002",
+  "steps": [
+    { "op": "goto", "url": "/lab" },
+    { "op": "click", "target": { "testId": "dropdown-trigger" } },
+    { "op": "type", "target": { "testId": "dropdown-search-input" }, "text": "Bravo" },
+    { "op": "click", "target": { "testId": "dropdown-option-bravo" } },
+    { "op": "expect", "type": "text", "target": { "testId": "dropdown-trigger" }, "text": "Bravo Team" },
+    { "op": "expect", "type": "hidden", "target": { "testId": "dropdown-search-input" } }
+  ]
+}

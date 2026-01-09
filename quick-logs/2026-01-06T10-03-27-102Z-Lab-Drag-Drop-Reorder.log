@@ -1,0 +1,13 @@
+# Quick Task Log
+name: Lab: Drag & Drop Reorder
+task: Go to http://localhost:3002/lab. Drag the first item in the drag list to the bottom and confirm the order has changed.
+startedAt: 2026-01-06T10:03:27.102Z
+2026-01-06T10:03:27.108Z > Starting: Go to http://localhost:3002/lab. Drag the first item in the drag list to the bottom and confirm the order has changed.
+2026-01-06T10:03:27.234Z Starting plan run...
+2026-01-06T10:03:28.428Z [dotenv@17.2.3] injecting env (1) from .env -- tip: 🔐 prevent building .env in docker: https://dotenvx.com/prebuild
+2026-01-06T10:03:28.511Z Running 1 test using 1 worker
+2026-01-06T10:03:28.882Z [1A[2K[dotenv@17.2.3] injecting env (0) from .env -- tip: 🔐 prevent building .env in docker: https://dotenvx.com/prebuild
+2026-01-06T10:03:28.891Z [1A[2K[1/1] [chromium] › tests/plan-runner.spec.ts:23:5 › plan runner executes a DSL plan
+2026-01-06T10:03:36.846Z [1A[2K
+2026-01-06T10:03:36.847Z   1 passed (8.4s)
+2026-01-06T10:03:36.903Z Done: success

@@ -1,0 +1,15 @@
+{
+  "suite": "Lab modal overlay and close",
+  "baseUrl": "http://127.0.0.1:3002",
+  "steps": [
+    { "op": "goto", "url": "/lab" },
+    { "op": "click", "target": { "testId": "modal-open" } },
+    { "op": "expect", "type": "visible", "target": { "testId": "modal-panel" } },
+    { "op": "click", "target": { "testId": "modal-overlay" } },
+    { "op": "expect", "type": "hidden", "target": { "testId": "modal-panel" } },
+    { "op": "click", "target": { "testId": "modal-open" } },
+    { "op": "expect", "type": "visible", "target": { "testId": "modal-panel" } },
+    { "op": "click", "target": { "testId": "modal-close" } },
+    { "op": "expect", "type": "hidden", "target": { "testId": "modal-panel" } }
+  ]
+}

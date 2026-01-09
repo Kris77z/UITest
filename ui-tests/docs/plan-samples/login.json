@@ -1,0 +1,11 @@
+{
+  "suite": "Login success",
+  "baseUrl": "http://127.0.0.1:3002",
+  "steps": [
+    { "op": "goto", "url": "/" },
+    { "op": "type", "target": { "testId": "email-input" }, "text": "test@example.com" },
+    { "op": "type", "target": { "testId": "password-input" }, "text": "password123" },
+    { "op": "click", "target": { "testId": "submit-button" } },
+    { "op": "expect", "type": "visible", "target": { "testId": "dashboard-title" } }
+  ]
+}

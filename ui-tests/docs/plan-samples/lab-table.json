@@ -1,0 +1,12 @@
+{
+  "suite": "Lab table search and pagination",
+  "baseUrl": "http://127.0.0.1:3002",
+  "steps": [
+    { "op": "goto", "url": "/lab" },
+    { "op": "type", "target": { "testId": "table-search-input" }, "text": "Project 12" },
+    { "op": "expect", "type": "visible", "target": { "testId": "table-row-row-12" } },
+    { "op": "type", "target": { "testId": "table-search-input" }, "text": "" },
+    { "op": "click", "target": { "testId": "pagination-next" } },
+    { "op": "expect", "type": "text", "target": { "testId": "pagination-indicator" }, "text": "Page 2 / 4" }
+  ]
+}

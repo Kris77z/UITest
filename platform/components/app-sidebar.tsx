@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LayoutDashboard, Play, FileText, Settings, Database, Wand2, BookOpen } from "lucide-react";
+import { LayoutDashboard, Play, FileText, Settings, Database, Wand2, BookOpen, FileJson } from "lucide-react";
 import * as motion from "framer-motion/client";
 
 export function AppSidebar() {
@@ -42,6 +42,10 @@ export function AppSidebar() {
             <span className="w-4 h-4 flex items-center justify-center"><Wand2 className="w-3.5 h-3.5" /></span>
             <span>构建器</span>
           </span>
+        </Link>
+        <Link href="/plan" className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-sidebar-foreground hover:bg-sidebar-accent rounded-md transition-colors">
+          <FileJson className="w-4 h-4" />
+          <span>Plan 编辑</span>
         </Link>
         <Link href="/settings" className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-sidebar-foreground hover:bg-sidebar-accent rounded-md transition-colors">
           <Settings className="w-4 h-4" />

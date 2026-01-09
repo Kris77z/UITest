@@ -1,0 +1,19 @@
+{
+  "suite": "Lab drag and drop reorder",
+  "baseUrl": "http://127.0.0.1:3002",
+  "steps": [
+    {
+      "op": "goto",
+      "url": "/lab"
+    },
+    {
+      "op": "drag",
+      "target": {
+        "testId": "drag-item-0"
+      },
+      "toTarget": {
+        "testId": "drag-item-4"
+      }
+    }
+  ]
+}

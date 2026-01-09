@@ -1,0 +1,11 @@
+{
+  "suite": "Login invalid credentials",
+  "baseUrl": "http://127.0.0.1:3002",
+  "steps": [
+    { "op": "goto", "url": "/" },
+    { "op": "type", "target": { "testId": "email-input" }, "text": "invalid@example.com" },
+    { "op": "type", "target": { "testId": "password-input" }, "text": "wrong-pass" },
+    { "op": "click", "target": { "testId": "submit-button" } },
+    { "op": "expect", "type": "text", "target": { "testId": "error-message" }, "text": "Invalid email or password" }
+  ]
+}

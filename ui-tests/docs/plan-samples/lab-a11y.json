@@ -1,0 +1,12 @@
+{
+  "suite": "Lab a11y form baseline",
+  "baseUrl": "http://127.0.0.1:3002",
+  "steps": [
+    { "op": "goto", "url": "/lab" },
+    { "op": "expect", "type": "visible", "target": { "testId": "a11y-form" } },
+    { "op": "expect", "type": "visible", "target": { "testId": "a11y-name" } },
+    { "op": "expect", "type": "visible", "target": { "testId": "a11y-email" } },
+    { "op": "expect", "type": "visible", "target": { "role": "status" } },
+    { "op": "expect", "type": "visible", "target": { "testId": "a11y-submit" } }
+  ]
+}

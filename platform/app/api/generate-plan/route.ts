@@ -10,12 +10,22 @@ interface GeneratePlanRequest {
     code_context?: string;
     previous_plan?: string;
     user_feedback?: string;
+    change_summary?: unknown;
+    change_doc?: { name?: string; content?: string };
     model?: string;
 }
 
 export async function POST(request: NextRequest) {
     try {
         const body: GeneratePlanRequest = await request.json();
+
+        const combinedFeedback = [
+            body.user_feedback,
+            body.change_summary ? `Change Summary: ${JSON.stringify(body.change_summary)}` : undefined,
+            body.change_doc?.content ? `Change Doc (${body.change_doc.name || 'manual'}): ${body.change_doc.content}` : undefined,
+        ]
+            .filter(Boolean)
+            .join('\n');
 
         // Forward to Python agent service
         const response = await fetch(`${AGENT_SERVICE_URL}/api/generate-plan`, {
@@ -25,7 +35,7 @@ export async function POST(request: NextRequest) {
                 target_url: body.target_url || 'http://localhost:3002',
                 code_context: body.code_context,
                 previous_plan: body.previous_plan,
-                user_feedback: body.user_feedback,
+                user_feedback: combinedFeedback || undefined,
                 model: body.model || 'gpt-4o',
             }),
         });

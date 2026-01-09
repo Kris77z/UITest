@@ -7,3 +7,4 @@ type: "index"
 
 ## 页面
 - [登录表单](/llm-docs/pages/login.md)
+- [Interaction Lab](/llm-docs/pages/lab.md)

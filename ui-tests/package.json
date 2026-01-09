@@ -8,7 +8,8 @@
     "test:smoke": "npx playwright test --grep @smoke",
     "test:full": "npx playwright test",
     "test:axe": "npx playwright test --config playwright.config.ts --project=axe",
-    "test:visual": "npx playwright test --config playwright.config.ts --project=visual"
+    "test:visual": "npx playwright test --config playwright.config.ts --project=visual",
+    "test:plan": "PLAN_PATH=docs/plan-samples/login.json npx playwright test tests/plan-runner.spec.ts"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +20,8 @@
     "@playwright/test": "^1.57.0",
     "@testla/screenplay-playwright": "^1.8.0",
     "@types/node": "^24.10.2",
+    "pixelmatch": "^5.3.0",
+    "pngjs": "^7.0.0",
     "dotenv": "^17.2.3",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
