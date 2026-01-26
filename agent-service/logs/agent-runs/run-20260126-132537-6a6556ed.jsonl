@@ -1,0 +1,14 @@
+{"type": "request", "timestamp": "13:25:37", "target_url": "http://localhost:3002", "project_path": "/Users/applychart/Desktop/开发/aicoin-web/aicoin-universal-web"}
+{"type": "status", "timestamp": "13:25:37", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "13:25:37", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "13:25:37", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "13:25:37", "message": "✅ 发现 48 个页面"}
+{"type": "status", "timestamp": "13:25:43", "message": "🎯 依赖回溯命中 1 个入口页面"}
+{"type": "status", "timestamp": "13:25:43", "message": "🎯 Focus mode: 扫描 1 个变更页面"}
+{"type": "status", "timestamp": "13:25:43", "message": "🧭 扫描列表: /:locale/(dashboard)/drop-radar/:id"}
+{"type": "status", "timestamp": "13:25:44", "message": "🔎 提取 /:locale/(dashboard)/drop-radar/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "13:25:44", "message": "✅ /:locale/(dashboard)/drop-radar/:id: 0 个 data-testid"}
+{"type": "status", "timestamp": "13:26:28", "message": "🧠 AI 完成代码意图分析: 5 个文件"}
+{"type": "status", "timestamp": "13:26:28", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "13:26:28", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "error", "timestamp": "13:26:29", "message": "Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your messages resulted in 13390 tokens (12551 in the messages, 839 in the functions). Please reduce the length of the messages or functions.\", 'type': 'invalid_request_error', 'param': 'messages', 'code': 'context_length_exceeded'}}"}

@@ -7,6 +7,7 @@ const AGENT_SERVICE_URL = process.env.AGENT_SERVICE_URL || 'http://localhost:800
 
 interface GeneratePlanRequest {
     target_url?: string;
+    project_path?: string;  // 目标项目路径
     code_context?: string;
     previous_plan?: string;
     user_feedback?: string;
@@ -29,6 +30,7 @@ export async function POST(request: NextRequest) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 target_url: body.target_url || 'http://localhost:3002',
+                project_path: body.project_path,  // 转发项目路径
                 code_context: body.code_context,
                 previous_plan: body.previous_plan,
                 user_feedback: body.user_feedback,

@@ -1,0 +1,16 @@
+{"type": "request", "timestamp": "17:38:00", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app"}
+{"type": "status", "timestamp": "17:38:00", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "17:38:00", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "17:38:00", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "17:38:00", "message": "✅ 发现 5 个页面"}
+{"type": "status", "timestamp": "17:38:02", "message": "🎯 依赖回溯命中 2 个入口页面"}
+{"type": "status", "timestamp": "17:38:02", "message": "🎯 Focus mode: 扫描 2 个变更页面"}
+{"type": "status", "timestamp": "17:38:02", "message": "🧭 扫描列表: /, /dashboard"}
+{"type": "status", "timestamp": "17:38:02", "message": "🔎 提取 / 页面 UI 元素..."}
+{"type": "status", "timestamp": "17:38:02", "message": "✅ /: 6 个 data-testid"}
+{"type": "status", "timestamp": "17:38:02", "message": "🔎 提取 /dashboard 页面 UI 元素..."}
+{"type": "status", "timestamp": "17:38:02", "message": "✅ /dashboard: 17 个 data-testid"}
+{"type": "status", "timestamp": "17:38:03", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "17:38:03", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "17:38:18", "message": "✅ LLM 响应完成 (共 1 轮对话)"}
+{"type": "error", "timestamp": "17:38:19", "message": "JSON 解析失败: Expecting value: line 1 column 1 (char 0). 内容预览: 首先，我们需要分析项目的上下文。从给出的上下文中，我们可以看到项目使用的技术栈包括 Next.js、Tailwind CSS、TypeScript，但没有使用 UI 库。项目中有两个路由，分别是 \"/..."}

@@ -133,6 +133,14 @@ await page.mouse.up()
 
 > LLM 使用的是 **地图（Index）**，不是 **源码（Source）**。
 
+### 5.2 Git 变更感知（智能聚焦）
+
+> **已实现能力**: 利用 `git diff` 实时感知目标服务的代码变更。
+
+1. **自动检测**: Agent 启动时通过 `git diff` 获取目标项目（Target Service）的未提交/新提交变更。
+2. **范围聚焦**: 在前端直观展示变更文件列表（如 `src/components/LoginForm.tsx`）。
+3. **敏捷反馈**: 辅助 Agent 将测试计划聚焦于受影响的页面和组件，避免全量回归，极大提升测试效率。
+
 ---
 
 ## 6. 测试方案（Plan DSL）设计
@@ -303,3 +311,54 @@ LLM 输出 **Patch**：
 4) Phase 3（自动补救闭环）：基于 runner 失败结果（errorType + failingStep + screenshots + selector hints + 当前 URL/title），调用 LLM 输出结构化 `PlanPatch`（insert_before/insert_after/replace/delete）。在 Plan Editor 中展示 diff，支持“一键应用 + 重新执行”，直到通过或输出最终报告（含失败原因与建议改造点）。
 5) 索引质量提升：扩展 `llm_index` 从 `llm-docs/pages` 扩到 `llm-docs/components`、`llm-docs/flows`，抽取更丰富的 selector hints（data-testid/role/label/文案/页面关键区域），提升 LLM 生成 Plan 的稳定性，减少 selector 地狱。
 6) 资产沉淀：把“通过的 Plan”沉淀为样例库（按业务域/场景标签），形成可复用的回归集合；可选：自动生成对应的 `ui-tests/tests/generated/*.spec.ts` 作为 CI 回归入口（Plan 仍作为可编辑源）。
+---
+
+## 14. 下一步建议（2026-01-13 更新）
+
+> **核心定位明确**
+> 
+> 我们是**一次性执行的测试 Agent**，与 `agent-browser` 高度契合：
+> - ✅ 执行测试，给出结论
+> - ✅ 问题由用户去目标服务解决
+> - ❌ 暂不需要 Postmortem 知识库
+> - ⏳ Stagehand 语义化、Browser Subagent 待评估
+
+### 阶段 1: 验证 Tool-Based Retrieval (P0) ⭐ 当前
+
+已完成 `agent-service/tools/retrieval_tools.py` 实现，含以下工具：
+- `get_page_ui_details(route)`: 获取页面 testids/aria-labels/roles
+- `get_file_content(path)`: 读取源码文件
+- `list_page_files(route)`: 列出页面关联文件
+
+待验证：
+- [ ] LLM 是否主动调用工具
+- [ ] Token 节省效果（预期 90%+）
+- [ ] 工具循环正常工作
+
+### 阶段 2: 融合 Accessibility Tree + Ref Protocol (P1)
+
+参考 `agent-browser` 项目的 Snapshot 机制：
+- [ ] 添加 `get_page_snapshot()` 工具
+- [ ] 使用 Playwright `ariaSnapshot` 生成语义树
+- [ ] 实现 RefMap（Ref ID → 语义化 Locator）
+
+### 阶段 3: 浏览器测试与演示 (P1)
+
+- [ ] 实际运行测试，验证完整流程
+- [ ] 优化 HUD Overlay 显示
+- [ ] 验证 Ghost Cursor 动画效果
+
+### 待评估（后续迭代）
+
+| 功能 | 来源 | 优先级 | 备注 |
+|------|------|--------|------|
+| Stagehand 语义化动作 | mcp-server-browserbase | P2 | 需引入依赖 |
+| Browser Subagent 架构 | reverse-engineering-antigravity | P2 | 增加复杂度 |
+| Postmortem 知识库 | - | ❌ | 当前不需要 |
+
+---
+
+**参考文档**:
+- `docs/agent_browser_analysis_and_integration.md` - agent-browser 集成分析
+- `docs/browser_agent_ux_upgrade_plan.md` - Browser Agent UX 升级方案
+- `docs/large_project_support_issues.md` - 大项目支持与 Token 优化

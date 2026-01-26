@@ -1,0 +1,34 @@
+{
+  "frameworks": [
+    "storybook"
+  ],
+  "storybook": {
+    "status": "storybook_found",
+    "components": [
+      {
+        "file": "src/components/Button.stories.tsx",
+        "story_id": "button--default",
+        "url": "http://localhost:6006/?path=/story/button--default"
+      }
+    ],
+    "storybook_dir": ".storybook"
+  },
+  "react_cosmos": {
+    "status": "not_found",
+    "config_path": null,
+    "renderer_base": "http://localhost:5000/renderer.html",
+    "playground_base": "http://localhost:5000",
+    "fixtures": [],
+    "notes": []
+  },
+  "detection": {
+    "storybook": {
+      "detected": false
+    },
+    "react_cosmos": {
+      "detected": false,
+      "config_path": null
+    },
+    "package_json": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app/package.json"
+  }
+}

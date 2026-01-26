@@ -1,0 +1,29 @@
+{
+  "frameworks": [],
+  "storybook": {
+    "status": "storybook_missing",
+    "components": [],
+    "notes": [
+      "No .storybook directory or *.stories.* files detected.",
+      "Fallback: use dependency graph reverse lookup for page-level testing."
+    ]
+  },
+  "react_cosmos": {
+    "status": "not_found",
+    "config_path": null,
+    "renderer_base": "http://localhost:5000/renderer.html",
+    "playground_base": "http://localhost:5000",
+    "fixtures": [],
+    "notes": []
+  },
+  "detection": {
+    "storybook": {
+      "detected": false
+    },
+    "react_cosmos": {
+      "detected": false,
+      "config_path": null
+    },
+    "package_json": null
+  }
+}

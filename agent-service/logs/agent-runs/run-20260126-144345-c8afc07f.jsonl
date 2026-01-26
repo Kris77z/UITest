@@ -1,0 +1,17 @@
+{"type": "request", "timestamp": "14:43:45", "target_url": "http://localhost:3002", "project_path": "/Users/applychart/Desktop/开发/aicoin-web/aicoin-universal-web"}
+{"type": "status", "timestamp": "14:43:45", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "14:43:45", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "14:43:45", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "14:43:45", "message": "✅ 发现 48 个页面"}
+{"type": "status", "timestamp": "14:43:54", "message": "🎯 依赖回溯命中 1 个入口页面"}
+{"type": "status", "timestamp": "14:43:54", "message": "🎯 Focus mode: 扫描 1 个变更页面"}
+{"type": "status", "timestamp": "14:43:54", "message": "🧭 扫描列表: /:locale/(dashboard)/drop-radar/:id"}
+{"type": "status", "timestamp": "14:43:54", "message": "🔎 提取 /:locale/(dashboard)/drop-radar/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "14:44:36", "message": "🧠 AI 完成代码意图分析: 5 个文件"}
+{"type": "status", "timestamp": "14:44:36", "message": "⚠️ Active Exploration 失败: string indices must be integers, not 'str'"}
+{"type": "status", "timestamp": "14:44:36", "message": "📚 尝试加载 LLM 索引..."}
+{"type": "status", "timestamp": "14:44:36", "message": "✅ LLM 索引加载成功"}
+{"type": "status", "timestamp": "14:44:36", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "14:45:22", "message": "✅ LLM 响应完成 (共 1 轮对话)"}
+{"type": "status", "timestamp": "14:45:23", "message": "📊 测试方案生成完成"}
+{"type": "result", "timestamp": "14:45:23", "data": {"analysis": {"summary": "应用主要包含两个路由：登录表单和交互实验室。登录表单用于用户登录，交互实验室包含多种复杂的交互元素。", "complexity": "High", "key_findings": ["发现 1: 登录表单包含邮箱输入框、密码输入框和提交按钮。", "发现 2: 交互实验室包含多种复杂的交互元素，如下拉触发器、模态窗口、抽屉、表格、分页器、拖拽列表等。"], "risks": ["风险 1: 交互实验室的复杂交互可能导致测试难度增加。", "风险 2: 登录表单的错误处理逻辑需要详细测试。"]}, "reasoning": "应用主要包含两个路由：登录表单和交互实验室。登录表单用于用户登录，交互实验室包含多种复杂的交互元素。"}}

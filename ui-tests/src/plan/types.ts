@@ -13,6 +13,13 @@ export type PlanStep =
   | { op: 'drag'; target: PlanTarget; toTarget: PlanTarget }
   | { op: 'use_session'; session: string }
   | {
+      op: 'ux_check';
+      type?: 'a11y_basic' | 'a11y_full';
+      runOnly?: string[];
+      impactThreshold?: 'critical' | 'serious' | 'moderate' | 'minor';
+      scope?: 'page';
+    }
+  | {
       op: 'expect';
       type: 'visible' | 'hidden' | 'text' | 'url' | 'title' | 'enabled' | 'disabled';
       target?: PlanTarget;
@@ -65,6 +72,16 @@ export type PlanStepResult = {
   remediation?: string[];
   patches?: PlanPatch[];
   error?: string;
+  a11yPassed?: boolean;
+  violations?: Array<{
+    id: string;
+    impact?: string;
+    description?: string;
+    nodes?: Array<{
+      target: string[];
+      failureSummary?: string;
+    }>;
+  }>;
 };
 
 export type PlanRunResult = {
@@ -73,4 +90,12 @@ export type PlanRunResult = {
   startedAt: string;
   finishedAt?: string;
   steps: PlanStepResult[];
+  a11ySummary?: {
+    totalViolations: number;
+    stepsWithViolations: number;
+    violationsByStep: Array<{
+      index: number;
+      violations: NonNullable<PlanStepResult['violations']>;
+    }>;
+  };
 };

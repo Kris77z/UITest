@@ -1,0 +1,162 @@
+{
+  "run_id": "2026-01-26_17-05-03",
+  "target_url": "http://localhost:3002",
+  "mode": "orchestrated",
+  "start_time": "2026-01-26T17:05:03.144076",
+  "end_time": "2026-01-26T17:12:00.668386",
+  "status": "failed",
+  "total_steps": 10,
+  "final_result": "# 最终结论\n\n- **结论状态**: FAIL\n- **场景范围**: 验证详情页新增的概况、代币、新闻Tab，以及动态列表\n\n## 执行统计\n\n| 指标 | 数值 |\n|------|------|\n| 总场景数 | 1 |\n| 已执行 | 1 |\n| 通过 | 0 |\n| 失败 | 1 |\n\n## ❌ 失败的场景\n\n### 验证详情页新增的概况、代币、新闻Tab，以及动态列表\n- 执行步骤: 13 步\n- 失败原因:\n```\n测试场景：验证详情页新增的概况、代币、新闻Tab，以及动态列表\n\n一、步骤执行情况\n1. 从 drop-radar 页面进入详情页\n- 已在 /zh-Hans/drop-radar 页面点击 Edgen 卡片，浏览器打开了 Edgen 详情页，并成功切换到 URL 为 /zh-Hans/drop-radar/Edgen?id=6912b4cca905aa5c734a8813 的页面。\n- 该页面头图、项目信息、右侧信息流等均正常加载，可确认已进入目标项目详情页。\n\n2. 验证组件存在性（H5Header / Image / TweetStream / ProjectHeader / Layout / DetailContent）\n根据当前页面结构与视觉：\n- H5Header：顶部导航栏（包含 AiCoin Logo、“产品/K线/数据/要闻/快讯/VIP/市值/API/排行/旧版”等入口）正常显示，可视为 H5Header 组件。\n- Image：页头区域展示了项目大图/头像（Edgen 图标），详情页内也有投资机构头像、人物头像等多处图片组件，说明 Image 相关展示正常。\n- \n```\n\n## 建议\n\n### 建议补测\n- 重新验证场景「验证详情页新增的概况、代币、新闻Tab，以及动态列表」的测试步骤和预期结果\n\n### 建议修复\n- 检查失败场景的目标元素是否存在变更\n- 确认测试数据和环境状态是否正确\n- 查看详细日志定位具体失败点\n\n## 下一步\n\n- 优先修复失败场景后重新执行\n- 检查目标应用的功能实现是否符合预期",
+  "error_message": null,
+  "scenarios": [
+    {
+      "index": 0,
+      "name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "steps": [
+        "1. 从 drop-radar 页面点击卡片进入详情页",
+        "2. 验证页面中是否存在 'H5Header', 'Image', 'TweetStream', 'ProjectHeader', 'Layout', 'DetailContent' 组件",
+        "3. 验证概况、代币、新闻Tab，以及动态列表是否正常显示",
+        "4. 如果 /list 接口返回的参数里有 token symbol，验证代币Tab是否出现"
+      ],
+      "expected": "详情页的概况、代币、新闻Tab，以及动态列表应正常显示，如果 /list 接口返回的参数里有 token symbol，代币Tab应出现",
+      "success": false,
+      "result": "测试场景：验证详情页新增的概况、代币、新闻Tab，以及动态列表\n\n一、步骤执行情况\n1. 从 drop-radar 页面进入详情页\n- 已在 /zh-Hans/drop-radar 页面点击 Edgen 卡片，浏览器打开了 Edgen 详情页，并成功切换到 URL 为 /zh-Hans/drop-radar/Edgen?id=6912b4cca905aa5c734a8813 的页面。\n- 该页面头图、项目信息、右侧信息流等均正常加载，可确认已进入目标项目详情页。\n\n2. 验证组件存在性（H5Header / Image / TweetStream / ProjectHeader / Layout / DetailContent）\n根据当前页面结构与视觉：\n- H5Header：顶部导航栏（包含 AiCoin Logo、“产品/K线/数据/要闻/快讯/VIP/市值/API/排行/旧版”等入口）正常显示，可视为 H5Header 组件。\n- Image：页头区域展示了项目大图/头像（Edgen 图标），详情页内也有投资机构头像、人物头像等多处图片组件，说明 Image 相关展示正常。\n- ProjectHeader：在头图下方有“Edgen”项目名、订阅/关注按钮、以及项目简介（“Edgen（原 OpenSocial） 是一个由人工智能驱动的市场情报中心……”），该整体区域可视为 ProjectHeader 组件，展示正常。\n- Layout：页面采用左右分栏布局：左侧为项目概况区（融资信息、团队、关注列表等），右侧为动态信息流；整体排版清晰、无错位，可视为 Layout 组件工作正常。\n- DetailContent：在“概况”Tab 下，可以看到“融资总额 $11.0M”、投资机构列表、团队成员、关注列表等详细内容区域，说明 DetailContent 区块内容正常渲染。\n- TweetStream：右侧是由 HTX、PANews、Binance 等账号发布的多条与 EDGEN 相关的动态卡片（带头像、昵称、时间和正文等），呈列表连续加载，可视为 TweetStream 或动态列表组件，能正常滚动查看更多。\n\n=> 结论：上述 H5Header、Image、TweetStream、ProjectHeader、Layout、DetailContent 对应的界面元素均能在 Edgen 详情页中看到，表现正常。\n\n3. 验证概况、代币、新闻 Tab 及动态列表\n- Tab 区域：项目标题下方可见 3 个 Tab：\n  - 「概况」(当前选中)\n  - 「任务」\n  - 「新闻」\n- 在当前视图以及通过搜索“代币”文本的方式检查后，没有发现“代币”Tab 按钮或类似 Tab 入口。\n- 动态列表：右侧动态流展示了多条与 EDGEN 相关的更新，包括 HTX、PANews、Binance 等账户的卡片，并有“查看更多”按钮，说明动态列表加载和交互正常。\n\n=> 结论：\n- 概况 Tab：存在且内容展示正常。\n- 新闻 Tab：存在（标签可见），可切换入口正常显示。\n- 代币 Tab：在本次 Edgen 详情页中未找到“代币”Tab。\n- 动态列表：右侧动态/Tweet 流展示正常，满足预期中的“动态列表应正常显示”。\n\n4. /list 接口 token symbol 与代币 Tab 关系验证\n- 本次测试环境下，仅能通过 UI 观察前端页面，无法直接查看 /list 接口返回的数据内容，因此不知道该接口是否为 Edgen 项目返回了 token symbol。\n- 基于当前可见结果：Edgen 详情页上没有出现“代币”Tab。\n- 因此：\n  - 若 /list 接口在当前环境中**没有**返回 token symbol，则“代币Tab不出现”是符合预期的，前端行为正确；\n  - 若 /list 接口实际上**已经返回了** token symbol，但前端仍未渲染“代币Tab”，则与预期不符，需要开发进一步排查。\n\n二、与预期结果对比\n预期：\n1) 详情页的概况、代币、新闻Tab，以及动态列表应正常显示；\n2) 如果 /list 接口返回的参数里有 token symbol，代币Tab应出现。\n\n本次观测结果：\n- 概况 Tab：存在且内容正常 —— **符合预期**。\n- 新闻 Tab：存在且入口正常展示 —— **符合预期**。\n- 代币 Tab：当前页面未见“代币”Tab —— 是否符合预期取决于后端 /list 是否返回 token symbol，前端侧仅能确认“未显示”。\n- 动态列表（TweetStream）：右侧信息流正常显示多条与 EDGEN 相关的动态 —— **符合预期**。\n\n三、最终结论（简洁摘要）\n- 已完成场景中要求的所有操作与页面验证。\n- Edgen 详情页中：H5Header、Image、ProjectHeader、Layout、DetailContent、TweetStream（动态列表）等界面元素均存在且展示正常；概况、新闻 Tab 正常显示，动态列表正常。\n- 页面上未发现“代币”Tab。由于本次测试无法直接查看 /list 接口返回值，无法确定是否存在 token symbol，因此“代币Tab是否按条件出现”这一点结果**不确定**，需要结合后端接口返回数据进一步确认。\n- 整体结论：本场景测试结果为**部分满足预期，代币Tab 相关逻辑需结合接口返回再确认**。",
+      "steps_taken": 13,
+      "start_time": null,
+      "end_time": "2026-01-26T17:12:00.651094"
+    }
+  ],
+  "step_records": [
+    {
+      "step_number": 1,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "click",
+      "thought": "点击“回到首页”按钮，尝试返回可正常访问的首页以寻找 drop-radar 页面入口。",
+      "url": "http://localhost:3002/zh-Hans",
+      "title": "localhost:3002/zh-Hans",
+      "timestamp": "2026-01-26T17:05:22.953574",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 2,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "click",
+      "thought": "再次点击“回到首页”按钮以尝试进入正常首页，为后续查找 drop-radar 页面做准备。",
+      "url": "http://localhost:3002/zh-Hans",
+      "title": "AiCoin - 为价值，更高效 - AiCoin",
+      "timestamp": "2026-01-26T17:05:31.842342",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 3,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "click",
+      "thought": "点击顶部 Home 链接尝试进入正常首页，然后在新页面中查找 drop-radar 入口。",
+      "url": "http://localhost:3002/zh-Hans",
+      "title": "AiCoin - 为价值，更高效 - AiCoin",
+      "timestamp": "2026-01-26T17:05:43.158754",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 4,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "navigate",
+      "thought": "直接导航到可能的 drop-radar 列表地址 http://localhost:3002/drop-radar，以摆脱 500 错误页并开始执行测试场景。",
+      "url": "http://localhost:3002/zh-Hans",
+      "title": "AiCoin - 为价值，更高效 - AiCoin",
+      "timestamp": "2026-01-26T17:05:55.614096",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 5,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "click",
+      "thought": "点击列表中的一个卡片（Edgen 记录）进入对应的详情页。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-26T17:06:17.454676",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 6,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "click",
+      "thought": "点击 Edgen 卡片的图片元素尝试进入详情页。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-26T17:06:47.099503",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 7,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "click",
+      "thought": "点击 Edgen 卡片的主图像元素 [1065]，期望跳转到 Edgen 的详情页，为后续组件和 Tab 验证做准备。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-26T17:07:06.850384",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 8,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "switch",
+      "thought": "切换到 Edgen 详情页 tab (85EA)，为验证组件和概况/代币/新闻 Tab 及动态列表做准备。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-26T17:07:34.138870",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 10,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "find_text, wait, done",
+      "thought": "在详情页中搜索“代币”文本确认是否存在代币Tab，然后结束场景并用简洁中文总结测试结果与是否满足预期。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar/Edgen?id=6912b4cca905aa5c734a8813",
+      "title": "Edgen - 空投雷达 - AiCoin",
+      "timestamp": "2026-01-26T17:09:29.690978",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 12,
+      "scenario_index": 0,
+      "scenario_name": "验证详情页新增的概况、代币、新闻Tab，以及动态列表",
+      "action": "done",
+      "thought": "结束本次唯一测试场景，并向用户提供简洁的中文结果总结与结论。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar/Edgen?id=6912b4cca905aa5c734a8813",
+      "title": "Edgen - 空投雷达 - AiCoin",
+      "timestamp": "2026-01-26T17:11:18.105546",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    }
+  ],
+  "accessibility": []
+}

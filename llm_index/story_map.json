@@ -1,0 +1,2641 @@
+{
+  "status": "storybook_found",
+  "components": [
+    {
+      "file": "demo-app/src/components/Button.stories.tsx",
+      "story_id": "demo-app-button--default",
+      "url": "http://localhost:6006/?path=/story/demo-app-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-native-web-vite/template/cli/js/Header.stories.jsx",
+      "story_id": "reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-native-web-vite/template/cli/js/Page.stories.jsx",
+      "story_id": "reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-native-web-vite/template/cli/js/Button.stories.jsx",
+      "story_id": "reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-native-web-vite/template/cli/ts/Button.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-native-web-vite/template/cli/ts/Page.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-native-web-vite/template/cli/ts/Header.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-native-web-vite-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/html-vite/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-html-vite-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-html-vite-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/html-vite/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-html-vite-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-html-vite-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/html-vite/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-html-vite-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-html-vite-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/html-vite/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-html-vite-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-html-vite-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/html-vite/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-html-vite-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-html-vite-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/html-vite/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-html-vite-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-html-vite-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/preact-vite/template/cli/Header.stories.jsx",
+      "story_id": "reference_code-storybook-code-frameworks-preact-vite-template-cli-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-preact-vite-template-cli-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/preact-vite/template/cli/Page.stories.jsx",
+      "story_id": "reference_code-storybook-code-frameworks-preact-vite-template-cli-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-preact-vite-template-cli-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/preact-vite/template/cli/Button.stories.jsx",
+      "story_id": "reference_code-storybook-code-frameworks-preact-vite-template-cli-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-preact-vite-template-cli-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories_nextjs-default-ts/NextHeader.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-default-ts-nextheader--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-default-ts-nextheader--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories_nextjs-default-ts/ServerActions.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-default-ts-serveractions--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-default-ts-serveractions--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories_nextjs-default-ts/GetImageProps.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-default-ts-getimageprops--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-default-ts-getimageprops--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories_nextjs-default-ts/Redirect.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-default-ts-redirect--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-default-ts-redirect--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/RSC.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-rsc--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-rsc--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/Navigation.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-navigation--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-navigation--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/Head.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-head--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-head--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/Link.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-link--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-link--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/Router.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-router--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-router--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/ImageLegacy.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-imagelegacy--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-imagelegacy--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/StyledJsx.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-styledjsx--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-styledjsx--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/Font.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-font--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-font--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/Image.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-image--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-image--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories/DynamicImport.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-dynamicimport--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-dynamicimport--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories_nextjs-prerelease/NextHeader.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-prerelease-nextheader--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-prerelease-nextheader--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories_nextjs-prerelease/ServerActions.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-prerelease-serveractions--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-prerelease-serveractions--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories_nextjs-prerelease/GetImageProps.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-prerelease-getimageprops--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-prerelease-getimageprops--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/stories_nextjs-prerelease/Redirect.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-prerelease-redirect--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-stories_nextjs-prerelease-redirect--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/ember/template/cli/Button.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-ember-template-cli-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-ember-template-cli-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-vite/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-react-vite-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-vite-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-vite/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-react-vite-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-vite-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-vite/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-react-vite-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-vite-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-vite/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-react-vite-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-vite-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-vite/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-react-vite-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-vite-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-vite/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-react-vite-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-vite-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/web-components-vite/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-web-components-vite-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-web-components-vite-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/web-components-vite/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-web-components-vite-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-web-components-vite-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/web-components-vite/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-web-components-vite-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-web-components-vite-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/web-components-vite/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-web-components-vite-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-web-components-vite-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/web-components-vite/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-web-components-vite-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-web-components-vite-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/web-components-vite/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-web-components-vite-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-web-components-vite-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/sveltekit/template/stories_svelte-kit-skeleton-ts/modules/state.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-state--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-state--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/sveltekit/template/stories_svelte-kit-skeleton-ts/modules/hrefs.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-hrefs--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-hrefs--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/sveltekit/template/stories_svelte-kit-skeleton-ts/modules/environment.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-environment--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-environment--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/sveltekit/template/stories_svelte-kit-skeleton-ts/modules/paths.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-paths--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-paths--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/sveltekit/template/stories_svelte-kit-skeleton-ts/modules/forms.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-forms--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-forms--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/sveltekit/template/stories_svelte-kit-skeleton-ts/modules/stores.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-stores--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-stores--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/sveltekit/template/stories_svelte-kit-skeleton-ts/modules/navigation.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-navigation--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-sveltekit-template-stories_svelte-kit-skeleton-ts-modules-navigation--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/vue3-vite/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-vue3-vite-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-vue3-vite-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/vue3-vite/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-vue3-vite-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-vue3-vite-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/vue3-vite/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-vue3-vite-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-vue3-vite-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/vue3-vite/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-vue3-vite-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-vue3-vite-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/vue3-vite/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-vue3-vite-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-vue3-vite-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/vue3-vite/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-vue3-vite-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-vue3-vite-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/cli/button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-cli-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-cli-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/cli/page.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-cli-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-cli-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/cli/header.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-cli-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-cli-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/others/app-initializer-use-factory/app-initializer-use-factory.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-others-app-initializer-use-factory-app-initializer-use-factory--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-others-app-initializer-use-factory-app-initializer-use-factory--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/others/issues/12009-unknown-component.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-others-issues-12009-unknown-component--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-others-issues-12009-unknown-component--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/argTypes/doc-pipe/doc-pipe.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-argtypes-doc-pipe-doc-pipe--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-argtypes-doc-pipe-doc-pipe--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/argTypes/doc-button/doc-button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-argtypes-doc-button-doc-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-argtypes-doc-button-doc-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/argTypes/doc-injectable/doc-injectable.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-argtypes-doc-injectable-doc-injectable--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-argtypes-doc-injectable-doc-injectable--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/argTypes/doc-directive/doc-directive.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-argtypes-doc-directive-doc-directive--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-argtypes-doc-directive-doc-directive--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/core/styles/story-styles.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-core-styles-story-styles--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-core-styles-story-styles--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/core/parameters/bootstrap-options.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-core-parameters-bootstrap-options--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-core-parameters-bootstrap-options--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/core/moduleMetadata/merge-default-and-story.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-core-modulemetadata-merge-default-and-story--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-core-modulemetadata-merge-default-and-story--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/core/moduleMetadata/in-stories.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-core-modulemetadata-in-stories--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-core-modulemetadata-in-stories--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/core/moduleMetadata/in-export-default.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-core-modulemetadata-in-export-default--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-core-modulemetadata-in-export-default--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/core/decorators/componentWrapperDecorator/decorators.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-core-decorators-componentwrapperdecorator-decorators--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-core-decorators-componentwrapperdecorator-decorators--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/core/decorators/theme-decorator/decorators.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-core-decorators-theme-decorator-decorators--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-core-decorators-theme-decorator-decorators--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-with-inheritance/base-button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-with-inheritance-base-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-with-inheritance-base-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-with-inheritance/icon-button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-with-inheritance-icon-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-with-inheritance-icon-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-with-template/template.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-with-template-template--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-with-template-template--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-without-selector/without-selector.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-without-selector-without-selector--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-without-selector-without-selector--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-without-selector/without-selector-ng-component-outlet.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-without-selector-without-selector-ng-component-outlet--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-without-selector-without-selector-ng-component-outlet--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-with-ng-on-destroy/component-with-on-destroy.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-with-ng-on-destroy-component-with-on-destroy--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-with-ng-on-destroy-component-with-on-destroy--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-with-ng-content/ng-content-simple.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-with-ng-content-ng-content-simple--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-with-ng-content-ng-content-simple--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-with-ng-content/ng-content-about-parent.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-with-ng-content-ng-content-about-parent--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-with-ng-content-ng-content-about-parent--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-with-on-push/on-push.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-with-on-push-on-push--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-with-on-push-on-push--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/component-with-pipe/custom-pipes.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-component-with-pipe-custom-pipes--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-component-with-pipe-custom-pipes--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/ng-module/import-module.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-ng-module-import-module--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-ng-module-import-module--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/ng-module/import-module-chip.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-ng-module-import-module-chip--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-ng-module-import-module-chip--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/ng-module/import-module-for-root.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-ng-module-import-module-for-root--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-ng-module-import-module-for-root--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories/basics/angular-forms/customControlValueAccessor/custom-cva-component.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-basics-angular-forms-customcontrolvalueaccessor-custom-cva-component--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-basics-angular-forms-customcontrolvalueaccessor-custom-cva-component--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories_angular-cli-default-ts/signal/button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-stories_angular-cli-default-ts-signal-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-stories_angular-cli-default-ts-signal-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/angular/template/stories_angular-cli-prerelease/signal/button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-angular-template-stories_angular-cli-prerelease-signal-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-angular-template-stories_angular-cli-prerelease-signal-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-webpack5/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-react-webpack5-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-webpack5-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-webpack5/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-react-webpack5-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-webpack5-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-webpack5/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-react-webpack5-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-webpack5-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-webpack5/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-react-webpack5-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-webpack5-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-webpack5/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-react-webpack5-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-webpack5-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/react-webpack5/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-react-webpack5-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-react-webpack5-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/svelte-vite/template/stories_svelte-vite-default-js/docgen/jsdoc.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-js-docgen-jsdoc--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-js-docgen-jsdoc--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/svelte-vite/template/stories_svelte-vite-default-ts/docgen/jsdoc.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-jsdoc--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-jsdoc--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/svelte-vite/template/stories_svelte-vite-default-ts/docgen/ts-referenced-prop-types.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-ts-referenced-prop-types--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-ts-referenced-prop-types--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/svelte-vite/template/stories_svelte-vite-default-ts/docgen/ts-legacy.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-ts-legacy--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-ts-legacy--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/svelte-vite/template/stories_svelte-vite-default-ts/docgen/ts-inline-prop-types.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-ts-inline-prop-types--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-ts-inline-prop-types--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/svelte-vite/template/stories_svelte-vite-default-ts/docgen/ts.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-ts--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-svelte-vite-template-stories_svelte-vite-default-ts-docgen-ts--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/RSC.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-rsc--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-rsc--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/Navigation.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-navigation--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-navigation--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/Head.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-head--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-head--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/Link.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-link--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-link--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/Router.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-router--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-router--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/NextHeader.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-nextheader--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-nextheader--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/ServerActions.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-serveractions--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-serveractions--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/GetImageProps.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-getimageprops--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-getimageprops--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/Redirect.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-redirect--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-redirect--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/ImageLegacy.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-imagelegacy--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-imagelegacy--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/StyledJsx.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-styledjsx--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-styledjsx--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/Font.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-font--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-font--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/Image.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-image--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-image--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/stories/DynamicImport.stories.tsx",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-dynamicimport--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-dynamicimport--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/frameworks/nextjs-vite/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-frameworks-nextjs-vite-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-frameworks-nextjs-vite-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/.storybook/bench/bench.stories.tsx",
+      "story_id": "reference_code-storybook-code-.storybook-bench-bench--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-.storybook-bench-bench--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/onboarding/example-stories/Button.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-onboarding-example-stories-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-onboarding-example-stories-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/onboarding/src/components/Confetti/Confetti.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-onboarding-confetti-confetti--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-onboarding-confetti-confetti--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/onboarding/src/components/List/List.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-onboarding-list-list--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-onboarding-list-list--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/onboarding/src/features/IntentSurvey/IntentSurvey.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-onboarding-features-intentsurvey-intentsurvey--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-onboarding-features-intentsurvey-intentsurvey--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/onboarding/src/features/SplashScreen/SplashScreen.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-onboarding-features-splashscreen-splashscreen--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-onboarding-features-splashscreen-splashscreen--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/themes/template/stories/parameters.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-themes-template-parameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-themes-template-parameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/themes/template/stories/globals.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-themes-template-globals--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-themes-template-globals--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/themes/template/stories/decorators.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-themes-template-decorators--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-themes-template-decorators--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/a11y/src/components/TestDiscrepancyMessage.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-a11y-testdiscrepancymessage--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-a11y-testdiscrepancymessage--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/a11y/src/components/A11YPanel.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-a11y-a11ypanel--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-a11y-a11ypanel--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/a11y/src/components/VisionSimulator.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-a11y-visionsimulator--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-a11y-visionsimulator--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/a11y/src/components/Report/Report.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-a11y-report-report--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-a11y-report-report--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/a11y/template/stories/parameters.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-a11y-template-parameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-a11y-template-parameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/a11y/template/stories/tests.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-a11y-template-tests--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-a11y-template-tests--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/pseudo-states/src/stories/Input.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-pseudo-states-input--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-pseudo-states-input--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/pseudo-states/src/stories/Button.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-pseudo-states-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-pseudo-states-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/pseudo-states/src/stories/CustomElement.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-pseudo-states-customelement--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-pseudo-states-customelement--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/pseudo-states/src/stories/ShadowRootWithPart.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-pseudo-states-shadowrootwithpart--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-pseudo-states-shadowrootwithpart--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/pseudo-states/src/stories/Portal.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-pseudo-states-portal--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-pseudo-states-portal--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/pseudo-states/src/stories/CustomElementNested.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-pseudo-states-customelementnested--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-pseudo-states-customelementnested--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/pseudo-states/src/stories/CSSAtRules.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-pseudo-states-cssatrules--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-pseudo-states-cssatrules--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/pseudo-states/src/stories/ShadowRoot.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-pseudo-states-shadowroot--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-pseudo-states-shadowroot--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/links/template/stories/linkto.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-links-template-linkto--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-links-template-linkto--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/links/template/stories/decorator.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-links-template-decorator--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-links-template-decorator--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/links/template/stories/hrefto.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-links-template-hrefto--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-links-template-hrefto--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Controls.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-controls--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-controls--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Anchor.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-anchor--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-anchor--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Markdown.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-markdown--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-markdown--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Source.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-source--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-source--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Story.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-story--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-story--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/DocsPage.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-docspage--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-docspage--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Description.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-description--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-description--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Canvas.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-canvas--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-canvas--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Stories.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-stories--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-stories--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/ArgTypes.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-argtypes--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-argtypes--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Subtitle.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-subtitle--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-subtitle--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Primary.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-primary--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-primary--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/blocks/Title.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-blocks-title--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-blocks-title--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/Boolean.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-boolean--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-boolean--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/Files.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-files--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-files--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/Color.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-color--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-color--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/Number.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-number--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-number--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/Range.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-range--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-range--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/Date.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-date--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-date--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/Text.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-text--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-text--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/Object.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-object--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-object--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/Source.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-source--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-source--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/Story.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-story--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-story--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/Typeset.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-typeset--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-typeset--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/DocsPage.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-docspage--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-docspage--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/IconGallery.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-icongallery--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-icongallery--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/ColorPalette.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-colorpalette--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-colorpalette--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/Preview.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-preview--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-preview--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/Title.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-title--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-title--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/EmptyBlock.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-emptyblock--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-emptyblock--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/TableOfContents.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-tableofcontents--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-tableofcontents--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ButtonNoAutodocs.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-buttonnoautodocs--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-buttonnoautodocs--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ButtonWithMetaDescriptionAsParameter.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetadescriptionasparameter--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetadescriptionasparameter--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/Button.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/EmptyArgTypes.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-emptyargtypes--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-emptyargtypes--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/CanvasParameters.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-canvasparameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-canvasparameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ButtonWithMetaSubtitleAsBoth.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetasubtitleasboth--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetasubtitleasboth--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ControlsWithSubcomponentsParameters.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-controlswithsubcomponentsparameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-controlswithsubcomponentsparameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/SourceParameters.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-sourceparameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-sourceparameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ButtonWithMetaDescriptionAsBoth.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetadescriptionasboth--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetadescriptionasboth--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ButtonWithMetaSubtitleAsDocsSubtitle.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetasubtitleasdocssubtitle--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetasubtitleasdocssubtitle--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/StoryParameters.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-storyparameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-storyparameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/StoriesParameters.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-storiesparameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-storiesparameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ButtonWithMetaDescriptionAsComment.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetadescriptionascomment--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetadescriptionascomment--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ArgTypesParameters.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-argtypesparameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-argtypesparameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/DocsPageParameters.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-docspageparameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-docspageparameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ButtonReadonly.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-buttonreadonly--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-buttonreadonly--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ButtonSomeAutodocs.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-buttonsomeautodocs--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-buttonsomeautodocs--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ControlsParameters.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-controlsparameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-controlsparameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ArgTypesWithSubcomponentsParameters.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-argtypeswithsubcomponentsparameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-argtypeswithsubcomponentsparameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/examples/ButtonWithMetaSubtitleAsComponentSubtitle.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetasubtitleascomponentsubtitle--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-examples-buttonwithmetasubtitleascomponentsubtitle--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/ArgsTable/ArgsTable.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-argstable-argstable--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-argstable-argstable--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/ArgsTable/TabbedArgsTable.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-argstable-tabbedargstable--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-argstable-tabbedargstable--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/ArgsTable/SectionRow.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-argstable-sectionrow--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-argstable-sectionrow--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-argstable-argrow--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-argstable-argrow--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/options/SelectOptions.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-options-selectoptions--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-options-selectoptions--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/options/CheckOptions.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-options-checkoptions--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-options-checkoptions--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/options/RadioOptions.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-options-radiooptions--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-options-radiooptions--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/src/blocks/controls/react-editable-json-tree/JsonNodes.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-blocks-controls-react-editable-json-tree-jsonnodes--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-blocks-controls-react-editable-json-tree-jsonnodes--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/toc/ignore-selector.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-toc-ignore-selector--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-toc-ignore-selector--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/toc/basic.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-toc-basic--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-toc-basic--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/toc/custom-title.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-toc-custom-title--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-toc-custom-title--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/toc/custom-selector.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-toc-custom-selector--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-toc-custom-selector--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docs2/button.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docs2-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docs2-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docs2/multiple-csf-files-a.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docs2-multiple-csf-files-a--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docs2-multiple-csf-files-a--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docs2/resolved-react.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docs2-resolved-react--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docs2-resolved-react--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docs2/multiple-csf-files-b.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docs2-multiple-csf-files-b--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docs2-multiple-csf-files-b--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/codePanel/index.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-docs-template-codepanel-index--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-codepanel-index--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docspage/override.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docspage-override--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docspage-override--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docspage/description.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docspage-description--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docspage-description--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docspage/autoplay.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docspage-autoplay--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docspage-autoplay--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docspage/basic.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docspage-basic--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docspage-basic--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docspage/overflow.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docspage-overflow--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docspage-overflow--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docspage/source.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docspage-source--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docspage-source--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docspage/extract-description.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docspage-extract-description--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docspage-extract-description--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docspage/error.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docspage-error--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docspage-error--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/docs/template/stories/docspage/iframe.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-docs-template-docspage-iframe--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-docs-template-docspage-iframe--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/vitest/src/components/RelativeTime.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-vitest-relativetime--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-vitest-relativetime--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/vitest/src/components/TestStatusIcon.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-vitest-teststatusicon--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-vitest-teststatusicon--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/vitest/src/components/GlobalErrorModal.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-vitest-globalerrormodal--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-vitest-globalerrormodal--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/vitest/src/components/TestProviderRender.stories.tsx",
+      "story_id": "reference_code-storybook-code-addons-vitest-testproviderrender--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-vitest-testproviderrender--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/vitest/template/stories/unhandled-errors.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-vitest-template-unhandled-errors--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-vitest-template-unhandled-errors--default"
+    },
+    {
+      "file": "reference_code/storybook/code/addons/vitest/template/stories/basics.stories.ts",
+      "story_id": "reference_code-storybook-code-addons-vitest-template-basics--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-addons-vitest-template-basics--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/preview-api/Errors.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-preview-api-errors--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-preview-api-errors--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/highlight/useHighlights.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-highlight-usehighlights--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-highlight-usehighlights--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/preview/preview-navigator.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-preview-preview-navigator--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-preview-preview-navigator--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/E.stories.ts",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-e--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-e--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/duplicate/SecondA.stories.js",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-duplicate-seconda--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-duplicate-seconda--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/duplicate/A.stories.js",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-duplicate-a--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-duplicate-a--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/errors/NoStories.stories.ts",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-errors-nostories--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-errors-nostories--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/errors/NoMeta.stories.ts",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-errors-nometa--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-errors-nometa--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/D.stories.jsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-d--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-d--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/A.stories.js",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-a--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-a--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/B.stories.ts",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-b--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-b--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/docs-id-generation/B.stories.jsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-docs-id-generation-b--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-docs-id-generation-b--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/docs-id-generation/A.stories.jsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-docs-id-generation-a--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-docs-id-generation-a--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/componentPath/extension.stories.js",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-componentpath-extension--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-componentpath-extension--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/componentPath/package.stories.js",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-componentpath-package--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-componentpath-package--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/componentPath/noExtension.stories.js",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-componentpath-noextension--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-componentpath-noextension--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/nested/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-nested-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-nested-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/second-nested/G.stories.ts",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-second-nested-g--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-second-nested-g--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/first-nested/deeply/Features.stories.jsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-first-nested-deeply-features--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-first-nested-deeply-features--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/src/first-nested/deeply/F.stories.js",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-first-nested-deeply-f--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-first-nested-deeply-f--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__mockdata__/deeply/nested/single/File.stories.ts",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__mockdata__-deeply-nested-single-file--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__mockdata__-deeply-nested-single-file--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/__search-files-tests__/src/es-module.stories.js",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-__search-files-tests__-es-module--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-__search-files-tests__-es-module--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/save-story/mocks/export-variances.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-save-story-mocks-export-variances--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-save-story-mocks-export-variances--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/save-story/mocks/csf-variances.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-save-story-mocks-csf-variances--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-save-story-mocks-csf-variances--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/save-story/mocks/typescript-constructs.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-save-story-mocks-typescript-constructs--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-save-story-mocks-typescript-constructs--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/save-story/mocks/csf4-variances.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-save-story-mocks-csf4-variances--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-save-story-mocks-csf4-variances--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/save-story/mocks/unsupported-csf-variances.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-save-story-mocks-unsupported-csf-variances--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-save-story-mocks-unsupported-csf-variances--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/core-server/utils/save-story/mocks/data-variances.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-core-server-utils-save-story-mocks-data-variances--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-core-server-utils-save-story-mocks-data-variances--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/brand/StorybookLogo.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-brand-storybooklogo--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-brand-storybooklogo--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/brand/StorybookIcon.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-brand-storybookicon--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-brand-storybookicon--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Tabs/TabPanel.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tabs-tabpanel--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tabs-tabpanel--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Tabs/EmptyTabContent.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tabs-emptytabcontent--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tabs-emptytabcontent--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Tabs/Tabs.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tabs-tabs--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tabs-tabs--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Tabs/TabList.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tabs-tablist--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tabs-tablist--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Tabs/StatelessTabsView.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tabs-statelesstabsview--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tabs-statelesstabsview--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Tabs/TabsView.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tabs-tabsview--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tabs-tabsview--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/syntaxhighlighter/syntaxhighlighter.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-syntaxhighlighter-syntaxhighlighter--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-syntaxhighlighter-syntaxhighlighter--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Form/Input.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-form-input--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-form-input--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Form/Checkbox.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-form-checkbox--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-form-checkbox--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Form/Field.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-form-field--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-form-field--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Form/Select.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-form-select--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-form-select--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Form/Textarea.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-form-textarea--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-form-textarea--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Form/Radio.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-form-radio--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-form-radio--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/tooltip/TooltipNote.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tooltip-tooltipnote--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tooltip-tooltipnote--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/tooltip/TooltipProvider.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tooltip-tooltipprovider--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tooltip-tooltipprovider--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/tooltip/WithTooltip.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tooltip-withtooltip--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tooltip-withtooltip--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/tooltip/TooltipLinkList.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tooltip-tooltiplinklist--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tooltip-tooltiplinklist--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/tooltip/ListItem.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tooltip-listitem--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tooltip-listitem--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/tooltip/Tooltip.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tooltip-tooltip--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tooltip-tooltip--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/tooltip/TooltipMessage.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-tooltip-tooltipmessage--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-tooltip-tooltipmessage--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Card/Card.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-card-card--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-card-card--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/ErrorFormatter/ErrorFormatter.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-errorformatter-errorformatter--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-errorformatter-errorformatter--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Toolbar/AbstractToolbar.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-toolbar-abstracttoolbar--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-toolbar-abstracttoolbar--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Toolbar/Toolbar.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-toolbar-toolbar--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-toolbar-toolbar--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/ToggleButton/ToggleButton.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-togglebutton-togglebutton--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-togglebutton-togglebutton--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/ScrollArea/ScrollArea.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-scrollarea-scrollarea--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-scrollarea-scrollarea--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Popover/Popover.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-popover-popover--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-popover-popover--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Popover/PopoverProvider.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-popover-popoverprovider--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-popover-popoverprovider--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Button/Button.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-button-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-button-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Loader/Loader.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-loader-loader--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-loader-loader--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Collapsible/Collapsible.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-collapsible-collapsible--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-collapsible-collapsible--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/typography/DocumentWrapper.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-typography-documentwrapper--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-typography-documentwrapper--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Zoom/Zoom.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-zoom-zoom--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-zoom-zoom--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/placeholder/placeholder.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-placeholder-placeholder--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-placeholder-placeholder--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/ActionBar/ActionBar.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-actionbar-actionbar--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-actionbar-actionbar--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/ProgressSpinner/ProgressSpinner.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-progressspinner-progressspinner--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-progressspinner-progressspinner--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/ActionList/ActionList.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-actionlist-actionlist--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-actionlist-actionlist--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Select/Select.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-select-select--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-select-select--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Select/SelectOption.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-select-selectoption--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-select-selectoption--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Bar/Bar.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-bar-bar--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-bar-bar--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Bar/FlexBar.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-bar-flexbar--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-bar-flexbar--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/icon/icon.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-icon-icon--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-icon-icon--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Modal/Modal.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-modal-modal--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-modal-modal--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/spaced/Spaced.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-spaced-spaced--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-spaced-spaced--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Badge/Badge.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-badge-badge--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-badge-badge--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/typography/link/link.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-typography-link-link--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-typography-link-link--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/components/components/Button/helpers/InteractiveTooltipWrapper.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-button-helpers-interactivetooltipwrapper--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-button-helpers-interactivetooltipwrapper--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/settings/about.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-settings-about--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-settings-about--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/settings/whats_new_footer.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-settings-whats-new-footer--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-settings-whats-new-footer--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/settings/shortcuts.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-settings-shortcuts--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-settings-shortcuts--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/settings/SettingsFooter.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-settings-settingsfooter--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-settings-settingsfooter--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/settings/GuidePage.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-settings-guidepage--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-settings-guidepage--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/container/Menu.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-container-menu--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-container-menu--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/container/Panel.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-container-panel--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-container-panel--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/TextFlip.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-textflip--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-textflip--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/Menu.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-menu--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-menu--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/SidebarBottom.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-sidebarbottom--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-sidebarbottom--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/TestingWidget.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-testingwidget--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-testingwidget--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/Tree.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-tree--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-tree--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/IconSymbols.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-iconsymbols--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-iconsymbols--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/SearchResults.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-searchresults--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-searchresults--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/TagsFilter.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-tagsfilter--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-tagsfilter--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/FileSearchListSkeleton.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-filesearchlistskeleton--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-filesearchlistskeleton--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/Explorer.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-explorer--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-explorer--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/Refs.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-refs--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-refs--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/Heading.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-heading--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-heading--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/TreeNode.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-treenode--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-treenode--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/TagsFilterPanel.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-tagsfilterpanel--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-tagsfilterpanel--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/FileSearchModal.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-filesearchmodal--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-filesearchmodal--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/Search.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-search--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-search--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/FileSearchList.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-filesearchlist--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-filesearchlist--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/Sidebar.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-sidebar--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-sidebar--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/ChecklistWidget.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-checklistwidget--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-checklistwidget--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/sidebar/useDynamicFavicon.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-sidebar-usedynamicfavicon--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-sidebar-usedynamicfavicon--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/upgrade/UpgradeBlock.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-upgrade-upgradeblock--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-upgrade-upgradeblock--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/panel/Panel.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-panel-panel--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-panel-panel--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/layout/Layout.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-layout-layout--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-layout-layout--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/error-boundary/ManagerErrorBoundary.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-error-boundary-managererrorboundary--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-error-boundary-managererrorboundary--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/Particles/Particles.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-particles-particles--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-particles-particles--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/Optional/Optional.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-optional-optional--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-optional-optional--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/TourGuide/HighlightElement.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-tourguide-highlightelement--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-tourguide-highlightelement--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/TourGuide/TourGuide.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-tourguide-tourguide--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-tourguide-tourguide--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/preview/Iframe.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-preview-iframe--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-preview-iframe--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/preview/NumericInput.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-preview-numericinput--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-preview-numericinput--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/preview/Viewport.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-preview-viewport--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-preview-viewport--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/notifications/NotificationItem.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-notifications-notificationitem--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-notifications-notificationitem--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/notifications/NotificationList.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-notifications-notificationlist--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-notifications-notificationlist--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/preview/tools/zoom.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-preview-tools-zoom--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-preview-tools-zoom--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/preview/tools/share.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-preview-tools-share--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-preview-tools-share--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/mobile/navigation/MobileNavigation.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-mobile-navigation-mobilenavigation--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-mobile-navigation-mobilenavigation--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/components/mobile/about/MobileAbout.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-mobile-about-mobileabout--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-mobile-about-mobileabout--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/manager/settings/Checklist/Checklist.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-manager-settings-checklist-checklist--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-manager-settings-checklist-checklist--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/controls/components/SaveStory.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-controls-savestory--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-controls-savestory--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/component-testing/components/InteractionsPanel.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-component-testing-interactionspanel--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-component-testing-interactionspanel--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/component-testing/components/MethodCall.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-component-testing-methodcall--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-component-testing-methodcall--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/component-testing/components/TestDiscrepancyMessage.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-component-testing-testdiscrepancymessage--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-component-testing-testdiscrepancymessage--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/component-testing/components/Interaction.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-component-testing-interaction--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-component-testing-interaction--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/component-testing/components/MatcherResult.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-component-testing-matcherresult--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-component-testing-matcherresult--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/component-testing/components/test-fn.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-component-testing-test-fn--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-component-testing-test-fn--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/component-testing/components/Toolbar.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-component-testing-toolbar--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-component-testing-toolbar--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/component-testing/components/StatusIcon.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-component-testing-statusicon--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-component-testing-statusicon--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/src/component-testing/components/StatusBadge.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-component-testing-statusbadge--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-component-testing-statusbadge--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/tags-add.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-tags-add--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-tags-add--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/loader-enhancements.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-loader-enhancements--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-loader-enhancements--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/autotitle.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-autotitle--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-autotitle--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/indexer.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-indexer--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-indexer--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/parameters.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-parameters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-parameters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/argtype.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-argtype--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-argtype--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/expect.stories.tsx",
+      "story_id": "reference_code-storybook-code-core-template-expect--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-expect--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/args.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-args--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-args--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/loaders.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-loaders--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-loaders--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/mount-in-play.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-mount-in-play--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-mount-in-play--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/argTypes.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-argtypes--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-argtypes--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/parameters-actions.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-parameters-actions--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-parameters-actions--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/rendering.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-rendering--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-rendering--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/globals.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-globals--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-globals--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/decorators.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-decorators--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-decorators--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/title.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-title--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-title--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/configs.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-configs--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-configs--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/order-of-hooks.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-order-of-hooks--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-order-of-hooks--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/hooks.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-hooks--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-hooks--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/layout.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-layout--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-layout--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/shortcuts.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-shortcuts--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-shortcuts--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/moduleMocking.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-modulemocking--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-modulemocking--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/tags-remove.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-tags-remove--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-tags-remove--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/exportOrder.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-exportorder--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-exportorder--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/interleavedExports.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-interleavedexports--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-interleavedexports--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/names.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-names--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-names--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/unicode.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-unicode--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-unicode--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/destructuring-not-transpiled.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-destructuring-not-transpiled--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-destructuring-not-transpiled--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/component-play.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-component-play--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-component-play--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/basics.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-basics--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-basics--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/before-each.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-before-each--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-before-each--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/tags-config.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-tags-config--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-tags-config--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/argMapping.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-argmapping--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-argmapping--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/spies.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-spies--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-spies--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/viewport/globals.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-viewport-globals--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-viewport-globals--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/test/NodeModuleMocking.stories.js",
+      "story_id": "reference_code-storybook-code-core-template-test-nodemodulemocking--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-test-nodemodulemocking--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/test/CjsNodeModuleMocking.stories.js",
+      "story_id": "reference_code-storybook-code-core-template-test-cjsnodemodulemocking--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-test-cjsnodemodulemocking--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/test/ModuleAutoMocking.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-test-moduleautomocking--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-test-moduleautomocking--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/test/ModuleMocking.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-test-modulemocking--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-test-modulemocking--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/test/ModuleSpyMocking.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-test-modulespymocking--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-test-modulespymocking--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/controls/sorting.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-controls-sorting--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-controls-sorting--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/controls/issues.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-controls-issues--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-controls-issues--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/controls/conditional.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-controls-conditional--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-controls-conditional--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/controls/matchers.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-controls-matchers--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-controls-matchers--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/controls/disable.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-controls-disable--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-controls-disable--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/controls/filters.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-controls-filters--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-controls-filters--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/controls/basics.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-controls-basics--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-controls-basics--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/backgrounds/globals.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-backgrounds-globals--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-backgrounds-globals--default"
+    },
+    {
+      "file": "reference_code/storybook/code/core/template/stories/toolbars/globals.stories.ts",
+      "story_id": "reference_code-storybook-code-core-template-toolbars-globals--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-core-template-toolbars-globals--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/src/__test__/Button.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-__test__-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-__test__-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/src/__test__/ComponentWithError.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-__test__-componentwitherror--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-__test__-componentwitherror--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/jsx-docgen.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-jsx-docgen--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-jsx-docgen--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/decorators.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-decorators--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-decorators--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/teardown.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-teardown--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-teardown--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/test-fn.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-test-fn--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-test-fn--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/errors.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-errors--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-errors--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/csf2.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-csf2--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-csf2--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/ts-argtypes.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-ts-argtypes--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-ts-argtypes--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/mount-in-play.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-mount-in-play--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-mount-in-play--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/csf4.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-csf4--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-csf4--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/js-argtypes.stories.jsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-js-argtypes--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-js-argtypes--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/csf1.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-csf1--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-csf1--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/stories/hooks.stories.tsx",
+      "story_id": "reference_code-storybook-code-renderers-react-template-hooks--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-hooks--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-react-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-react-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-react-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-react-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-react-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/react/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-react-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-react-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/src/__tests__/composeStories/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-__tests__-composestories-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-__tests__-composestories-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/ReactiveSlots.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-reactiveslots--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-reactiveslots--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/SourceDecorator.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-sourcedecorator--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-sourcedecorator--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/OverrideArgs.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-overrideargs--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-overrideargs--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/ScopedSlots.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-scopedslots--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-scopedslots--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/SourceCode.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-sourcecode--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-sourcecode--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/GlobalSetup.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-globalsetup--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-globalsetup--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/ReactiveArgs.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-reactiveargs--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-reactiveargs--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/mount-in-play.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-mount-in-play--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-mount-in-play--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/ReactiveDecorators.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-reactivedecorators--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-reactivedecorators--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/GlobalUsage.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-globalusage--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-globalusage--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/decorators.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-decorators--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-decorators--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/CustomRenderOptionsArgsFromData.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-customrenderoptionsargsfromdata--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-customrenderoptionsargsfromdata--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/CustomRenderFunctionalComponent.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-customrenderfunctionalcomponent--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-customrenderfunctionalcomponent--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/component-meta/TemplateSlots.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-templateslots--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-templateslots--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/component-meta/OptionApi.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-optionapi--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-optionapi--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/component-meta/DefineSlots.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-defineslots--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-defineslots--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/component-meta/ReferenceTypeEvents.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-referencetypeevents--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-referencetypeevents--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/component-meta/ReferenceTypeProps.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-referencetypeprops--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-referencetypeprops--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/component-meta/ReferenceTypeExposed.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-referencetypeexposed--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-referencetypeexposed--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/component-meta/TsNameExport.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-tsnameexport--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-tsnameexport--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/component-meta/TsComponent.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-tscomponent--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-tscomponent--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/vue3/template/stories_vue3-vite-default-ts/component-meta/DefineModel.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-definemodel--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-vue3-template-stories_vue3-vite-default-ts-component-meta-definemodel--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/web-components/template/stories/script.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-web-components-template-script--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-web-components-template-script--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/web-components/template/stories/demo-wc-card.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-web-components-template-demo-wc-card--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-web-components-template-demo-wc-card--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/web-components/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-web-components-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-web-components-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/web-components/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-web-components-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-web-components-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/web-components/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-web-components-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-web-components-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/web-components/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-web-components-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-web-components-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/web-components/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-web-components-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-web-components-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/web-components/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-web-components-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-web-components-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/preact/template/cli/Header.stories.jsx",
+      "story_id": "reference_code-storybook-code-renderers-preact-template-cli-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-preact-template-cli-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/preact/template/cli/Page.stories.jsx",
+      "story_id": "reference_code-storybook-code-renderers-preact-template-cli-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-preact-template-cli-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/preact/template/cli/Button.stories.jsx",
+      "story_id": "reference_code-storybook-code-renderers-preact-template-cli-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-preact-template-cli-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/preact/template/stories/react-compat.stories.jsx",
+      "story_id": "reference_code-storybook-code-renderers-preact-template-react-compat--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-preact-template-react-compat--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/html/template/cli/js/Header.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-html-template-cli-js-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-html-template-cli-js-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/html/template/cli/js/Page.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-html-template-cli-js-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-html-template-cli-js-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/html/template/cli/js/Button.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-html-template-cli-js-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-html-template-cli-js-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/html/template/cli/ts/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-html-template-cli-ts-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-html-template-cli-ts-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/html/template/cli/ts/Page.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-html-template-cli-ts-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-html-template-cli-ts-page--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/html/template/cli/ts/Header.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-html-template-cli-ts-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-html-template-cli-ts-header--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/svelte/src/__test__/composeStories/Button.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-svelte-__test__-composestories-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-svelte-__test__-composestories-button--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/svelte/template/stories/settled.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-svelte-template-settled--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-svelte-template-settled--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/svelte/template/stories/decorators.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-svelte-template-decorators--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-svelte-template-decorators--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/svelte/template/stories/mount-in-play.stories.ts",
+      "story_id": "reference_code-storybook-code-renderers-svelte-template-mount-in-play--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-svelte-template-mount-in-play--default"
+    },
+    {
+      "file": "reference_code/storybook/code/renderers/svelte/template/stories/args.stories.js",
+      "story_id": "reference_code-storybook-code-renderers-svelte-template-args--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-code-renderers-svelte-template-args--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/standalone-preview/stories/Component1.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-standalone-preview-component1--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-standalone-preview-component1--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/standalone-preview/stories/Component2.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-standalone-preview-component2--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-standalone-preview-component2--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/yarn-pnp/src/stories/Button.stories.ts",
+      "story_id": "reference_code-storybook-test-storybooks-yarn-pnp-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-yarn-pnp-button--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/yarn-pnp/src/stories/Page.stories.ts",
+      "story_id": "reference_code-storybook-test-storybooks-yarn-pnp-page--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-yarn-pnp-page--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/yarn-pnp/src/stories/Header.stories.ts",
+      "story_id": "reference_code-storybook-test-storybooks-yarn-pnp-header--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-yarn-pnp-header--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/ember-cli/stories/welcome-banner.stories.js",
+      "story_id": "reference_code-storybook-test-storybooks-ember-cli-welcome-banner--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-ember-cli-welcome-banner--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/ember-cli/stories/polyfill-example.stories.js",
+      "story_id": "reference_code-storybook-test-storybooks-ember-cli-polyfill-example--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-ember-cli-polyfill-example--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/ember-cli/stories/index.stories.js",
+      "story_id": "reference_code-storybook-test-storybooks-ember-cli-index--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-ember-cli-index--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react-vitest-3/stories/OtherComponent.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-othercomponent--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-othercomponent--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react-vitest-3/stories/Button.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-button--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react-vitest-3/stories/MyButton.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-mybutton--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-mybutton--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react-vitest-3/stories/AddonTest.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-addontest--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-addontest--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react-vitest-3/stories/UnhandledErrors.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-unhandlederrors--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-vitest-3-unhandlederrors--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react/stories/OtherComponent.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-othercomponent--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-othercomponent--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react/stories/Button.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-button--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react/stories/MyButton.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-mybutton--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-mybutton--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react/stories/AddonTest.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-addontest--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-addontest--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/react/stories/UnhandledErrors.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-unhandlederrors--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-react-unhandlederrors--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/Navigation.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-navigation--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-navigation--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/Head.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-head--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-head--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/Link.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-link--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-link--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/Router.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-router--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-router--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/NextHeader.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-nextheader--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-nextheader--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/GetImageProps.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-getimageprops--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-getimageprops--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/ImageLegacy.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-imagelegacy--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-imagelegacy--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/StyledJsx.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-styledjsx--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-styledjsx--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/Font.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-font--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-font--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/Image.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-image--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-image--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/nextjs/stories/DynamicImport.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-dynamicimport--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-nextjs-dynamicimport--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/vue3/stories/Button.stories.ts",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-vue3-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-vue3-button--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/portable-stories-kitchen-sink/svelte/stories/Button.stories.ts",
+      "story_id": "reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-svelte-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-portable-stories-kitchen-sink-svelte-button--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/external-docs/components/AccountForm.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-external-docs-accountform--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-external-docs-accountform--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/external-docs/components/button.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-external-docs-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-external-docs-button--default"
+    },
+    {
+      "file": "reference_code/storybook/test-storybooks/external-docs/components/emoji-button.stories.tsx",
+      "story_id": "reference_code-storybook-test-storybooks-external-docs-emoji-button--default",
+      "url": "http://localhost:6006/?path=/story/reference_code-storybook-test-storybooks-external-docs-emoji-button--default"
+    }
+  ],
+  "storybook_dir": null
+}

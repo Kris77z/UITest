@@ -1,7 +1,6 @@
 "use client";
 
 import { Play, Activity, Eye, Bug, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
 

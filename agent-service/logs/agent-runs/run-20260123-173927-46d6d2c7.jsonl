@@ -1,0 +1,23 @@
+{"type": "request", "timestamp": "17:39:27", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app"}
+{"type": "status", "timestamp": "17:39:27", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "17:39:27", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "17:39:27", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "17:39:27", "message": "✅ 发现 5 个页面"}
+{"type": "status", "timestamp": "17:39:29", "message": "🎯 依赖回溯命中 2 个入口页面"}
+{"type": "status", "timestamp": "17:39:29", "message": "🎯 Focus mode: 扫描 2 个变更页面"}
+{"type": "status", "timestamp": "17:39:29", "message": "🧭 扫描列表: /, /dashboard"}
+{"type": "status", "timestamp": "17:39:29", "message": "🔎 提取 / 页面 UI 元素..."}
+{"type": "status", "timestamp": "17:39:29", "message": "✅ /: 6 个 data-testid"}
+{"type": "status", "timestamp": "17:39:29", "message": "🔎 提取 /dashboard 页面 UI 元素..."}
+{"type": "status", "timestamp": "17:39:29", "message": "✅ /dashboard: 17 个 data-testid"}
+{"type": "status", "timestamp": "17:39:30", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "17:39:30", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "17:39:35", "message": "🔧 AI 正在深入分析..."}
+{"type": "status", "timestamp": "17:39:35", "message": "  🔍 获取页面 UI 元素 (/)"}
+{"type": "status", "timestamp": "17:39:35", "message": "  ✅ 获取页面 UI 元素 完成"}
+{"type": "status", "timestamp": "17:39:37", "message": "🔧 AI 正在深入分析..."}
+{"type": "status", "timestamp": "17:39:37", "message": "  🔍 获取页面 UI 元素 (/dashboard)"}
+{"type": "status", "timestamp": "17:39:38", "message": "  ✅ 获取页面 UI 元素 完成"}
+{"type": "status", "timestamp": "17:40:05", "message": "✅ LLM 响应完成 (共 3 轮对话)"}
+{"type": "status", "timestamp": "17:40:05", "message": "📊 测试方案生成完成"}
+{"type": "result", "timestamp": "17:40:05", "data": {"analysis": {"summary": "这是一个基于 Next.js 构建的 Web 应用，主要包含登录页面和仪表板页面。登录页面包含一个登录表单，用户可以通过输入邮箱和密码进行登录。仪表板页面包含导航、用户信息、欢迎卡片、概览区域、任务区域和分析区域等多个模块，用户可以在此页面查看和管理自己的任务。", "complexity": "Medium", "key_findings": ["发现 1: 登录页面和仪表板页面都受到了改动，需要对这两个页面进行全面的回归测试。", "发现 2: 仪表板页面包含多个模块和交互元素，测试的复杂度较高。"], "risks": ["风险 1: 如果登录功能存在问题，将影响用户访问仪表板页面。", "风险 2: 仪表板页面的任务管理功能如果出现问题，将影响用户的正常使用。"]}, "scenarios": [{"name": "登录功能测试", "route": "/", "steps": ["访问登录页面", "在邮箱输入框中输入有效的邮箱地址", "在密码输入框中输入有效的密码", "点击登录按钮"], "expected": "页面跳转到仪表板页面，显示用户的邮箱地址"}, {"name": "仪表板功能测试", "route": "/dashboard", "steps": ["访问仪表板页面", "检查页面标题是否为 'Dashboard'", "检查是否显示用户的邮箱地址", "检查是否显示欢迎卡片", "在新任务输入框中输入任务内容", "点击添加任务按钮"], "expected": "新添加的任务显示在任务列表中"}], "raw_plan": "# 测试计划\n\n## 一、前置检查\n\n在执行测试前，请确认以下条件已满足：\n\n| 检查项 | 预期状态 | 验证方式 |\n|:---|:---|:---|\n| 目标 URL 可访问 | HTTP 200 | 浏览器访问目标地址 |\n| 测试账号可用 | 凭据有效 | 使用测试账号登录 |\n| API 服务正常 | 接口响应 | 检查 /api/health 或关键接口 |\n\n## 二、测试场景\n\n### 场景 1: 登录功能测试\n\n**测试路由**: `/`\n\n**测试目标**: 验证用户可以通过输入有效的邮箱和密码进行登录\n\n**操作步骤**:\n1. 访问登录页面\n2. 在邮箱输入框中输入有效的邮箱地址\n3. 在密码输入框中输入有效的密码\n4. 点击登录按钮\n\n**预期结果**:\n- ✅ 页面跳转到仪表板页面\n- ✅ 显示用户的邮箱地址\n\n**边界情况**:\n| 输入条件 | 预期行为 |\n|:---|:---|\n| 空输入 | 显示 '请填写必填项' 错误提示 |\n| 无效格式 | 显示格式验证错误 |\n| 网络超时 | 显示重试按钮或错误信息 |\n\n### 场景 2: 仪表板功能测试\n\n**测试路由**: `/dashboard`\n\n**测试目标**: 验证用户可以在仪表板页面查看和管理自己的任务\n\n**操作步骤**:\n1. 访问仪表板页面\n2. 检查页面标题是否为 'Dashboard'\n3. 检查是否显示用户的邮箱地址\n4. 检查是否显示欢迎卡片\n5. 在新任务输入框中输入任务内容\n6. 点击添加任务按钮\n\n**预期结果**:\n- ✅ 新添加的任务显示在任务列表中\n\n**边界情况**:\n| 输入条件 | 预期行为 |\n|:---|:---|\n| 空输入 | 显示 '请填写必填项' 错误提示 |\n| 无效格式 | 显示格式验证错误 |\n| 网络超时 | 显示重试按钮或错误信息 |\n\n## 三、接口依赖\n\n| 接口 | 触发时机 | 成功响应 | 失败处理 |\n|:---|:---|:---|:---|\n| `POST /api/login` | 点击登录 | 返回 token | 显示错误消息 |\n| `GET /api/user` | 进入仪表板 | 用户数据 | 显示骨架屏 |\n\n## 四、风险提示\n\n- 🔴 **[高]** 如果登录功能存在问题，将影响用户访问仪表板页面\n- 🟡 **[中]** 仪表板页面的任务管理功能如果出现问题，将影响用户的正常使用", "reasoning": "这是一个基于 Next.js 构建的 Web 应用，主要包含登录页面和仪表板页面。登录页面包含一个登录表单，用户可以通过输入邮箱和密码进行登录。仪表板页面包含导航、用户信息、欢迎卡片、概览区域、任务区域和分析区域等多个模块，用户可以在此页面查看和管理自己的任务。", "surface_impacts": [{"route": "/", "entry": "src/app/page.tsx", "reasons": ["import chain: src/components/Button.tsx → src/app/page.tsx"], "risk": "medium"}, {"route": "/dashboard", "entry": "src/app/dashboard/page.tsx", "reasons": ["import chain: src/components/Button.tsx → src/app/dashboard/page.tsx"], "risk": "medium"}], "execution_order": ["/", "/dashboard"]}}

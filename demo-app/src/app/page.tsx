@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/Button";
+import { Input } from "@/components/Input";
 
 export default function LoginPage() {
   const router = useRouter();

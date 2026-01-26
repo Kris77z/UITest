@@ -55,3 +55,6 @@ coverage/
 # OS
 Thumbs.db
 .DS_Store
+
+# Reference code (large external repos)
+reference_code/

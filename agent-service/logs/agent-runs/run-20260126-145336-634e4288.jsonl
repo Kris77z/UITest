@@ -1,0 +1,17 @@
+{"type": "request", "timestamp": "14:53:36", "target_url": "http://localhost:3002", "project_path": "/Users/applychart/Desktop/开发/aicoin-web/aicoin-universal-web"}
+{"type": "status", "timestamp": "14:53:36", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "14:53:36", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "14:53:36", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "14:53:36", "message": "✅ 发现 48 个页面"}
+{"type": "status", "timestamp": "14:53:42", "message": "🎯 依赖回溯命中 1 个入口页面"}
+{"type": "status", "timestamp": "14:53:42", "message": "🎯 Focus mode: 扫描 1 个变更页面"}
+{"type": "status", "timestamp": "14:53:42", "message": "🧭 扫描列表: /:locale/(dashboard)/drop-radar/:id"}
+{"type": "status", "timestamp": "14:53:42", "message": "🔎 提取 /:locale/(dashboard)/drop-radar/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "14:54:26", "message": "🧠 AI 完成代码意图分析: 5 个文件"}
+{"type": "status", "timestamp": "14:54:26", "message": "⚠️ Active Exploration 失败: string indices must be integers, not 'str'"}
+{"type": "status", "timestamp": "14:54:26", "message": "📚 尝试加载 LLM 索引..."}
+{"type": "status", "timestamp": "14:54:26", "message": "✅ LLM 索引加载成功"}
+{"type": "status", "timestamp": "14:54:26", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "14:54:58", "message": "✅ LLM 响应完成 (共 1 轮对话)"}
+{"type": "status", "timestamp": "14:54:58", "message": "📊 测试方案生成完成"}
+{"type": "result", "timestamp": "14:54:58", "data": {"analysis": {"summary": "应用包含两个页面，一个是包含多种交互元素的实验室页面，一个是登录表单页面。", "complexity": "High", "key_findings": ["实验室页面包含多种交互元素，需要进行详细的测试", "登录表单页面需要验证表单提交的功能"], "risks": ["实验室页面的交互元素较多，如果其中任何一个元素的交互出现问题，都可能影响用户的使用体验", "登录表单页面如果出现问题，可能导致用户无法登录应用"]}, "scenarios": [{"name": "实验室页面交互测试", "route": "/lab", "steps": ["访问 /lab", "操作每个交互元素，如下拉触发器、模态窗口的打开按钮等", "验证每个元素的预期行为"], "expected": "每个元素的交互都应该符合预期"}, {"name": "登录表单测试", "route": "/", "steps": ["访问 /", "在 [data-testid='email-input'] 输入邮箱", "在 [data-testid='password-input'] 输入密码", "点击 [data-testid='submit-button']"], "expected": "应该能成功登录"}], "raw_plan": "# 测试计划\n\n## 一、前置检查\n\n在执行测试前，请确认以下条件已满足：\n\n| 检查项 | 预期状态 | 验证方式 |\n|:---|:---|:---|\n| 目标 URL 可访问 | HTTP 200 | 浏览器访问目标地址 |\n| 测试账号可用 | 凭据有效 | 使用测试账号登录 |\n\n## 二、测试场景\n\n### 场景 1: 实验室页面交互测试\n\n**测试路由**: `/lab`\n\n**测试目标**: 验证实验室页面的各种交互元素\n\n**操作步骤**:\n1. 访问页面 `/lab`\n2. 操作每个交互元素，如下拉触发器、模态窗口的打开按钮等\n3. 验证每个元素的预期行为\n\n**预期结果**:\n- ✅ 每个元素的交互都应该符合预期\n\n### 场景 2: 登录表单测试\n\n**测试路由**: `/`\n\n**测试目标**: 验证登录表单的功能\n\n**操作步骤**:\n1. 访问页面 `/`\n2. 在 [data-testid='email-input'] 输入邮箱\n3. 在 [data-testid='password-input'] 输入密码\n4. 点击 [data-testid='submit-button']\n\n**预期结果**:\n- ✅ 应该能成功登录\n\n## 三、风险提示\n\n- 🔴 **[高]** 实验室页面的交互元素较多，如果其中任何一个元素的交互出现问题，都可能影响用户的使用体验\n- 🟡 **[中]** 登录表单页面如果出现问题，可能导致用户无法登录应用", "reasoning": "应用包含两个页面，一个是包含多种交互元素的实验室页面，一个是登录表单页面。"}}

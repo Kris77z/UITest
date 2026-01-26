@@ -32,7 +32,8 @@ UI_EXTENSIONS = {".tsx", ".jsx", ".vue", ".svelte"}
 TESTID_PATTERN = re.compile(r'data-testid=["\']([^"\']+)["\']')
 ARIA_LABEL_PATTERN = re.compile(r'aria-label=["\']([^"\']+)["\']')
 ROLE_PATTERN = re.compile(r'role=["\']([^"\']+)["\']')
-COMPONENT_PATTERN = re.compile(r'<(Button|Input|Select|Checkbox|Radio|Dialog|Modal|Form|Link|TextArea)\b', re.IGNORECASE)
+# Match any tag starting with Uppercase letter (React Component convention)
+COMPONENT_PATTERN = re.compile(r'<([A-Z][a-zA-Z0-9]*)')
 
 
 # ---------------------------------------------------------------------------

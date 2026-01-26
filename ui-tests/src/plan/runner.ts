@@ -4,6 +4,7 @@ import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
+import { injectAxe, getViolations } from '@axe-core/playwright';
 import type { Plan, PlanPatch, PlanRunResult, PlanStep, PlanStepResult, PlanTarget } from './types';
 
 export class PlanRunError extends Error {
@@ -26,6 +27,18 @@ type RunOptions = {
 };
 
 const DEFAULT_SCREENSHOT_NAME = 'step';
+type AxeImpact = 'minor' | 'moderate' | 'serious' | 'critical';
+const IMPACT_ORDER: AxeImpact[] = ['minor', 'moderate', 'serious', 'critical'];
+
+type StepExecutionResult = {
+  violations?: Array<{
+    id: string;
+    impact?: string;
+    description?: string;
+    nodes?: Array<{ target: string[]; failureSummary?: string }>;
+  }>;
+  a11yPassed?: boolean;
+};
 
 const describeTarget = (target?: PlanTarget): string => {
   if (!target) return 'unknown-target';
@@ -189,6 +202,9 @@ const getErrorMessage = (error: unknown): string => {
 
 const classifyError = (message: string): string => {
   const lower = message.toLowerCase();
+  if (lower.includes('accessibility') || lower.includes('a11y')) {
+    return 'A11yViolation';
+  }
   if (lower.includes("timeout")) {
     if (lower.includes("navigation") || lower.includes("page.goto")) return "NavigationTimeout";
     return "Timeout";
@@ -212,6 +228,11 @@ const classifyError = (message: string): string => {
 
 const remediationHints = (errorType: string): string[] => {
   switch (errorType) {
+    case "A11yViolation":
+      return [
+        "Fix critical/serious accessibility violations reported by axe (labels, contrast, roles).",
+        "Use accessible names (aria-label/role) and ensure interactive elements are keyboard reachable.",
+      ];
     case "SelectorAmbiguous":
       return [
         "Refine the selector with role + name or data-testid.",
@@ -379,27 +400,57 @@ const suggestPatches = (step: PlanStep, stepIndex: number, errorType: string): P
   return patches;
 };
 
-const executeStep = async (page: Page, step: PlanStep, baseUrl?: string): Promise<void> => {
+const runA11yCheck = async (
+  page: Page,
+  step: Extract<PlanStep, { op: 'ux_check' }>,
+): Promise<StepExecutionResult> => {
+  await injectAxe(page);
+  const rawViolations = await getViolations(page, {
+    runOnly: step.runOnly ?? ['wcag2a', 'wcag2aa'],
+  });
+  const minImpact = step.impactThreshold ?? 'serious';
+  const filtered = rawViolations.filter((v) => {
+    if (!v.impact) return true;
+    const idx = IMPACT_ORDER.indexOf(v.impact as AxeImpact);
+    const thresholdIdx = IMPACT_ORDER.indexOf(minImpact);
+    return idx >= thresholdIdx;
+  });
+  const violations = filtered.map((v) => ({
+    id: v.id,
+    impact: v.impact,
+    description: v.description,
+    nodes: v.nodes?.map((n) => ({
+      target: (n.target as string[]) ?? [],
+      failureSummary: n.failureSummary,
+    })),
+  }));
+  return {
+    violations,
+    a11yPassed: violations.length === 0,
+  };
+};
+
+const executeStep = async (page: Page, step: PlanStep, baseUrl?: string): Promise<StepExecutionResult> => {
   switch (step.op) {
     case 'goto': {
       await page.goto(resolveUrl(step.url, baseUrl));
-      return;
+      return {};
     }
     case 'click': {
       const locator = resolveLocator(page, step.target);
       await locator.click();
-      return;
+      return {};
     }
     case 'type': {
       const locator = resolveLocator(page, step.target);
       await locator.fill(step.text);
-      return;
+      return {};
     }
     case 'drag': {
       const source = resolveLocator(page, step.target);
       const destination = resolveLocator(page, step.toTarget);
       await source.dragTo(destination);
-      return;
+      return {};
     }
     case 'expect': {
       const expected = step.value ?? step.text ?? '';
@@ -408,27 +459,27 @@ const executeStep = async (page: Page, step: PlanStep, baseUrl?: string): Promis
         case 'visible': {
           if (!step.target) throw new Error('expect.visible requires target');
           await expect(resolveLocator(page, step.target)).toBeVisible();
-          return;
+          return {};
         }
         case 'hidden': {
           if (!step.target) throw new Error('expect.hidden requires target');
           await expect(resolveLocator(page, step.target)).toBeHidden();
-          return;
+          return {};
         }
         case 'text': {
           if (!step.target) throw new Error('expect.text requires target');
           await expect(resolveLocator(page, step.target)).toHaveText(expected);
-          return;
+          return {};
         }
         case 'enabled': {
           if (!step.target) throw new Error('expect.enabled requires target');
           await expect(resolveLocator(page, step.target)).toBeEnabled();
-          return;
+          return {};
         }
         case 'disabled': {
           if (!step.target) throw new Error('expect.disabled requires target');
           await expect(resolveLocator(page, step.target)).toBeDisabled();
-          return;
+          return {};
         }
         case 'url': {
           if (!expected) throw new Error('expect.url requires value or text');
@@ -456,15 +507,15 @@ const executeStep = async (page: Page, step: PlanStep, baseUrl?: string): Promis
             if (!matched) {
               throw new Error(`expect.url timed out waiting for ${expected}`);
             }
-            return;
+            return {};
           }
           await expect(page).toHaveURL(expected);
-          return;
+          return {};
         }
         case 'title': {
           if (!expected) throw new Error('expect.title requires value or text');
           await expect(page).toHaveTitle(expected);
-          return;
+          return {};
         }
         default:
           throw new Error(`Unsupported expect type: ${step.type}`);
@@ -473,16 +524,19 @@ const executeStep = async (page: Page, step: PlanStep, baseUrl?: string): Promis
     case 'wait': {
       if (step.ms) {
         await page.waitForTimeout(step.ms);
-        return;
+        return {};
       }
       if (step.target) {
         await resolveLocator(page, step.target).waitFor({ state: 'visible' });
-        return;
+        return {};
       }
       throw new Error('wait requires ms or target');
     }
     case 'use_session': {
-      return;
+      return {};
+    }
+    case 'ux_check': {
+      return runA11yCheck(page, step);
     }
     default:
       throw new Error(`Unsupported step op: ${(step as PlanStep).op}`);
@@ -676,6 +730,7 @@ export const runPlan = async (
     startedAt: new Date().toISOString(),
     steps: [],
   };
+  const a11yViolationsByStep: Array<{ index: number; violations: NonNullable<PlanStepResult['violations']> }> = [];
 
   const showOverlay = options.showOverlay ?? true;
   const stepDelayMs = options.stepDelayMs ?? 0;
@@ -717,7 +772,20 @@ export const runPlan = async (
           await currentPage.waitForTimeout(stepDelayMs);
         }
       }
-      await executeStep(currentPage, step, result.baseUrl);
+      const execResult = await executeStep(currentPage, step, result.baseUrl);
+      if (execResult?.violations) {
+        stepResult.violations = execResult.violations;
+      }
+      if (execResult?.a11yPassed !== undefined) {
+        stepResult.a11yPassed = execResult.a11yPassed;
+      }
+      if (execResult?.violations && execResult.violations.length > 0) {
+        stepResult.status = 'failed';
+        stepResult.error = `Accessibility violations: ${execResult.violations.length}`;
+        stepResult.errorType = 'A11yViolation';
+        stepResult.remediation = remediationHints('A11yViolation');
+        stepError = new Error(stepResult.error);
+      }
       if (step.op === 'goto') {
         await visualizeStep(currentPage, step, showOverlay);
         await setOverlayStatus(currentPage, `AI Running · ${actionLabel(step)}`, showOverlay);
@@ -786,10 +854,22 @@ export const runPlan = async (
         await setOverlayStatus(currentPage, 'AI Paused', showOverlay);
         throw new PlanRunError(getErrorMessage(stepError), result, index);
       }
+
+      if (stepResult.violations && stepResult.violations.length > 0) {
+        a11yViolationsByStep.push({ index, violations: stepResult.violations });
+      }
     }
 
     if (showOverlay) {
       await setOverlayStatus(currentPage, 'AI Completed', true);
+    }
+    if (a11yViolationsByStep.length > 0) {
+      const total = a11yViolationsByStep.reduce((sum, s) => sum + s.violations.length, 0);
+      result.a11ySummary = {
+        totalViolations: total,
+        stepsWithViolations: a11yViolationsByStep.length,
+        violationsByStep: a11yViolationsByStep,
+      };
     }
     result.finishedAt = new Date().toISOString();
     return result;

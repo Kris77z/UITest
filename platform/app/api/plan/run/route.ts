@@ -102,14 +102,10 @@ export async function POST(request: NextRequest) {
     const { env, uiTestsDir } = buildEnv(headless, stepDelay, keepOpenMs);
 
     const { execa } = await import("execa");
-    const subprocess = execa(
-      "npx",
-      ["playwright", "test", "tests/plan-runner.spec.ts"],
-      {
-        cwd: uiTestsDir,
-        env,
-      },
-    );
+    const subprocess = execa("npx", ["playwright", "test", "tests/plan-runner.spec.ts"], {
+      cwd: uiTestsDir,
+      env,
+    });
 
     const { stdout, stderr, exitCode } = await subprocess;
 

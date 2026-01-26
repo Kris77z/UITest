@@ -1,0 +1,93 @@
+{
+  "project_root": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app",
+  "tech_stack": {
+    "framework": "Next.js",
+    "styling": "Tailwind CSS",
+    "language": "TypeScript",
+    "ui_library": null
+  },
+  "routes": [
+    {
+      "route": "/",
+      "file_path": "src/app/page.tsx",
+      "type": "page",
+      "testids": [],
+      "components": [],
+      "aria_labels": [],
+      "roles": []
+    },
+    {
+      "route": "/settings",
+      "file_path": "src/app/settings/page.tsx",
+      "type": "page",
+      "testids": [
+        "settings-title",
+        "nav-dashboard",
+        "nav-projects",
+        "nav-lab",
+        "logout-button",
+        "success-toast",
+        "back-button",
+        "profile-form",
+        "input-display-name",
+        "input-email",
+        "select-theme",
+        "select-language",
+        "save-profile-btn",
+        "notifications-panel",
+        "toggle-email-notif",
+        "toggle-push-notif",
+        "toggle-weekly-notif",
+        "security-form",
+        "password-error",
+        "input-current-password",
+        "input-new-password",
+        "input-confirm-password",
+        "change-password-btn",
+        "delete-account-btn"
+      ],
+      "components": [
+        "UserSettings"
+      ],
+      "aria_labels": [],
+      "roles": []
+    },
+    {
+      "route": "/projects",
+      "file_path": "src/app/projects/page.tsx",
+      "type": "page",
+      "testids": [],
+      "components": [],
+      "aria_labels": [],
+      "roles": []
+    },
+    {
+      "route": "/lab",
+      "file_path": "src/app/lab/page.tsx",
+      "type": "page",
+      "testids": [],
+      "components": [],
+      "aria_labels": [],
+      "roles": []
+    },
+    {
+      "route": "/dashboard",
+      "file_path": "src/app/dashboard/page.tsx",
+      "type": "page",
+      "testids": [],
+      "components": [],
+      "aria_labels": [],
+      "roles": []
+    },
+    {
+      "route": "/",
+      "file_path": "src/app/layout.tsx",
+      "type": "layout",
+      "testids": [],
+      "components": [],
+      "aria_labels": [],
+      "roles": []
+    }
+  ],
+  "total_routes": 5
+}

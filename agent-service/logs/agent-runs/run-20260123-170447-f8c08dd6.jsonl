@@ -1,0 +1,28 @@
+{"type": "request", "timestamp": "17:04:47", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app"}
+{"type": "status", "timestamp": "17:04:47", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "17:04:47", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "17:04:47", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "17:04:47", "message": "✅ 发现 5 个页面"}
+{"type": "status", "timestamp": "17:04:49", "message": "🎯 依赖回溯命中 2 个入口页面"}
+{"type": "status", "timestamp": "17:04:49", "message": "🎯 Focus mode: 扫描 2 个变更页面"}
+{"type": "status", "timestamp": "17:04:49", "message": "🧭 扫描列表: /, /dashboard"}
+{"type": "status", "timestamp": "17:04:49", "message": "🔎 提取 / 页面 UI 元素..."}
+{"type": "status", "timestamp": "17:04:49", "message": "✅ /: 6 个 data-testid"}
+{"type": "status", "timestamp": "17:04:49", "message": "🔎 提取 /dashboard 页面 UI 元素..."}
+{"type": "status", "timestamp": "17:04:49", "message": "✅ /dashboard: 17 个 data-testid"}
+{"type": "status", "timestamp": "17:04:50", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "17:04:50", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "17:04:56", "message": "🔧 LLM 请求工具调用 (第 1 轮)"}
+{"type": "status", "timestamp": "17:04:57", "message": "  → get_page_ui_details: /"}
+{"type": "status", "timestamp": "17:04:57", "message": "  ✓ get_page_ui_details 完成"}
+{"type": "status", "timestamp": "17:04:59", "message": "🔧 LLM 请求工具调用 (第 2 轮)"}
+{"type": "status", "timestamp": "17:04:59", "message": "  → get_page_ui_details: /dashboard"}
+{"type": "status", "timestamp": "17:04:59", "message": "  ✓ get_page_ui_details 完成"}
+{"type": "status", "timestamp": "17:05:02", "message": "🔧 LLM 请求工具调用 (第 3 轮)"}
+{"type": "status", "timestamp": "17:05:02", "message": "  → get_file_content: src/app/page.tsx"}
+{"type": "status", "timestamp": "17:05:02", "message": "  ✓ get_file_content 完成"}
+{"type": "status", "timestamp": "17:05:05", "message": "🔧 LLM 请求工具调用 (第 4 轮)"}
+{"type": "status", "timestamp": "17:05:05", "message": "  → get_file_content: src/app/dashboard/page.tsx"}
+{"type": "status", "timestamp": "17:05:05", "message": "  ✓ get_file_content 完成"}
+{"type": "status", "timestamp": "17:05:39", "message": "✅ LLM 响应完成 (共 5 轮对话)"}
+{"type": "error", "timestamp": "17:05:40", "message": "JSON 解析失败: Unterminated string starting at: line 80 column 17 (char 2194). 内容预览: {\n    \"analysis\": {\n        \"summary\": \"这是一个使用Next.js和TypeScript构建的Web应用程序，包含登录和仪表板页面。登录页面允许用户输入电子邮件..."}

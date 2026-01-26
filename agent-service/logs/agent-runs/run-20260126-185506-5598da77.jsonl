@@ -1,0 +1,23 @@
+{"type": "request", "timestamp": "18:55:06", "target_url": "http://localhost:3002", "project_path": "/Users/applychart/Desktop/开发/aicoin-web/aicoin-universal-web"}
+{"type": "status", "timestamp": "18:55:06", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "18:55:06", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "18:55:06", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "18:55:06", "message": "✅ 发现 48 个页面"}
+{"type": "status", "timestamp": "18:55:11", "message": "🎯 依赖回溯命中 1 个入口页面"}
+{"type": "status", "timestamp": "18:55:11", "message": "🎯 Focus mode: 扫描 1 个变更页面"}
+{"type": "status", "timestamp": "18:55:11", "message": "🧭 扫描列表: /:locale/(dashboard)/drop-radar/:id"}
+{"type": "status", "timestamp": "18:55:11", "message": "🔎 提取 /:locale/(dashboard)/drop-radar/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:12", "message": "✅ 虚拟锚点 (project_structure.json) 生成完成"}
+{"type": "status", "timestamp": "18:55:58", "message": "🧠 AI 完成代码意图分析: 5 个文件"}
+{"type": "status", "timestamp": "18:56:02", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "18:56:02", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "18:56:05", "message": "🔧 AI 正在深入分析..."}
+{"type": "status", "timestamp": "18:56:05", "message": "  🔍 get_change_details (src/app/[locale]/(dashboard)/drop-radar/[id]/page.tsx)"}
+{"type": "status", "timestamp": "18:56:06", "message": "  ✅ get_change_details 完成"}
+{"type": "status", "timestamp": "18:56:10", "message": "🔧 AI 正在深入分析..."}
+{"type": "status", "timestamp": "18:56:10", "message": "  🔍 get_change_details (src/app/[locale]/(dashboard)/drop-radar/_components/ProjectHeader.tsx)"}
+{"type": "status", "timestamp": "18:56:10", "message": "  ✅ get_change_details 完成"}
+{"type": "status", "timestamp": "18:56:14", "message": "🔧 AI 正在深入分析..."}
+{"type": "status", "timestamp": "18:56:14", "message": "  🔍 get_change_details (src/app/[locale]/(dashboard)/drop-radar/_components/ProjectInfo.tsx)"}
+{"type": "status", "timestamp": "18:56:14", "message": "  ✅ get_change_details 完成"}
+{"type": "error", "timestamp": "18:56:17", "message": "Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your messages resulted in 8424 tokens (7360 in the messages, 1064 in the functions). Please reduce the length of the messages or functions.\", 'type': 'invalid_request_error', 'param': 'messages', 'code': 'context_length_exceeded'}}"}

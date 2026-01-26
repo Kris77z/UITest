@@ -1,6 +1,6 @@
 # 项目进展总结
 
-更新时间：2026-01-07
+更新时间：2026-01-13
 
 ## 一、已完成
 
@@ -156,6 +156,38 @@
 ### 44) UI 组件地图
 - 新增 UI Map 页面，展示页面 → 组件映射与卡片样式定义：`platform/app/ui-map/page.tsx`。
 
+### 45) 编排执行架构（多场景循环执行）
+- 解决 Agent "只执行第一个场景就停止"的问题。
+- 后端新增 `/ws/run-orchestrated` 端点：`agent-service/main.py`。
+- 前端 ExecutionView 适配编排模式，展示场景进度卡片：`platform/components/unified-test-flow.tsx`。
+- 核心特性：Browser 实例复用（保持登录态）、Agent 短生命周期（场景隔离）、失败不阻塞后续场景。
+- 向后兼容：根据是否有 scenarios 数组自动选择执行模式。
+
+### 46) 大项目支持 - UI 截断与 Git 聚焦扫描
+- UI 日志截断：`_format_route_list()` 函数限制显示路由数量，防止 UI 破版。
+- Git 变更聚焦：自动检测 Git 变更文件，推断受影响路由，仅扫描相关页面。
+- Token 优化：focused 模式下 UI_SURFACE_MAP 只包含受影响页面。
+- 详见：`docs/large_project_support_issues.md`
+
+### 47) Tool-Based Retrieval 上下文优化 (2026-01-13) ⭐ NEW
+- **核心改进**：从全量注入改为按需检索，Token 节省 90%+
+- 新增 `agent-service/tools/retrieval_tools.py`：
+  - `@retrieval_tool` 装饰器（参考 `claude-agent-sdk-python`）
+  - `UIContextStore` 存储完整上下文，按需服务
+  - 工具：`get_page_ui_details()`, `get_file_content()`, `list_page_files()`
+- `main.py` 集成：
+  - 初始只发送轻量 `route_index`（~500 tokens vs 原 ~8000 tokens）
+  - LLM 通过工具调用获取详情（最多 5 轮）
+- 详见：`docs/large_project_support_issues.md` Section 7
+
+### 48) 页面加载超时配置 (2026-01-13) ⭐ NEW
+- 新增环境变量支持慢速渲染目标服务：
+  - `AGENT_PAGE_SETTLE_SECONDS`：页面加载后等待稳定时间
+  - `AGENT_WAIT_BETWEEN_ACTIONS`：操作间隔
+  - `AGENT_MIN_WAIT_PAGE_LOAD`：最小页面加载等待
+  - `AGENT_NETWORK_IDLE_TIMEOUT`：网络空闲等待
+- 更新 `.env.example` 完整文档
+
 ## 二、关键配置与路径
 
 ### 服务端口
@@ -171,13 +203,56 @@
 ## 三、当前风险与注意事项
 
 - `browser-use` 版本兼容：`demo_mode`/`interaction_highlight_duration` 等参数在部分版本不支持，已在代码中移除。
-- 可视化动作“看不到”的情况：浏览器为独立自动化窗口，若动作过快可能需要后续加入慢速动作/固定窗口位置。
+- 可视化动作"看不到"的情况：浏览器为独立自动化窗口，若动作过快可能需要后续加入慢速动作/固定窗口位置。
 
-## 四、下一步建议
+## 四、下一步计划
 
-1) 自动补救闭环：基于 `PlanRunResult` 调用 LLM 输出结构化 `PlanPatch`，在编辑器一键应用并重跑。
-2) 索引质量提升：扩展 `llm-docs` 到 components/flows，补充 selector hints（testId/role/label/关键文案）。
-3) 资产沉淀：通过的 Plan 打标签入库，必要时自动生成 `ui-tests/tests/generated/*.spec.ts` 作为 CI 回归入口。
+### 阶段 1: 验证 Tool-Based Retrieval (P0) ✅ 已完成
+- [x] 创建 `retrieval_tools.py` 工具模块
+- [x] 验证 Token 节省效果 (~58% 初始节省)
+- [x] 确认工具循环正常工作
+
+### 阶段 2: 融合 Accessibility Tree + Ref Protocol (P1) ✅ 已完成
+- [x] 创建 `tools/snapshot.py` - ARIA 树处理模块
+- [x] 添加 `get_page_snapshot()` 工具
+- [x] 添加 `get_ref_locator()` 工具
+- [x] 实现 RefMap：Ref ID → 语义化 Locator
+- [x] 与 `agent-browser` 项目的 Snapshot 机制对齐
+
+### 阶段 3: 浏览器测试与演示 (P1) ✅ 已完成
+- [x] 在实际浏览器会话中测试 `get_page_snapshot()` ✅ (2026-01-14)
+- [x] 验证 RefMap 选择器的准确性 ✅
+- [x] 集成到 main.py 执行流程 ✅
+  - `/ws/run` 端点: 第 1827-1833 行
+  - `/ws/run-orchestrated` 端点: 第 2043-2051 行
+- [ ] 优化 HUD Overlay 显示 (可选)
+- [ ] 录制演示视频 (可选)
+
+**测试结果 (example.com):**
+```
+ARIA 树长度: 254 字符
+交互元素: 1 个
+RefMap: e1 → getByRole('link', { name: "Learn more", exact: true })
+工具调用: ✅ 成功
+```
+
+**测试脚本:** `agent-service/test_snapshot.py`
+
+### 阶段 4: Stagehand 语义化动作 ✅ 已完成 (2026-01-14)
+- [x] 安装 stagehand Python SDK
+- [x] 创建 `tools/stagehand_actions.py` 封装模块
+- [x] 添加 `semantic_act`, `semantic_extract`, `semantic_observe` 工具
+- [x] 集成到 retrieval_tools.py
+
+**新增工具:**
+```
+semantic_act("click the login button")      # 语义化动作
+semantic_extract("extract user info", {})   # 语义化提取
+semantic_observe("find all form inputs")    # 语义化观察
+```
+
+### 待评估（后续迭代）
+- Browser Subagent 子代理架构 (方案 B 备选)
 
 ## 五、闭环状态（产品视角）
 
@@ -216,3 +291,13 @@
    - LLM 输出一致性（中文模板、结论状态识别）。
    - 执行可靠性（Agent 可视化执行是否持续稳定）。
    - 目标服务变更文档质量对 Plan 生成效果的影响。
+
+## 六、核心定位（2026-01-13 明确）
+
+> **我们是一次性执行的测试 Agent**，与 `agent-browser` 高度契合。
+> 
+> - ✅ 执行测试，给出结论
+> - ✅ 问题由用户去目标服务解决
+> - ❌ 暂不需要 Postmortem 知识库
+> - ⏳ Stagehand 语义化、Browser Subagent 待评估
+

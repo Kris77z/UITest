@@ -1,0 +1,11 @@
+{
+  "status": "storybook_found",
+  "components": [
+    {
+      "file": "src/components/Button.stories.tsx",
+      "story_id": "button--default",
+      "url": "http://localhost:6006/?path=/story/button--default"
+    }
+  ],
+  "storybook_dir": ".storybook"
+}

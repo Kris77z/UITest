@@ -1,0 +1,8 @@
+{
+  "status": "storybook_missing",
+  "components": [],
+  "notes": [
+    "No .storybook directory or *.stories.* files detected.",
+    "Fallback: use dependency graph reverse lookup for page-level testing."
+  ]
+}

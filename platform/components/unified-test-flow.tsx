@@ -48,6 +48,8 @@ interface GitChangeInfo {
         untracked: string[];
     };
     error?: string;
+    base_branch?: string;    // 对比的基准分支
+    project_path?: string;   // 检测的项目路径
 }
 
 // --- COMPONENTS ---
@@ -65,20 +67,14 @@ function AIAnalysisDashboard({ analysis }: { analysis: AnalysisResult }) {
 
     return (
         <div className="space-y-4 animate-in fade-in duration-500">
-            <div className="flex items-start justify-between gap-4">
-                <div className="text-sm text-foreground/90 leading-relaxed font-medium">
-                    {analysis.summary}
-                </div>
-                <span className={`shrink-0 font-mono text-[10px] uppercase border px-2 py-0.5 h-6 rounded-md flex items-center capitalize ${getComplexityColor(analysis.complexity)}`}>
-                    <Activity className="w-3 h-3 mr-1" />
-                    {analysis.complexity} Complexity
-                </span>
+            <div className="text-sm text-foreground/90 leading-relaxed font-medium">
+                {analysis.summary}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-4">
                 <div className="space-y-2">
                     <div className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground flex items-center gap-1.5">
-                        <Sparkles className="w-3 h-3" /> Key Findings
+                        <Sparkles className="w-3 h-3" /> 关键发现
                     </div>
                     <div className="bg-white dark:bg-zinc-900/30 border rounded-md p-3 space-y-2">
                         {analysis.key_findings?.map((finding, i) => (
@@ -92,7 +88,7 @@ function AIAnalysisDashboard({ analysis }: { analysis: AnalysisResult }) {
 
                 <div className="space-y-2">
                     <div className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground flex items-center gap-1.5">
-                        <AlertTriangle className="w-3 h-3" /> Potential Risks
+                        <AlertTriangle className="w-3 h-3" /> 潜在风险
                     </div>
                     <div className="bg-red-50/50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-md p-3 space-y-2">
                         {analysis.risks?.map((risk, i) => (
@@ -122,7 +118,7 @@ function GitChangesCard({ gitInfo, isLoading }: { gitInfo: GitChangeInfo | null;
     if (!gitInfo?.success) {
         return (
             <div className="text-xs text-muted-foreground">
-                {gitInfo?.error || "无法检测 Git 变更"}
+                {gitInfo?.error || "Agent 将基于 Git 变更自动聚焦测试范围"}
             </div>
         );
     }
@@ -144,6 +140,11 @@ function GitChangesCard({ gitInfo, isLoading }: { gitInfo: GitChangeInfo | null;
             <div className="text-xs text-foreground font-medium">
                 📊 {gitInfo.summary}
             </div>
+            {gitInfo.base_branch && (
+                <div className="text-[11px] text-muted-foreground">
+                    对比分支: <span className="font-mono text-foreground/80">{gitInfo.base_branch}</span>
+                </div>
+            )}
             {gitInfo.affected_routes && gitInfo.affected_routes.length > 0 && (
                 <div className="flex items-center gap-2 text-xs">
                     <span className="text-muted-foreground">🎯 受影响路由:</span>
@@ -220,31 +221,22 @@ function StrategyCard({
                 </details>
             )}
 
-            {/* Reasoning / Analysis Panel */}
-            <div className="my-2 border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 transition-all duration-300">
-                <div className="w-full h-9 flex items-center justify-between px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
-                    <div className="flex items-center gap-2">
-                        {isLoading ? (
-                            <>
-                                <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
-                                <Loader
-                                    variant="loading-dots"
-                                    text={isAdjusting ? "AI 正在重新分析" : "AI 正在分析"}
-                                    size="sm"
-                                    className="text-zinc-500"
-                                />
-                            </>
-                        ) : (
-                            <>
-                                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                                <span className="text-foreground">AI 分析完成</span>
-                            </>
-                        )}
+            {/* Loading Status Panel - Only show when loading */}
+            {isLoading && (
+                <div className="my-2 border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50 transition-all duration-300">
+                    <div className="w-full h-9 flex items-center justify-between px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
+                        <div className="flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
+                            <Loader
+                                variant="loading-dots"
+                                text={isAdjusting ? "AI 正在重新分析" : "AI 正在分析"}
+                                size="sm"
+                                className="text-zinc-500"
+                            />
+                        </div>
                     </div>
-                </div>
 
-                <div className="px-3 py-3 min-h-[100px]">
-                    {isLoading ? (
+                    <div className="px-3 py-3 min-h-[100px]">
                         <div className="text-xs text-zinc-600 dark:text-zinc-400 font-mono leading-relaxed space-y-2 animate-in fade-in duration-300">
                             {statusMessages.length > 0 ? (
                                 // Show real streaming messages
@@ -276,19 +268,10 @@ function StrategyCard({
                                 </div>
                             )}
                         </div>
-                    ) : (
-                        <>
-                            {plan?.analysis ? (
-                                <AIAnalysisDashboard analysis={plan.analysis} />
-                            ) : (
-                                <div className="text-xs text-zinc-600 dark:text-zinc-400 font-mono leading-relaxed whitespace-pre-wrap animate-in fade-in duration-500">
-                                    {plan?.reasoning || "分析完成，未生成具体原因。"}
-                                </div>
-                            )}
-                        </>
-                    )}
+                    </div>
                 </div>
-            </div>
+            )}
+
 
             {/* Test Plan Details */}
             {!isLoading && plan && !isAdjusting && (
@@ -298,7 +281,10 @@ function StrategyCard({
                             <FileCode2 className="w-3.5 h-3.5" />
                             <span>test-plan.md</span>
                         </div>
-                        <div className="p-4 max-h-[400px] overflow-y-auto">
+                        <div className={cn(
+                            "p-4 overflow-y-auto transition-all duration-300",
+                            showFeedbackInput ? "min-h-[200px] max-h-[40vh]" : "min-h-[500px] max-h-[70vh]"
+                        )}>
                             <MarkdownView source={plan.raw_plan} />
                         </div>
                     </div>
@@ -321,13 +307,14 @@ function StrategyCard({
                                     <Button
                                         onClick={handleAdjust}
                                         disabled={!feedback.trim()}
-                                        className="gap-2"
+                                        className="gap-2 h-8 text-xs"
                                     >
-                                        <Sparkles className="w-4 h-4" /> AI 调整方案
+                                        <Sparkles className="w-3.5 h-3.5" /> 调整方案
                                     </Button>
                                     <Button
                                         variant="outline"
                                         onClick={() => setShowFeedbackInput(false)}
+                                        className="h-8 text-xs"
                                     >
                                         取消
                                     </Button>
@@ -360,7 +347,16 @@ function StrategyCard({
     );
 }
 
-// 2. Execution View (执行视图 - Agent Mode)
+// 2. Execution View (执行视图 - 支持编排执行模式)
+
+interface ScenarioStatus {
+    index: number;
+    name: string;
+    status: 'pending' | 'running' | 'passed' | 'failed';
+    result?: string;
+    stepsCount?: number;
+}
+
 function ExecutionView({
     plan,
     targetUrl,
@@ -388,15 +384,44 @@ function ExecutionView({
     const retryRef = useRef({ count: 0, timer: null as ReturnType<typeof setTimeout> | null });
     const isDoneRef = useRef(false);
 
+    // Orchestration mode state
+    const [scenarioStatuses, setScenarioStatuses] = useState<ScenarioStatus[]>([]);
+    const [currentScenarioIndex, setCurrentScenarioIndex] = useState<number>(-1);
+    const [orchestrationSummary, setOrchestrationSummary] = useState<{
+        passed: number;
+        failed: number;
+        total: number;
+        executed: number;
+    } | null>(null);
+
+    // Determine if we should use orchestration mode (when plan has scenarios)
+    const useOrchestration = plan?.scenarios && plan.scenarios.length > 0;
+
     const connectWebSocket = () => {
         setWsError(null);
         setWsCloseInfo(null);
-        const ws = new WebSocket('ws://localhost:8000/ws/run');
+
+        // Choose endpoint based on mode
+        const wsUrl = useOrchestration
+            ? 'ws://localhost:8000/ws/run-orchestrated'
+            : 'ws://localhost:8000/ws/run';
+
+        const ws = new WebSocket(wsUrl);
         wsRef.current = ws;
 
         // Show connecting state on first attempt, connecting message on retry
         if (retryRef.current.count === 0) {
-            setLines(['$ Initializing AI Agent...', '']);
+            const modeText = useOrchestration ? '编排执行模式' : '单任务模式';
+            setLines([`$ Initializing AI Agent (${modeText})...`, '']);
+
+            // Initialize scenario statuses for orchestration mode
+            if (useOrchestration && plan?.scenarios) {
+                setScenarioStatuses(plan.scenarios.map((s, i) => ({
+                    index: i,
+                    name: s.name,
+                    status: 'pending'
+                })));
+            }
         } else {
             setLines(prev => [...prev, `$ Reconnecting... (attempt ${retryRef.current.count + 1})`]);
         }
@@ -406,14 +431,29 @@ function ExecutionView({
             setWsError(null);
             setLines(prev => [...prev, '$ Connected to Agent Service', '']);
 
-            const taskDescription = plan
-                ? `Test the web app at ${targetUrl}. Follow this test plan:\n${plan.raw_plan}\nReport any bugs found or confirm success.`
-                : `Test the web app at ${targetUrl}. Perform a sanity check.`;
+            if (useOrchestration && plan?.scenarios) {
+                // Orchestration mode: send scenarios array
+                ws.send(JSON.stringify({
+                    scenarios: plan.scenarios.map(s => ({
+                        name: s.name,
+                        steps: s.steps,
+                        expected: s.expected
+                    })),
+                    base_url: targetUrl,
+                    max_steps_per_scenario: 15,
+                    keep_open: false
+                }));
+            } else {
+                // Legacy mode: send single task
+                const taskDescription = plan
+                    ? `Test the web app at ${targetUrl}. Follow this test plan:\n${plan.raw_plan}\nReport any bugs found or confirm success.`
+                    : `Test the web app at ${targetUrl}. Perform a sanity check.`;
 
-            ws.send(JSON.stringify({
-                task: taskDescription,
-                max_steps: 30
-            }));
+                ws.send(JSON.stringify({
+                    task: taskDescription,
+                    max_steps: 30
+                }));
+            }
         };
 
         ws.onmessage = (event) => {
@@ -423,28 +463,80 @@ function ExecutionView({
                 if (msg.type === 'log') {
                     setLines(prev => [...prev, `> ${msg.message}`]);
                 }
+                else if (msg.type === 'scenario_start') {
+                    // Orchestration: scenario started
+                    const { index, name, total } = msg.data;
+                    setCurrentScenarioIndex(index);
+                    setScenarioStatuses(prev => prev.map((s, i) =>
+                        i === index ? { ...s, status: 'running' } : s
+                    ));
+                    setLines(prev => [...prev, '', `━━━ 场景 ${index + 1}/${total}: ${name} ━━━`]);
+                }
+                else if (msg.type === 'scenario_done') {
+                    // Orchestration: scenario completed
+                    const { index, name, success, result, steps_taken } = msg.data;
+                    setScenarioStatuses(prev => prev.map((s, i) =>
+                        i === index ? {
+                            ...s,
+                            status: success ? 'passed' : 'failed',
+                            result: result,
+                            stepsCount: steps_taken
+                        } : s
+                    ));
+                }
                 else if (msg.type === 'step') {
-                    const { step, action } = msg.data;
-                    const stepLog = `Step ${step}: ${action || 'Thinking...'}`;
+                    const { step, action, scenario_index } = msg.data;
+                    const prefix = scenario_index !== undefined ? `[S${scenario_index + 1}] ` : '';
+                    const stepLog = `${prefix}Step ${step}: ${action || 'Thinking...'}`;
                     setLines(prev => [...prev, stepLog]);
                 }
                 else if (msg.type === 'done') {
                     setIsDone(true);
                     isDoneRef.current = true;
-                    const rawResult = String(msg.data.final_result || "");
-                    setFinalResult(rawResult);
-                    const normalized = rawResult.toLowerCase();
-                    const hasPass = normalized.includes("pass");
-                    const hasFail = normalized.includes("fail");
-                    const fallbackSuccess = Boolean(msg.data.success);
-                    const success = hasPass ? true : hasFail ? false : fallbackSuccess;
-                    setTestStatus(success ? 'passed' : 'failed');
 
-                    const finalMsg = success
-                        ? '✅ Agent completed task successfully.'
-                        : '❌ Agent failed to complete task.';
+                    if (useOrchestration) {
+                        // Orchestration mode: use summary data
+                        const { summary, passed, failed, total, executed, scenarios } = msg.data;
+                        setOrchestrationSummary({ passed, failed, total, executed });
+                        setFinalResult(summary || `通过: ${passed}, 失败: ${failed}, 总计: ${total}`);
+                        setTestStatus(failed === 0 ? 'passed' : 'failed');
 
-                    setLines(prev => [...prev, '', finalMsg]);
+                        // Update final scenario statuses
+                        if (scenarios) {
+                            setScenarioStatuses(prev => prev.map((s, i) => {
+                                const result = scenarios.find((r: any) => r.index === i);
+                                if (result) {
+                                    return {
+                                        ...s,
+                                        status: result.success ? 'passed' : 'failed',
+                                        result: result.result,
+                                        stepsCount: result.steps_taken
+                                    };
+                                }
+                                return s;
+                            }));
+                        }
+
+                        const finalMsg = failed === 0
+                            ? `✅ 编排执行完成：全部 ${passed} 个场景通过`
+                            : `❌ 编排执行完成：${passed} 通过, ${failed} 失败`;
+                        setLines(prev => [...prev, '', finalMsg]);
+                    } else {
+                        // Legacy mode
+                        const rawResult = String(msg.data.final_result || "");
+                        setFinalResult(rawResult);
+                        const normalized = rawResult.toLowerCase();
+                        const hasPass = normalized.includes("pass");
+                        const hasFail = normalized.includes("fail");
+                        const fallbackSuccess = Boolean(msg.data.success);
+                        const success = hasPass ? true : hasFail ? false : fallbackSuccess;
+                        setTestStatus(success ? 'passed' : 'failed');
+
+                        const finalMsg = success
+                            ? '✅ Agent completed task successfully.'
+                            : '❌ Agent failed to complete task.';
+                        setLines(prev => [...prev, '', finalMsg]);
+                    }
                     ws.close();
                 }
                 else if (msg.type === 'error') {
@@ -554,72 +646,172 @@ function ExecutionView({
             // Center during execution, top-align after completion
             !isDone ? "h-full justify-center" : "h-auto"
         )}>
-            {/* Agent Output - collapsible after completion */}
-            <motion.div
-                className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50"
-                layout
-                animate={{
-                    opacity: 1,
-                }}
-                transition={{ duration: 0.3 }}
-            >
-                <div
-                    className={cn(
-                        "w-full h-9 flex items-center justify-between px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800",
-                        isDone && "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                    )}
-                    onClick={() => isDone && setIsOutputCollapsed(!isOutputCollapsed)}
+            {/* Scenario Progress - Only show in orchestration mode */}
+            {useOrchestration && scenarioStatuses.length > 0 && (
+                <motion.div
+                    className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3 }}
                 >
-                    <div className="flex items-center gap-2">
-                        {isDone ? (
-                            <>
-                                <span className={`w-1.5 h-1.5 rounded-full ${testStatus === 'passed' ? "bg-green-500" : "bg-red-500"}`} />
-                                <span className="text-foreground">
-                                    {testStatus === 'passed' ? "执行完成" : "执行失败"}
+                    <div className="h-9 flex items-center justify-between px-3 text-xs font-medium bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800">
+                        <div className="flex items-center gap-2">
+                            <Activity className="w-3.5 h-3.5" />
+                            <span className="text-foreground">场景进度</span>
+                            {orchestrationSummary && (
+                                <span className="text-muted-foreground">
+                                    ({orchestrationSummary.executed}/{orchestrationSummary.total})
                                 </span>
-                            </>
-                        ) : (
-                            <>
-                                <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
-                                <Loader variant="loading-dots" text="Agent 正在执行" size="sm" className="text-zinc-500" />
-                            </>
+                            )}
+                        </div>
+                        {orchestrationSummary && (
+                            <div className="flex items-center gap-3 text-[10px]">
+                                <span className="text-green-600 dark:text-green-400">
+                                    ✓ {orchestrationSummary.passed}
+                                </span>
+                                <span className="text-red-600 dark:text-red-400">
+                                    ✗ {orchestrationSummary.failed}
+                                </span>
+                            </div>
                         )}
                     </div>
-                    <div className="flex items-center gap-2">
-                        <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                            Agent Output
-                        </span>
-                        {isDone && (
-                            <motion.div
-                                animate={{ rotate: isOutputCollapsed ? 0 : 180 }}
-                                transition={{ duration: 0.2 }}
-                            >
-                                <ChevronDown className="w-4 h-4" />
-                            </motion.div>
-                        )}
-                    </div>
-                </div>
-                <AnimatePresence>
-                    {!isOutputCollapsed && (
-                        <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                        >
+                    <div className="p-3 space-y-2 max-h-[200px] overflow-y-auto">
+                        {scenarioStatuses.map((scenario, idx) => (
                             <div
-                                ref={logContainerRef}
+                                key={idx}
                                 className={cn(
-                                    "overflow-y-auto px-3 py-3 text-xs font-mono text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-wrap",
-                                    isDone ? "max-h-[160px]" : "min-h-[280px] max-h-[400px]"
+                                    "flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-all",
+                                    scenario.status === 'running' && "bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800",
+                                    scenario.status === 'passed' && "bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800",
+                                    scenario.status === 'failed' && "bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800",
+                                    scenario.status === 'pending' && "bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 opacity-60"
                                 )}
                             >
-                                {lines.length === 0 ? "等待 Agent 输出..." : lines.join("\n")}
+                                {/* Status Icon */}
+                                <div className="shrink-0">
+                                    {scenario.status === 'pending' && (
+                                        <span className="w-4 h-4 rounded-full border-2 border-zinc-300 dark:border-zinc-600 block" />
+                                    )}
+                                    {scenario.status === 'running' && (
+                                        <Loader variant="circular" size="sm" className="w-4 h-4 text-blue-500" />
+                                    )}
+                                    {scenario.status === 'passed' && (
+                                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                                    )}
+                                    {scenario.status === 'failed' && (
+                                        <XCircle className="w-4 h-4 text-red-500" />
+                                    )}
+                                </div>
+
+                                {/* Scenario Info */}
+                                <div className="flex-1 min-w-0">
+                                    <div className="font-medium text-foreground truncate">
+                                        {idx + 1}. {scenario.name}
+                                    </div>
+                                    {scenario.stepsCount !== undefined && (
+                                        <div className="text-[10px] text-muted-foreground mt-0.5">
+                                            {scenario.stepsCount} 步
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Status Badge */}
+                                <div className="shrink-0">
+                                    {scenario.status === 'running' && (
+                                        <span className="px-1.5 py-0.5 rounded text-[10px] bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                                            执行中
+                                        </span>
+                                    )}
+                                    {scenario.status === 'passed' && (
+                                        <span className="px-1.5 py-0.5 rounded text-[10px] bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300">
+                                            通过
+                                        </span>
+                                    )}
+                                    {scenario.status === 'failed' && (
+                                        <span className="px-1.5 py-0.5 rounded text-[10px] bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">
+                                            失败
+                                        </span>
+                                    )}
+                                </div>
                             </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </motion.div>
+                        ))}
+                    </div>
+                </motion.div>
+            )}
+
+            {/* Agent Output - only show during execution, hide after completion */}
+            {!isDone && (
+                <motion.div
+                    className="border rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900/50"
+                    layout
+                    animate={{
+                        opacity: 1,
+                    }}
+                    transition={{ duration: 0.3 }}
+                >
+                    <div
+                        className={cn(
+                            "w-full h-9 flex items-center justify-between px-3 text-xs font-medium text-zinc-500 bg-zinc-100/50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800",
+                            isDone && "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                        )}
+                        onClick={() => isDone && setIsOutputCollapsed(!isOutputCollapsed)}
+                    >
+                        <div className="flex items-center gap-2">
+                            {isDone ? (
+                                <>
+                                    <span className={`w-1.5 h-1.5 rounded-full ${testStatus === 'passed' ? "bg-green-500" : "bg-red-500"}`} />
+                                    <span className="text-foreground">
+                                        {testStatus === 'passed' ? "执行完成" : "执行失败"}
+                                    </span>
+                                    {orchestrationSummary && (
+                                        <span className="text-muted-foreground text-[10px] ml-1">
+                                            (编排模式)
+                                        </span>
+                                    )}
+                                </>
+                            ) : (
+                                <>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
+                                    <Loader variant="loading-dots" text={useOrchestration ? "编排执行中" : "Agent 正在执行"} size="sm" className="text-zinc-500" />
+                                </>
+                            )}
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                                Agent Output
+                            </span>
+                            {isDone && (
+                                <motion.div
+                                    animate={{ rotate: isOutputCollapsed ? 0 : 180 }}
+                                    transition={{ duration: 0.2 }}
+                                >
+                                    <ChevronDown className="w-4 h-4" />
+                                </motion.div>
+                            )}
+                        </div>
+                    </div>
+                    <AnimatePresence>
+                        {!isOutputCollapsed && (
+                            <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <div
+                                    ref={logContainerRef}
+                                    className={cn(
+                                        "overflow-y-auto px-3 py-3 text-xs font-mono text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-wrap",
+                                        isDone ? "max-h-[160px]" : "min-h-[280px] max-h-[400px]"
+                                    )}
+                                >
+                                    {lines.length === 0 ? "等待 Agent 输出..." : lines.join("\n")}
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </motion.div>
+            )}
 
             {/* Final Result - primary focus after completion */}
             {finalResult && (
@@ -658,8 +850,8 @@ function ExecutionView({
                             <Copy className="w-3.5 h-3.5" />
                         </Button>
                     </div>
-                    <div className="p-4">
-                        <div className="max-h-[450px] overflow-y-auto prose prose-sm dark:prose-invert prose-headings:mt-3 prose-headings:mb-2 prose-p:my-1 prose-li:my-0.5">
+                    <div className="p-4 pb-8 max-h-[60vh] overflow-y-auto">
+                        <div className="prose prose-sm dark:prose-invert prose-headings:mt-3 prose-headings:mb-2 prose-p:my-1 prose-li:my-0.5">
                             <MarkdownView source={finalResult} />
                         </div>
                     </div>
@@ -771,6 +963,8 @@ export function UnifiedTestFlow() {
 
     const [gitInfo, setGitInfo] = useState<GitChangeInfo | null>(null);
     const [isLoadingGit, setIsLoadingGit] = useState(false);
+    const [projectPath, setProjectPath] = useState(""); // 目标项目路径（留空则使用默认 demo-app）
+    const [compareBranch, setCompareBranch] = useState<string>("develop"); // Diff 基准分支 (默认 develop，空则自动)
     const [streamingMessages, setStreamingMessages] = useState<StreamingMessage[]>([]);
 
     // Check Agent Service connectivity
@@ -797,7 +991,7 @@ export function UnifiedTestFlow() {
     const ensureServices = async (options?: { silent?: boolean }) => {
         // Initial check using default env config
         try {
-            const res = await fetch("/api/service-status");
+            const res = await fetch(`/api/service-status?agent_url=${encodeURIComponent(agentUrl)}&demo_url=${encodeURIComponent(targetUrl)}`);
             if (res.ok) {
                 const data = await res.json();
                 // Sync initial state if needed, or just use it to validate
@@ -842,11 +1036,26 @@ export function UnifiedTestFlow() {
     };
 
     const detectGitChanges = async (options?: { silent?: boolean }) => {
+        // 如果没有提供 projectPath，不发送请求
+        if (!projectPath) {
+            if (!options?.silent) {
+                setGitInfo({ success: false, error: "Agent 将基于 Git 变更自动聚焦测试范围" });
+            }
+            return;
+        }
+
         if (!options?.silent) {
             setIsLoadingGit(true);
         }
         try {
-            const res = await fetch("/api/git-changes");
+            // Build URL with project_path
+            const url = new URL("/api/git-changes", window.location.origin);
+            url.searchParams.set("project_path", projectPath);
+            if (compareBranch) {
+                url.searchParams.set("compare_branch", compareBranch);
+            }
+
+            const res = await fetch(url.toString());
             if (!res.ok) {
                 setGitInfo({ success: false, error: "无法检测 Git 变更" });
                 return;
@@ -873,6 +1082,7 @@ export function UnifiedTestFlow() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     target_url: targetUrl,
+                    project_path: projectPath,  // 传递项目路径
                     previous_plan: plan?.raw_plan,
                     user_feedback: feedback,
                 }),
@@ -1017,9 +1227,9 @@ export function UnifiedTestFlow() {
             if (targetUrl) {
                 checkTargetUrl({ silent: true });
             }
-        }, 5000);
+        }, 15000);
         return () => clearInterval(interval);
-    }, [viewMode, targetUrl]);
+    }, [viewMode, targetUrl, projectPath, compareBranch]); // 添加 projectPath 依赖
 
     // --- Infinite Grid Logic ---
     const containerRef = useRef<HTMLDivElement>(null);
@@ -1065,7 +1275,7 @@ export function UnifiedTestFlow() {
             </div>
 
             {/* Main Stage */}
-            <div className="relative z-10 flex-1 flex flex-col items-center justify-center p-4">
+            <div className="relative z-10 flex-1 flex flex-col items-center justify-center p-4 overflow-y-auto">
                 <AnimatePresence mode="wait">
 
                     {/* PHASE 0: HERO */}
@@ -1099,9 +1309,6 @@ export function UnifiedTestFlow() {
                             className="w-full flex flex-col items-center justify-center gap-4"
                         >
                             <div className="w-full max-w-2xl border rounded-lg bg-zinc-50 dark:bg-zinc-900/50 p-4 text-xs space-y-4">
-                                <div className="flex items-center justify-between text-muted-foreground mb-1">
-                                    <span>环境检查</span>
-                                </div>
 
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between">
@@ -1156,13 +1363,12 @@ export function UnifiedTestFlow() {
                                             {/* Inline Status Indicator */}
                                             {isCheckingTarget && (
                                                 <div className="flex items-center gap-1.5 text-[10px] text-zinc-500">
-                                                    <Loader variant="loading-dots" className="w-3 h-3" />
-                                                    检查中...
+                                                    <Loader variant="circular" size="sm" className="w-3 h-3" />
                                                 </div>
                                             )}
                                             {!isCheckingTarget && targetStatus?.ok && (
                                                 <div className="flex items-center gap-1.5 text-[10px] text-green-600 animate-in fade-in zoom-in">
-                                                    <CheckCircle2 className="w-3.5 h-3.5" />
+                                                    <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
                                                     可用
                                                 </div>
                                             )}
@@ -1212,15 +1418,34 @@ export function UnifiedTestFlow() {
                                             <RefreshCw className="w-3 h-3" />
                                         </Button>
                                     </div>
+                                    {/* Project Path Input */}
+                                    <input
+                                        className="w-full h-8 rounded-md border border-input bg-background px-3 text-xs"
+                                        value={projectPath}
+                                        onChange={(event) => setProjectPath(event.target.value)}
+                                        placeholder="请输入项目绝对路径"
+                                    />
+                                    <div className="flex items-center gap-2">
+                                        <select
+                                            className="flex-1 h-8 rounded-md border border-input bg-background px-3 text-xs"
+                                            value={compareBranch}
+                                            onChange={(event) => setCompareBranch(event.target.value)}
+                                        >
+                                            <option value="">自动选择 (main/develop/master)</option>
+                                            <option value="main">main</option>
+                                            <option value="develop">develop</option>
+                                        </select>
+                                        <span className="text-[11px] text-muted-foreground whitespace-nowrap">
+                                            对比分支
+                                        </span>
+                                    </div>
+                                    {/* Git Changes Display */}
                                     <div className="rounded-md border p-3 bg-background">
                                         <GitChangesCard gitInfo={gitInfo} isLoading={isLoadingGit} />
                                     </div>
-                                    <div className="text-muted-foreground text-[11px]">
-                                        Agent 将基于 Git 变更自动聚焦测试范围
-                                    </div>
                                 </div>
 
-                                <div className="flex items-center justify-end gap-3 pt-2 border-t mt-2">
+                                <div className="flex items-center justify-end gap-3 pt-2">
                                     <Button
                                         variant="outline"
                                         size="sm"
@@ -1237,8 +1462,15 @@ export function UnifiedTestFlow() {
                                     <Button
                                         size="sm"
                                         onClick={handleStartAnalysis}
-                                        disabled={!agentStatus?.ok || isLoadingPlan}
+                                        disabled={!agentStatus?.ok || !targetStatus?.ok || !projectPath || !gitInfo?.success || isLoadingPlan}
                                         className="h-8 text-xs px-4 bg-primary text-primary-foreground shadow-sm"
+                                        title={
+                                            !agentStatus?.ok ? "Agent 服务不可用" :
+                                                !targetStatus?.ok ? "目标服务不可用" :
+                                                    !projectPath ? "Agent 将基于 Git 变更自动聚焦测试范围" :
+                                                        !gitInfo?.success ? "请先检测 Git 变更" :
+                                                            ""
+                                        }
                                     >
                                         <Sparkles className="w-3.5 h-3.5 mr-2 fill-current" />
                                         {isLoadingPlan ? "分析中..." : "开始分析"}
@@ -1276,7 +1508,7 @@ export function UnifiedTestFlow() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.4 }}
-                            className="w-full h-[85vh] flex justify-center"
+                            className="w-full min-h-[85vh] max-h-[90vh] overflow-y-auto flex justify-center py-4"
                         >
                             <ExecutionView
                                 key={execKey}

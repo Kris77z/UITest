@@ -70,21 +70,44 @@ Create a `GeminiNativeWrapper` class that:
 我们需要从 **"单次执行 (Single Session)"** 转向 **"编排执行 (Orchestrated Execution)"**：
 1.  **解析计划**：后端 Python 服务不直接把 Plan 给 Agent，而是先解析 JSON，提取出 `scenarios` 列表。
 2.  **循环执行**：在后端代码中遍历 `scenarios`。
-    ```python
-    browser = Browser() # 保持浏览器实例（保持登录态）
-    results = []
-    
-    for scenario in plan['scenarios']:
-        # 每次只给 Agent 一个具体的场景任务
-        agent = Agent(task=scenario['steps'], browser=browser)
-        result = await agent.run()
-        results.append(result)
-    
-    # 最后汇总生成报告
-    generate_final_report(results)
-    ```
 3.  **优势**：
     - **专注**：Agent 每次只关注一个任务，不会被干扰。
     - **可控**：我们可以精确控制每个步骤的超时和重试。
     - **稳定**：即使某个场景失败，也不会影响后续场景的执行（如果不是阻塞性的）。
 
+---## 10. 编排执行架构实现 (已完成 2026-01-09)
+
+### 实现内容
+
+#### 后端：新增 `/ws/run-orchestrated` 端点
+文件：`agent-service/main.py`
+
+新增了专门用于多场景编排执行的 WebSocket 端点，核心特性：
+- **Browser 实例复用**：整个执行流程共享一个浏览器实例，保持登录态
+- **Agent 短生命周期**：每个场景创建独立 Agent，避免状态污染
+- **失败隔离**：单个场景失败不阻塞后续场景（除非是登录等阻塞性场景）
+- **实时推送**：通过 WebSocket 推送场景开始/结束/步骤等事件请求格式：
+```json
+{
+    "scenarios": [
+        {"name": "登录测试", "steps": ["Step 1", "Step 2"], "expected": "..."},
+        {"name": "创建项目", "steps": ["Step 1", "Step 2"], "expected": "..."}
+    ],
+    "base_url": "http://localhost:3002",
+    "max_steps_per_scenario": 15,
+    "keep_open": false
+}
+```消息类型：
+| type | 描述 | payload |
+|------|------|---------|
+| `scenario_start` | 场景开始 | `{index, name, total}` |
+| `scenario_done` | 场景结束 | `{index, name, success, result, steps_taken}` |
+| `step` | 步骤执行 | `{scenario_index, step, url, title, action, thought, screenshot}` |
+| `done` | 全部完成 | `{summary, passed, failed, total, executed, scenarios[]}` |#### 前端：ExecutionView 适配编排模式
+文件：`platform/components/unified-test-flow.tsx`- 根据 `plan.scenarios` 是否存在自动选择执行模式
+- 新增场景进度卡片，展示每个场景的状态（待执行/执行中/通过/失败）
+- 处理新的消息类型（`scenario_start`、`scenario_done`）
+- 汇总展示通过/失败统计### 向后兼容
+- 保留原有 `/ws/run` 端点不变
+- 前端根据是否有 `scenarios` 数组自动选择调用哪个端点
+- 无 scenarios 时回退到原有单任务模式

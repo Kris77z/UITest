@@ -28,8 +28,9 @@ from tools.codebase_indexer import (
     scan_page_ui_elements_impl,
     get_project_overview_impl,
 )
-from tools.git_tools import (
     get_local_changes_impl,
+    get_diff_against_branch_impl,
+    get_affected_pages_from_components,
 )
 
 # Try to use langchain for LLM calls (already in requirements)
@@ -97,7 +98,9 @@ async def detect_changes(project_path: Path) -> dict:
     print("🔄 Phase 0: Change Detection (Local Git)")
     print("=" * 60)
     
-    result = await get_local_changes_impl(str(project_path))
+    # Phase 0.1: Git Diff (using 3-dot comparison to main)
+    # This filters out upstream noise
+    result = await get_diff_against_branch_impl(str(project_path), branch="main")
     
     if not result.get("success"):
         print(f"   ⚠️  Git detection failed: {result.get('error')}")
@@ -106,7 +109,33 @@ async def detect_changes(project_path: Path) -> dict:
     
     changes = result.get("changes", {})
     affected_routes = result.get("affected_routes", [])
+    focus_routes = []
+
+    # Phase 0.2: Dependency Analysis & Smart Sampling
+    all_changed = (
+        changes.get("modified", []) + 
+        changes.get("added", []) + 
+        changes.get("untracked", [])
+    )
     
+    if all_changed:
+        print("\n   🕸️  Analyzing dependencies...")
+        dep_result = await get_affected_pages_from_components(str(project_path), all_changed)
+        if dep_result.get("success"):
+            # Merge routes
+            dep_routes = dep_result.get("affected_routes", [])
+            affected_routes = sorted(list(set(affected_routes) | set(dep_routes)))
+            
+            # Application of SMART SAMPLING (The "Fix")
+            focus_routes = dep_result.get("focus_routes", [])
+            
+            # Fallback if focus_routes empty but we have affected routes
+            if not focus_routes and affected_routes:
+                from tools.git_tools import _rank_and_sample_routes
+                focus_routes = _rank_and_sample_routes(affected_routes)
+                
+            print(f"   found {len(dep_routes)} additional routes via dependencies.")
+
     # Print summary
     print(f"\n📊 {result.get('summary')}")
     
@@ -124,19 +153,19 @@ async def detect_changes(project_path: Path) -> dict:
         if len(changes["untracked"]) > 5:
             print(f"      ... and {len(changes['untracked']) - 5} more")
     
-    if affected_routes:
+    if focus_routes:
+        print(f"\n   🎯 Focus Routes (Smart Sampled): {focus_routes}")
+        print(f"      (Selected from {len(affected_routes)} total affected candidate pages)")
+    elif affected_routes:
         print(f"\n   🎯 Affected routes: {affected_routes}")
     else:
         print(f"\n   ℹ️  No route pages detected in changes. Will scan all routes.")
     
     return {
         "affected_routes": affected_routes,
+        "focus_routes": focus_routes,
         "changes": changes,
-        "all_changed_files": (
-            changes.get("modified", []) + 
-            changes.get("added", []) + 
-            changes.get("untracked", [])
-        )
+        "all_changed_files": all_changed
     }
 
 
@@ -274,6 +303,7 @@ async def main():
     # Phase 0: Detect changes
     change_result = await detect_changes(TARGET_PROJECT)
     affected_routes = change_result.get("affected_routes", [])
+    focus_routes = change_result.get("focus_routes", [])
     all_changed_files = change_result.get("all_changed_files", [])
     
     # Build change summary for LLM
@@ -285,7 +315,9 @@ async def main():
         change_summary = "未检测到本地变更，执行全量扫描"
     
     # Phase 1: Build context (focused or full)
-    context = await build_ui_context(TARGET_PROJECT, affected_routes if affected_routes else None)
+    # Use focus_routes if available (Smart Sampling), otherwise fallback to all affected_routes
+    target_routes = focus_routes if focus_routes else affected_routes
+    context = await build_ui_context(TARGET_PROJECT, target_routes if target_routes else None)
     
     print("\n📋 Generated UI Context:")
     print("-" * 40)

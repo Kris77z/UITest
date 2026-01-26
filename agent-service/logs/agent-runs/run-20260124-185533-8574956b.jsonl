@@ -1,0 +1,93 @@
+{"type": "request", "timestamp": "18:55:33", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/开发/aicoin-web/aicoin-universal-web"}
+{"type": "status", "timestamp": "18:55:33", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "18:55:33", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "18:55:33", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "18:55:33", "message": "✅ 发现 52 个页面"}
+{"type": "status", "timestamp": "18:55:38", "message": "🎯 依赖回溯命中 41 个入口页面"}
+{"type": "status", "timestamp": "18:55:38", "message": "🎯 Focus mode: 扫描 41 个变更页面"}
+{"type": "status", "timestamp": "18:55:39", "message": "🧭 扫描列表: /:locale/hyperliquid, /:locale/roi-competition, /:locale/institutional, /:locale/verification, /:locale/hyper-vault, /:locale/airdrop, /:locale/forecast-liq, /:locale/airdrop/:id, /:locale/(article)/trending, /:locale/(article)/writing ... 等 31 个"}
+{"type": "status", "timestamp": "18:55:39", "message": "🔎 提取 /:locale/hyperliquid 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:39", "message": "✅ /:locale/hyperliquid: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:39", "message": "🔎 提取 /:locale/roi-competition 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:39", "message": "✅ /:locale/roi-competition: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:39", "message": "🔎 提取 /:locale/institutional 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:39", "message": "✅ /:locale/institutional: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:39", "message": "🔎 提取 /:locale/verification 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:39", "message": "✅ /:locale/verification: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:39", "message": "🔎 提取 /:locale/hyper-vault 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:39", "message": "✅ /:locale/hyper-vault: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:39", "message": "🔎 提取 /:locale/airdrop 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:39", "message": "✅ /:locale/airdrop: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:39", "message": "🔎 提取 /:locale/forecast-liq 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:39", "message": "✅ /:locale/forecast-liq: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:39", "message": "🔎 提取 /:locale/airdrop/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:39", "message": "✅ /:locale/airdrop/:id: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:39", "message": "🔎 提取 /:locale/(article)/trending 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:39", "message": "✅ /:locale/(article)/trending: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/writing 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:40", "message": "✅ /:locale/(article)/writing: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/writing/apply 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:40", "message": "✅ /:locale/(article)/writing/apply: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/writing/preview/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:40", "message": "✅ /:locale/(article)/writing/preview/:id: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/writing/edit/:id/type/:type 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:40", "message": "✅ /:locale/(article)/writing/edit/:id/type/:type: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/writing/apply/form 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:40", "message": "✅ /:locale/(article)/writing/apply/form: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/writing/apply/status 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:40", "message": "✅ /:locale/(article)/writing/apply/status: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/(flash)/news-flash 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:40", "message": "✅ /:locale/(article)/(flash)/news-flash: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/(flash)/calendar 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:40", "message": "✅ /:locale/(article)/(flash)/calendar: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/(flash)/news-flash/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:40", "message": "✅ /:locale/(article)/(flash)/news-flash/:id: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:40", "message": "🔎 提取 /:locale/(article)/article/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(article)/article/:id: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(article)/trending/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(article)/trending/:id: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(article)/news/:tab 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(article)/news/:tab: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(dashboard)/ranking 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(dashboard)/ranking: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(dashboard)/indicator 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(dashboard)/indicator: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(dashboard)/features 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(dashboard)/features: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(dashboard)/drop-radar 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(dashboard)/drop-radar: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(dashboard)/indicator-detail 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(dashboard)/indicator-detail: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(dashboard)/community-indicators 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(dashboard)/community-indicators: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(dashboard)/tg/order 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:41", "message": "✅ /:locale/(dashboard)/tg/order: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:41", "message": "🔎 提取 /:locale/(dashboard)/tg/currencies 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/(dashboard)/tg/currencies: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:42", "message": "🔎 提取 /:locale/(dashboard)/tg/aigrid 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/(dashboard)/tg/aigrid: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:42", "message": "🔎 提取 /:locale/(dashboard)/tg/multi-account 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/(dashboard)/tg/multi-account: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:42", "message": "🔎 提取 /:locale/(dashboard)/web3-etf/:tab 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/(dashboard)/web3-etf/:tab: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:42", "message": "🔎 提取 /:locale/(dashboard)/indicator-detail/:id 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/(dashboard)/indicator-detail/:id: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:42", "message": "🔎 提取 /:locale/(dashboard)/aiscript-reference/:key 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/(dashboard)/aiscript-reference/:key: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:42", "message": "🔎 提取 /:locale/hyper-detail/:address 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/hyper-detail/:address: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:42", "message": "🔎 提取 /:locale/currencies/:currency 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/currencies/:currency: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:42", "message": "🔎 提取 /:locale/currencies/all/:currency/:page/:sort 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/currencies/all/:currency/:page/:sort: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:42", "message": "🔎 提取 /:locale/roi-competition/solution 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:42", "message": "✅ /:locale/roi-competition/solution: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:43", "message": "🔎 提取 /:locale/hyperliquid/smart-money 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:43", "message": "✅ /:locale/hyperliquid/smart-money: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:43", "message": "🔎 提取 /:locale/hyperliquid/leaderboard 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:43", "message": "✅ /:locale/hyperliquid/leaderboard: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:43", "message": "🔎 提取 /:locale/feature-intros/arbitrage-tools 页面 UI 元素..."}
+{"type": "status", "timestamp": "18:55:43", "message": "✅ /:locale/feature-intros/arbitrage-tools: 0 个 data-testid"}
+{"type": "status", "timestamp": "18:55:45", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "18:55:45", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "error", "timestamp": "18:55:47", "message": "Error code: 400 - {'error': {'message': \"This model's maximum context length is 8192 tokens. However, your messages resulted in 48710 tokens (47871 in the messages, 839 in the functions). Please reduce the length of the messages or functions.\", 'type': 'invalid_request_error', 'param': 'messages', 'code': 'context_length_exceeded'}}"}

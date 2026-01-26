@@ -1,0 +1,28 @@
+{"type": "request", "timestamp": "14:27:29", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app"}
+{"type": "status", "timestamp": "14:27:29", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "14:27:29", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "14:27:29", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "14:27:29", "message": "✅ 发现 5 个页面"}
+{"type": "status", "timestamp": "14:27:31", "message": "🎯 依赖回溯命中 3 个入口页面"}
+{"type": "status", "timestamp": "14:27:31", "message": "🎯 Focus mode: 扫描 3 个变更页面"}
+{"type": "status", "timestamp": "14:27:31", "message": "🧭 扫描列表: /settings, /projects, /dashboard"}
+{"type": "status", "timestamp": "14:27:31", "message": "🔎 提取 /settings 页面 UI 元素..."}
+{"type": "status", "timestamp": "14:27:32", "message": "✅ /settings: 24 个 data-testid"}
+{"type": "status", "timestamp": "14:27:32", "message": "🔎 提取 /projects 页面 UI 元素..."}
+{"type": "status", "timestamp": "14:27:32", "message": "✅ /projects: 11 个 data-testid"}
+{"type": "status", "timestamp": "14:27:32", "message": "🔎 提取 /dashboard 页面 UI 元素..."}
+{"type": "status", "timestamp": "14:27:32", "message": "✅ /dashboard: 17 个 data-testid"}
+{"type": "status", "timestamp": "14:27:33", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "14:27:33", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "14:27:38", "message": "🔧 LLM 请求工具调用 (第 1 轮)"}
+{"type": "status", "timestamp": "14:27:38", "message": "  → get_page_ui_details: /dashboard"}
+{"type": "status", "timestamp": "14:27:38", "message": "  ✓ get_page_ui_details 完成"}
+{"type": "status", "timestamp": "14:27:40", "message": "🔧 LLM 请求工具调用 (第 2 轮)"}
+{"type": "status", "timestamp": "14:27:40", "message": "  → get_page_ui_details: /projects"}
+{"type": "status", "timestamp": "14:27:40", "message": "  ✓ get_page_ui_details 完成"}
+{"type": "status", "timestamp": "14:27:42", "message": "🔧 LLM 请求工具调用 (第 3 轮)"}
+{"type": "status", "timestamp": "14:27:43", "message": "  → get_page_ui_details: /settings"}
+{"type": "status", "timestamp": "14:27:43", "message": "  ✓ get_page_ui_details 完成"}
+{"type": "status", "timestamp": "14:28:07", "message": "✅ LLM 响应完成 (共 4 轮对话)"}
+{"type": "status", "timestamp": "14:28:08", "message": "📊 测试方案生成完成"}
+{"type": "result", "timestamp": "14:28:08", "data": {"analysis": {"summary": "这是一个基于Next.js和TypeScript构建的Web应用，包含三个主要页面：仪表盘、项目和设置。每个页面都有一些交互元素，如输入框、按钮和表单，需要进行详细的回归测试。此外，用户反馈要求增加无障碍性测试。", "complexity": "Medium", "key_findings": ["所有页面都有交互元素，如输入框、按钮和表单，需要进行详细的回归测试。", "用户反馈要求增加无障碍性测试。"], "risks": ["由于每个页面都有多个交互元素，可能存在未被覆盖的测试场景。", "无障碍性测试可能会揭示一些UI问题。"]}, "scenarios": [{"name": "仪表盘页面测试", "route": "/dashboard", "steps": ["访问仪表盘页面", "检查页面元素是否存在和正确渲染", "检查页面数据和回退", "检查页面交互和事件", "运行 axe-core 检查无障碍性问题"], "expected": "仪表盘页面的所有元素都应正确渲染，数据应正确显示，所有交互都应正常工作，无障碍性检查应无错误。"}, {"name": "项目页面测试", "route": "/projects", "steps": ["访问项目页面", "检查页面元素是否存在和正确渲染", "检查页面数据和回退", "检查页面交互和事件", "运行 axe-core 检查无障碍性问题"], "expected": "项目页面的所有元素都应正确渲染，数据应正确显示，所有交互都应正常工作，无障碍性检查应无错误。"}, {"name": "设置页面测试", "route": "/settings", "steps": ["访问设置页面", "检查页面元素是否存在和正确渲染", "检查页面数据和回退", "检查页面交互和事件", "运行 axe-core 检查无障碍性问题"], "expected": "设置页面的所有元素都应正确渲染，数据应正确显示，所有交互都应正常工作，无障碍性检查应无错误。"}], "raw_plan": "## 测试计划\n\n### 预检查清单\n- 确保URL可访问\n- 确保已加载环境变量\n- 检查API可达性\n- 检查身份验证\n\n### 模块断言\n- 对每个页面的元素进行存在性和渲染性检查\n- 检查页面的数据和回退\n- 检查页面的交互和事件\n- 运行 axe-core 检查无障碍性问题\n\n### 场景层次\n- 包括正常路径、接口失败/空数据兜底、未登录权限\n\n### 接口契约\n- 对每个依赖接口进行成功预期和失败处理\n\n### 执行步骤\n- 使用data-testid/role/文案定位方式进行测试\n- 以可见结果为主", "reasoning": "这是一个基于Next.js和TypeScript构建的Web应用，包含三个主要页面：仪表盘、项目和设置。每个页面都有一些交互元素，如输入框、按钮和表单，需要进行详细的回归测试。此外，用户反馈要求增加无障碍性测试。"}}

@@ -7,6 +7,12 @@
     { "op": "expect", "type": "visible", "target": { "testId": "a11y-name" } },
     { "op": "expect", "type": "visible", "target": { "testId": "a11y-email" } },
     { "op": "expect", "type": "visible", "target": { "role": "status" } },
-    { "op": "expect", "type": "visible", "target": { "testId": "a11y-submit" } }
+    { "op": "expect", "type": "visible", "target": { "testId": "a11y-submit" } },
+    {
+      "op": "ux_check",
+      "type": "a11y_basic",
+      "runOnly": ["wcag2a", "wcag2aa"],
+      "impactThreshold": "serious"
+    }
   ]
 }

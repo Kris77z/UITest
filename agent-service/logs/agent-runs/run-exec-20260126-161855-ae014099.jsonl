@@ -1,0 +1,6 @@
+{"type": "request", "timestamp": "16:18:55", "mode": "run-orchestrated", "base_url": "http://localhost:3000", "scenario_count": 1, "max_steps_per_scenario": 15, "keep_open": false, "silent_mode": false}
+{"type": "ws", "timestamp": 290044.9873475, "payload": {"type": "log", "message": "🚀 开始编排执行：共 1 个场景"}}
+{"type": "ws", "timestamp": 290045.000417875, "payload": {"type": "log", "message": "🌐 浏览器已启动"}}
+{"type": "ws", "timestamp": 290045.00526, "payload": {"type": "scenario_start", "data": {"index": 0, "name": "验证 '/settings' 页面的功能", "total": 1}}}
+{"type": "ws", "timestamp": 290045.027586625, "payload": {"type": "log", "message": "▶️ 执行场景 1/1: 验证 '/settings' 页面的功能"}}
+{"type": "ws", "timestamp": 290045.027846208, "payload": {"type": "log", "message": "⏳ 等待页面稳定 0.1s"}}

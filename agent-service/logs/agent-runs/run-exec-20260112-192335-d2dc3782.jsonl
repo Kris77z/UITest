@@ -1,0 +1,6 @@
+{"type": "request", "timestamp": "19:23:35", "mode": "run-orchestrated", "base_url": "http://localhost:3000", "scenario_count": 2, "max_steps_per_scenario": 15, "keep_open": false, "silent_mode": false}
+{"type": "ws", "timestamp": "19:23:36", "payload": {"type": "log", "message": "🚀 开始编排执行：共 2 个场景"}}
+{"type": "ws", "timestamp": "19:23:36", "payload": {"type": "log", "message": "🌐 浏览器已启动"}}
+{"type": "ws", "timestamp": "19:23:36", "payload": {"type": "scenario_start", "data": {"index": 0, "name": "验证bbx-trackers页面的布局和样式更改", "total": 2}}}
+{"type": "ws", "timestamp": "19:23:36", "payload": {"type": "log", "message": "▶️ 执行场景 1/2: 验证bbx-trackers页面的布局和样式更改"}}
+{"type": "ws", "timestamp": "19:23:36", "payload": {"type": "log", "message": "⏳ 等待页面稳定 120.0s"}}

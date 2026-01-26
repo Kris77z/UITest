@@ -1,27 +1,29 @@
-
 import os
 import base64
 import uvicorn
 import asyncio
-import requests
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
-from fastapi.responses import StreamingResponse
+import uuid
+from pathlib import Path
+from datetime import datetime
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, SecretStr
-from typing import Optional, List, Dict, Any
+from typing import Any
 from dotenv import load_dotenv
 
-from llm_index import build_llm_index_json
+from utils.log_utils import append_run_log
+from utils.ws_utils import safe_send_json
+from routes import plan as plan_routes
+from routes import git as git_routes
+from routes import agent as agent_routes
 
-# LangChain imports
-from langchain_openai import ChatOpenAI
-from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_core.callbacks import StreamingStdOutCallbackHandler
-
+# Snapshot integration helper
+from tools.retrieval_tools import set_active_page
 
 # Custom Gemini Imports
-from custom_llm import CustomGeminiLLM
 from gemini_native import GeminiNativeWrapper, GeminiProxyWrapper
+
+# Artifacts Generator (for VERIFICATION phase output)
+from artifacts_generator import ArtifactsGenerator, StepRecord, ScenarioRecord
 
 # Browser Use Imports
 try:
@@ -36,6 +38,10 @@ except ImportError:
 load_dotenv()
 
 app = FastAPI()
+app.include_router(plan_routes.router)
+app.include_router(git_routes.router)
+app.include_router(agent_routes.router)
+
 
 # CORS configuration
 app.add_middleware(
@@ -46,634 +52,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# --- CONFIGURATION ---
-GEMINI_BASE_URL = os.getenv("GEMINI_BASE_URL", "https://ai.co.link/gemini-global")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3-pro-preview")
-GEMINI_API_KEY = os.getenv("OPENAI_API_KEY") # Reuse OpenAI key for proxy if needed
-
-# --- MODELS ---
-class PlanRequest(BaseModel):
-    target_url: str
-    previous_plan: Optional[str] = None
-    user_feedback: Optional[str] = None
-    code_context: Optional[str] = None # New field for source code
-
-class TestScenario(BaseModel):
-    name: str
-    steps: List[str]
-    expected: str # Changed to string to match simple output
-
-class AnalysisResult(BaseModel):
-    summary: str
-    complexity: str # High/Medium/Low
-    key_findings: List[str]
-    risks: List[str]
-
-class TestPlan(BaseModel):
-    analysis: AnalysisResult
-    reasoning: Optional[str] = None # Keep for backward compatibility
-    scenarios: List[TestScenario]
-    raw_plan: str
-
-class PlanDslRequest(BaseModel):
-    requirement: str
-    base_url: Optional[str] = None
-    user_feedback: Optional[str] = None
-
-class PlanDsl(BaseModel):
-    suite: str
-    baseUrl: Optional[str] = None
-    steps: List[Dict[str, Any]]
-
-class PlanPatch(BaseModel):
-    op: str
-    stepIndex: int
-    step: Optional[Dict[str, Any]] = None
-    reason: Optional[str] = None
-
-class PlanPatchRequest(BaseModel):
-    plan: PlanDsl
-    run_result: Dict[str, Any]
-
-class PlanPatchResponse(BaseModel):
-    patch: List[PlanPatch]
-
-# --- CUSTOM WRAPPER FOR BROWSER-USE ---
 # --- ENDPOINTS ---
 
 @app.get("/")
 async def root():
     return {"status": "ok", "service": "agent-service"}
 
-
-@app.get("/api/git-changes")
-async def get_git_changes():
-    """
-    Detect local Git changes in the demo-app project.
-    This is a LOCAL-ONLY operation - no network required.
-    """
-    try:
-        from tools.git_tools import get_local_changes_impl
-        
-        # Determine target project path
-        project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-        target_project = os.path.join(project_root, "demo-app")
-        
-        if not os.path.exists(target_project):
-            return {
-                "success": False,
-                "error": f"Target project not found: {target_project}"
-            }
-        
-        result = await get_local_changes_impl(target_project)
-        return result
-        
-    except Exception as e:
-        print(f"Git changes detection failed: {e}")
-        import traceback
-        traceback.print_exc()
-        return {
-            "success": False,
-            "error": str(e)
-        }
-
-
-@app.post("/api/generate-plan", response_model=TestPlan)
-async def generate_plan(request: PlanRequest):
-    print("--------------------------------------------------")
-    print(f"DEBUG: GEMINI_BASE_URL='{GEMINI_BASE_URL}'")
-    print(f"DEBUG: GEMINI_MODEL='{GEMINI_MODEL}'")
-    print("--------------------------------------------------")
-
-    # =========================================================================
-    # Active Exploration: Auto-scan project for UI context
-    # =========================================================================
-    if not request.code_context:
-        try:
-            from tools.codebase_indexer import (
-                scan_project_routes_impl,
-                scan_page_ui_elements_impl,
-                get_project_overview_impl,
-            )
-            import json as json_lib
-            
-            # Determine target project path
-            project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-            # Try demo-app first, can be made configurable later
-            target_project = os.path.join(project_root, "demo-app")
-            
-            if os.path.exists(target_project):
-                print("🔍 Active Exploration: Scanning project...")
-                
-                # Step 1: Get project overview
-                overview = await get_project_overview_impl(target_project)
-                tech_stack = overview.get("tech_stack", {})
-                print(f"   Framework: {tech_stack.get('framework', 'Unknown')}")
-                
-                # Step 2: Scan routes
-                routes_result = await scan_project_routes_impl(target_project)
-                routes = routes_result.get("routes", [])
-                pages = [r for r in routes if r["type"] == "page"]
-                print(f"   Found {len(pages)} pages")
-                
-                # Step 3: Extract UI elements from each page
-                ui_surface_map = {}
-                for page in pages:
-                    elements = await scan_page_ui_elements_impl(page["file_path"])
-                    route = page["route"]
-                    ui_surface_map[route] = {
-                        "testids": [e["value"] for e in elements.get("elements", {}).get("testids", [])],
-                        "components": list(set(e["component"] for e in elements.get("elements", {}).get("components", [])))
-                    }
-                    print(f"   {route}: {len(ui_surface_map[route]['testids'])} testids")
-                
-                # Compose UI Surface Map context
-                context = {
-                    "project": {"tech_stack": tech_stack},
-                    "routes": [{"route": r["route"], "type": r["type"]} for r in routes],
-                    "ui_surface_map": ui_surface_map
-                }
-                
-                request.code_context = f"UI_SURFACE_MAP (Auto-Generated)\n```json\n{json_lib.dumps(context, ensure_ascii=False, indent=2)}\n```"
-                print("✅ Active Exploration complete. UI Surface Map generated.")
-            else:
-                print(f"Target project not found: {target_project}")
-                
-        except Exception as e:
-            print(f"Warning: Active Exploration failed: {e}")
-            import traceback
-            traceback.print_exc()
-    
-    # Fallback: Try legacy LLM index if Active Exploration didn't provide context
-    if not request.code_context:
-        try:
-            index_json = build_llm_index_json()
-            if index_json and index_json != "{}":
-                request.code_context = f"LLM_INDEX\n{index_json}"
-                print("Loaded legacy LLM index for context.")
-        except Exception as e:
-            print(f"Warning: Failed to load LLM index: {e}")
-
-    # Use Custom Gemini LLM if configured, otherwise fallback to OpenAI
-    if os.getenv("GEMINI_BASE_URL") and os.getenv("GEMINI_MODEL"): 
-        print(f"Generate Plan using Custom Gemini: {GEMINI_MODEL} at {GEMINI_BASE_URL}")
-        llm = CustomGeminiLLM(
-            model_name=GEMINI_MODEL,
-            api_key=GEMINI_API_KEY,
-            base_url=GEMINI_BASE_URL,
-            temperature=0.2
-        )
-    else:
-        print("Generate Plan using Standard OpenAI")
-        llm = ChatOpenAI(
-            model="gpt-4",
-            temperature=0.2
-        )
-
-    system_prompt = """
-    You are an expert QA Automation Engineer acting as an autonomous agent.
-    Your goal is to analyze a web application based on provided source code context AND user description, then generate a comprehensive regression test plan.
-    Respond in Simplified Chinese for specific content fields.
-
-    You must output a JSON object with the following structure:
-    {
-        "analysis": {
-            "summary": "Brief summary of the application logic and test scope (1-2 sentences)",
-            "complexity": "High" | "Medium" | "Low",
-            "key_findings": ["Finding 1", "Finding 2"],
-            "risks": ["Risk 1", "Risk 2"]
-        },
-        "scenarios": [
-            {
-                "name": "Scenario Name",
-                "steps": ["Step 1", "Step 2", ...],
-                "expected": "Expected result description"
-            }
-        ],
-        "raw_plan": "A markdown formatted detailed test plan representation."
-    }
-    
-    Important:
-    - Adapt the test steps to the provided source code (e.g. use specific data-testids if seen in code).
-    - If source code is provided, REASON about the logic (e.g. 'I see a validation check for email format in page.tsx, so I will test invalid emails').
-    """
-
-    user_prompt = f"Target URL: {request.target_url}\n"
-    if request.previous_plan:
-        user_prompt += f"Previous Plan (for refinement): {request.previous_plan}\n"
-    if request.user_feedback:
-        user_prompt += f"User Feedback: {request.user_feedback}\n"
-    
-    if request.code_context:
-        user_prompt += f"\nSource Code Context:\n{request.code_context}\n"
-
-    print("--- LLM Request Start ---")
-    try:
-        response = await llm.ainvoke([
-            SystemMessage(content=system_prompt),
-            HumanMessage(content=user_prompt)
-        ])
-        
-        content = response.content
-        # Extract JSON if wrapped in markdown code blocks
-        if "```json" in content:
-            content = content.split("```json")[1].split("```")[0].strip()
-        elif "```" in content:
-             content = content.split("```")[1].split("```")[0].strip()
-        
-        print(content)
-        print("--- LLM Request End ---")
-        
-        import json
-        plan_data = json.loads(content)
-        
-        # Ensure 'expected' is a string in scenarios
-        for scenario in plan_data.get("scenarios", []):
-            if isinstance(scenario.get("expected"), list):
-                scenario["expected"] = "; ".join(scenario["expected"])
-
-        # Backward compatibility for 'reasoning'
-        if "reasoning" not in plan_data and "analysis" in plan_data:
-            plan_data["reasoning"] = plan_data["analysis"].get("summary", "")
-
-        return TestPlan(**plan_data)
-
-    except Exception as e:
-        print(f"Error generating plan: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-
-# =============================================================================
-# Streaming Version: /api/generate-plan-stream (SSE)
-# =============================================================================
-
-@app.post("/api/generate-plan-stream")
-async def generate_plan_stream(request: PlanRequest):
-    """
-    SSE endpoint for streaming plan generation with real-time progress updates.
-    Returns Server-Sent Events in the format:
-        data: {"type": "status", "message": "..."}\n\n
-        data: {"type": "result", "data": {...}}\n\n
-    """
-    import json as json_lib
-    from datetime import datetime
-    
-    async def event_stream():
-        def emit(event_type: str, message: str = None, data: dict = None):
-            timestamp = datetime.now().strftime("%H:%M:%S")
-            if event_type == "status":
-                payload = {"type": "status", "timestamp": timestamp, "message": message}
-            elif event_type == "error":
-                payload = {"type": "error", "timestamp": timestamp, "message": message}
-            elif event_type == "result":
-                payload = {"type": "result", "timestamp": timestamp, "data": data}
-            else:
-                payload = {"type": event_type, "timestamp": timestamp, "message": message}
-            return f"data: {json_lib.dumps(payload, ensure_ascii=False)}\n\n"
-
-        try:
-            # =========================================================================
-            # Active Exploration: Auto-scan project for UI context (with streaming)
-            # =========================================================================
-            code_context = request.code_context
-            
-            if not code_context:
-                try:
-                    from tools.codebase_indexer import (
-                        scan_project_routes_impl,
-                        scan_page_ui_elements_impl,
-                        get_project_overview_impl,
-                    )
-                    
-                    project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-                    target_project = os.path.join(project_root, "demo-app")
-                    
-                    if os.path.exists(target_project):
-                        yield emit("status", "🔍 启动 Active Exploration...")
-                        await asyncio.sleep(0.1)  # Allow event to flush
-                        
-                        # Step 1: Get project overview
-                        overview = await get_project_overview_impl(target_project)
-                        tech_stack = overview.get("tech_stack", {})
-                        framework = tech_stack.get('framework', 'Unknown')
-                        language = tech_stack.get('language', '')
-                        yield emit("status", f"✅ 检测到框架: {framework} + {language}")
-                        await asyncio.sleep(0.1)
-                        
-                        # Step 2: Scan routes
-                        yield emit("status", "🗺️  扫描路由中...")
-                        await asyncio.sleep(0.1)
-                        routes_result = await scan_project_routes_impl(target_project)
-                        routes = routes_result.get("routes", [])
-                        pages = [r for r in routes if r["type"] == "page"]
-                        route_list = ", ".join([r["route"] for r in pages])
-                        yield emit("status", f"✅ 发现 {len(pages)} 个页面: {route_list}")
-                        await asyncio.sleep(0.1)
-                        
-                        # Step 3: Extract UI elements from each page
-                        ui_surface_map = {}
-                        for page in pages:
-                            route = page["route"]
-                            yield emit("status", f"🔎 提取 {route} 页面 UI 元素...")
-                            await asyncio.sleep(0.05)
-                            elements = await scan_page_ui_elements_impl(page["file_path"])
-                            ui_surface_map[route] = {
-                                "testids": [e["value"] for e in elements.get("elements", {}).get("testids", [])],
-                                "components": list(set(e["component"] for e in elements.get("elements", {}).get("components", [])))
-                            }
-                            testid_count = len(ui_surface_map[route]['testids'])
-                            yield emit("status", f"✅ {route}: {testid_count} 个 data-testid")
-                            await asyncio.sleep(0.05)
-                        
-                        # Compose UI Surface Map context
-                        context = {
-                            "project": {"tech_stack": tech_stack},
-                            "routes": [{"route": r["route"], "type": r["type"]} for r in routes],
-                            "ui_surface_map": ui_surface_map
-                        }
-                        
-                        code_context = f"UI_SURFACE_MAP (Auto-Generated)\n```json\n{json_lib.dumps(context, ensure_ascii=False, indent=2)}\n```"
-                        yield emit("status", "✅ UI Surface Map 生成完成")
-                        await asyncio.sleep(0.1)
-                    else:
-                        yield emit("status", f"⚠️ 目标项目未找到: {target_project}")
-                        
-                except Exception as e:
-                    yield emit("status", f"⚠️ Active Exploration 失败: {str(e)}")
-            
-            # Fallback: Legacy LLM index
-            if not code_context:
-                try:
-                    yield emit("status", "📚 尝试加载 LLM 索引...")
-                    index_json = build_llm_index_json()
-                    if index_json and index_json != "{}":
-                        code_context = f"LLM_INDEX\n{index_json}"
-                        yield emit("status", "✅ LLM 索引加载成功")
-                except Exception as e:
-                    yield emit("status", f"⚠️ LLM 索引加载失败: {str(e)}")
-
-            # =========================================================================
-            # LLM Call
-            # =========================================================================
-            yield emit("status", "🤖 调用 LLM 生成测试方案...")
-            await asyncio.sleep(0.1)
-            
-            # Select LLM
-            if os.getenv("GEMINI_BASE_URL") and os.getenv("GEMINI_MODEL"):
-                llm = CustomGeminiLLM(
-                    model_name=GEMINI_MODEL,
-                    api_key=GEMINI_API_KEY,
-                    base_url=GEMINI_BASE_URL,
-                    temperature=0.2
-                )
-            else:
-                llm = ChatOpenAI(model="gpt-4", temperature=0.2)
-            
-            system_prompt = """
-            You are an expert QA Automation Engineer acting as an autonomous agent.
-            Your goal is to analyze a web application based on provided source code context AND user description, then generate a comprehensive regression test plan.
-            Respond in Simplified Chinese for specific content fields.
-
-            You must output a JSON object with the following structure:
-            {
-                "analysis": {
-                    "summary": "Brief summary of the application logic and test scope (1-2 sentences)",
-                    "complexity": "High" | "Medium" | "Low",
-                    "key_findings": ["Finding 1", "Finding 2"],
-                    "risks": ["Risk 1", "Risk 2"]
-                },
-                "scenarios": [
-                    {
-                        "name": "Scenario Name",
-                        "steps": ["Step 1", "Step 2", ...],
-                        "expected": "Expected result description"
-                    }
-                ],
-                "raw_plan": "A markdown formatted detailed test plan representation."
-            }
-            
-            Important:
-            - Adapt the test steps to the provided source code (e.g. use specific data-testids if seen in code).
-            - If source code is provided, REASON about the logic (e.g. 'I see a validation check for email format in page.tsx, so I will test invalid emails').
-            """
-
-            user_prompt = f"Target URL: {request.target_url}\n"
-            if request.previous_plan:
-                user_prompt += f"Previous Plan (for refinement): {request.previous_plan}\n"
-            if request.user_feedback:
-                user_prompt += f"User Feedback: {request.user_feedback}\n"
-            if code_context:
-                user_prompt += f"\nSource Code Context:\n{code_context}\n"
-
-            response = await llm.ainvoke([
-                SystemMessage(content=system_prompt),
-                HumanMessage(content=user_prompt)
-            ])
-            
-            yield emit("status", "✅ LLM 响应完成")
-            await asyncio.sleep(0.1)
-            
-            content = response.content
-            # Extract JSON if wrapped in markdown code blocks
-            if "```json" in content:
-                content = content.split("```json")[1].split("```")[0].strip()
-            elif "```" in content:
-                content = content.split("```")[1].split("```")[0].strip()
-            
-            plan_data = json_lib.loads(content)
-            
-            # Ensure 'expected' is a string in scenarios
-            for scenario in plan_data.get("scenarios", []):
-                if isinstance(scenario.get("expected"), list):
-                    scenario["expected"] = "; ".join(scenario["expected"])
-
-            # Backward compatibility for 'reasoning'
-            if "reasoning" not in plan_data and "analysis" in plan_data:
-                plan_data["reasoning"] = plan_data["analysis"].get("summary", "")
-            
-            yield emit("status", "📊 测试方案生成完成")
-            await asyncio.sleep(0.1)
-            
-            # Final result
-            yield emit("result", data=plan_data)
-
-        except Exception as e:
-            yield emit("error", message=str(e))
-
-    return StreamingResponse(
-        event_stream(),
-        media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "Connection": "keep-alive",
-            "X-Accel-Buffering": "no",  # Disable nginx buffering
-        }
-    )
-
-
-@app.post("/api/generate-plan-dsl", response_model=PlanDsl)
-async def generate_plan_dsl(request: PlanDslRequest):
-    print("--------------------------------------------------")
-    print(f"DEBUG: GEMINI_BASE_URL='{GEMINI_BASE_URL}'")
-    print(f"DEBUG: GEMINI_MODEL='{GEMINI_MODEL}'")
-    print("--------------------------------------------------")
-
-    if not request.requirement.strip():
-        raise HTTPException(status_code=400, detail="Requirement is required.")
-
-    if not request.base_url:
-        request.base_url = "http://127.0.0.1:3002"
-
-    code_context = None
-    try:
-        index_json = build_llm_index_json()
-        if index_json and index_json != "{}":
-            code_context = f"LLM_INDEX\n{index_json}"
-    except Exception as e:
-        print(f"Warning: Failed to load LLM index: {e}")
-
-    if os.getenv("GEMINI_BASE_URL") and os.getenv("GEMINI_MODEL"):
-        print(f"Generate Plan DSL using Custom Gemini: {GEMINI_MODEL} at {GEMINI_BASE_URL}")
-        llm = CustomGeminiLLM(
-            model_name=GEMINI_MODEL,
-            api_key=GEMINI_API_KEY,
-            base_url=GEMINI_BASE_URL,
-            temperature=0.2
-        )
-    else:
-        print("Generate Plan DSL using Standard OpenAI")
-        llm = ChatOpenAI(
-            model="gpt-4",
-            temperature=0.2
-        )
-
-    system_prompt = """
-    You are a QA automation planner. Output ONLY a JSON object matching this DSL:
-    {
-      "suite": "string",
-      "baseUrl": "http://127.0.0.1:3002",
-      "steps": [
-        { "op": "goto", "url": "/" },
-        { "op": "type", "target": { "testId": "email-input" }, "text": "user@example.com" },
-        { "op": "click", "target": { "testId": "submit-button" } },
-        { "op": "expect", "type": "visible", "target": { "testId": "dashboard-title" } }
-      ]
-    }
-
-    Rules:
-    - Prefer target.testId, then role/name, then text, then css.
-    - Use only ops: goto, click, type, expect, wait.
-    - expect.type must be one of: visible, hidden, text, url, title, enabled, disabled.
-    - Base URL must match the provided base_url.
-    - Keep steps minimal and deterministic.
-    """
-
-    user_prompt = f"Requirement: {request.requirement}\nBase URL: {request.base_url}\n"
-    if request.user_feedback:
-        user_prompt += f"User Feedback: {request.user_feedback}\n"
-    if code_context:
-        user_prompt += f"\nContext Index:\n{code_context}\n"
-
-    print("--- LLM Plan DSL Request Start ---")
-    try:
-        response = await llm.ainvoke([
-            SystemMessage(content=system_prompt),
-            HumanMessage(content=user_prompt)
-        ])
-
-        content = response.content
-        if "```json" in content:
-            content = content.split("```json")[1].split("```")[0].strip()
-        elif "```" in content:
-            content = content.split("```")[1].split("```")[0].strip()
-
-        print(content)
-        print("--- LLM Plan DSL Request End ---")
-
-        import json
-        plan_data = json.loads(content)
-        if "baseUrl" not in plan_data:
-            plan_data["baseUrl"] = request.base_url
-        return PlanDsl(**plan_data)
-    except Exception as e:
-        print(f"Error generating plan DSL: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-@app.post("/api/generate-plan-patch", response_model=PlanPatchResponse)
-async def generate_plan_patch(request: PlanPatchRequest):
-    plan = request.plan
-    run_result = request.run_result or {}
-    steps = run_result.get("steps", [])
-    failed_steps = [step for step in steps if step.get("status") == "failed"]
-
-    if not failed_steps:
-        return PlanPatchResponse(patch=[])
-
-    if os.getenv("GEMINI_BASE_URL") and os.getenv("GEMINI_MODEL"):
-        print(f"Generate Plan Patch using Custom Gemini: {GEMINI_MODEL} at {GEMINI_BASE_URL}")
-        llm = CustomGeminiLLM(
-            model_name=GEMINI_MODEL,
-            api_key=GEMINI_API_KEY,
-            base_url=GEMINI_BASE_URL,
-            temperature=0.2
-        )
-    else:
-        print("Generate Plan Patch using Standard OpenAI")
-        llm = ChatOpenAI(
-            model="gpt-4",
-            temperature=0.2
-        )
-
-    system_prompt = """
-    You are a QA automation fixer. Output ONLY a JSON object with this schema:
-    {
-      "patch": [
-        {
-          "op": "insert_before|insert_after|replace|delete",
-          "stepIndex": 0,
-          "step": { "op": "wait", "ms": 300 },
-          "reason": "short reason"
-        }
-      ]
-    }
-
-    Rules:
-    - Only use ops: goto, click, type, drag, expect, wait.
-    - expect.type must be one of: visible, hidden, text, url, title, enabled, disabled.
-    - Only propose patches relevant to failed steps.
-    - Keep patches minimal and deterministic.
-    """
-
-    plan_payload = plan.dict() if hasattr(plan, "dict") else plan
-    user_prompt = (
-        "Plan JSON:\n"
-        f"{plan_payload}\n\n"
-        "Failed Step Results (from PlanRunResult):\n"
-        f"{failed_steps}\n"
-    )
-
-    print("--- LLM Plan Patch Request Start ---")
-    try:
-        response = await llm.ainvoke([
-            SystemMessage(content=system_prompt),
-            HumanMessage(content=user_prompt)
-        ])
-
-        content = response.content
-        if "```json" in content:
-            content = content.split("```json")[1].split("```")[0].strip()
-        elif "```" in content:
-            content = content.split("```")[1].split("```")[0].strip()
-
-        print(content)
-        print("--- LLM Plan Patch Request End ---")
-
-        import json
-        patch_data = json.loads(content)
-        return PlanPatchResponse(**patch_data)
-    except Exception as e:
-        print(f"Error generating plan patch: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
 
 def _summarize_actions(model_output: Any) -> str:
     if not model_output:
@@ -691,15 +75,17 @@ def _summarize_actions(model_output: Any) -> str:
             action_items.append(next(iter(data.keys())))
     return ", ".join(action_items) if action_items else "thinking"
 
-async def _safe_send_json(websocket: WebSocket, payload: Dict[str, Any]) -> None:
-    try:
-        await websocket.send_json(payload)
-    except (WebSocketDisconnect, RuntimeError):
-        return
-    except Exception:
-        return
-
 async def _set_agent_overlay(browser: Any, status_text: str, active: bool = True) -> None:
+    """
+    V2 HUD Overlay - Glassmorphism 风格的现代化状态显示
+    
+    Features:
+    - 顶部居中的状态胶囊 (Pill)
+    - 毛玻璃背景效果
+    - 扫描线动画 (思考时激活)
+    - 状态灯呼吸效果
+    - 虚拟鼠标指针 (待激活)
+    """
     if browser is None:
         return
     try:
@@ -709,262 +95,473 @@ async def _set_agent_overlay(browser: Any, status_text: str, active: bool = True
     if page is None:
         return
 
-    script = """
+    # Inject HUD DOM and Styles (idempotent)
+    inject_script = """
     () => {
-      if (document.getElementById('agent-overlay-root')) return;
+      if (document.getElementById('agent-hud-root')) return;
+
       const style = document.createElement('style');
+      style.id = 'agent-hud-styles';
       style.textContent = `
-        @keyframes agentPulse {
-          0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.15), inset 0 0 0 1px rgba(59,130,246,0.35); }
-          50% { box-shadow: 0 0 0 10px rgba(59,130,246,0.2), inset 0 0 0 1px rgba(59,130,246,0.55); }
-          100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.15), inset 0 0 0 1px rgba(59,130,246,0.35); }
+        /* === Agent HUD V2 Styles === */
+        
+        @keyframes agent-scan {
+          0% { transform: translateY(-100%); opacity: 0; }
+          10% { opacity: 0.6; }
+          90% { opacity: 0.6; }
+          100% { transform: translateY(100vh); opacity: 0; }
         }
-        @keyframes agentBlink {
-          0%, 100% { opacity: 0.3; }
-          50% { opacity: 1; }
+        
+        @keyframes agent-pulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.5; transform: scale(0.95); }
+        }
+        
+        @keyframes agent-breathe {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+          50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+        }
+        
+        @keyframes agent-slide-in {
+          0% { opacity: 0; transform: translate(-50%, -20px); }
+          100% { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        #agent-hud-root {
+          position: fixed;
+          inset: 0;
+          pointer-events: none;
+          z-index: 2147483647;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Scan Line */
+        #agent-scan-line {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 3px;
+          background: linear-gradient(90deg, 
+            transparent 0%, 
+            rgba(59, 130, 246, 0.3) 20%, 
+            rgba(59, 130, 246, 0.8) 50%, 
+            rgba(59, 130, 246, 0.3) 80%, 
+            transparent 100%
+          );
+          box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+          opacity: 0;
+          display: none;
+        }
+        #agent-scan-line.scanning {
+          display: block;
+          animation: agent-scan 2.5s linear infinite;
+        }
+
+        /* Status Capsule - Bottom position */
+        #agent-status-capsule {
+          position: absolute;
+          bottom: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          animation: agent-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          z-index: 2147483646;
+        }
+
+        .agent-pill {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 20px;
+          background: rgba(15, 23, 42, 0.88);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 50px;
+          box-shadow: 
+            0 4px 6px rgba(0, 0, 0, 0.1),
+            0 10px 40px rgba(0, 0, 0, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+          color: #f1f5f9;
+          font-size: 13px;
+          font-weight: 500;
+        }
+
+        /* Status Dot */
+        .agent-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #10b981;
+          box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+          transition: all 0.3s ease;
+        }
+        .agent-dot.thinking {
+          background: #3b82f6;
+          box-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+          animation: agent-breathe 1.5s ease-in-out infinite;
+        }
+        .agent-dot.error {
+          background: #ef4444;
+          box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+          animation: agent-pulse 0.5s ease-in-out infinite;
+        }
+
+        /* Content */
+        .agent-content {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .agent-label {
+          font-size: 9px;
+          text-transform: uppercase;
+          letter-spacing: 1.5px;
+          color: rgba(148, 163, 184, 0.8);
+          font-weight: 600;
+        }
+        .agent-message {
+          display: none; /* hide detailed status text */
+        }
+
+        /* Ghost Pointer */
+        #agent-pointer {
+          position: absolute;
+          width: 20px;
+          height: 20px;
+          pointer-events: none;
+          display: none;
+          z-index: 2147483647;
+        }
+        #agent-pointer::before {
+          content: '';
+          position: absolute;
+          width: 0;
+          height: 0;
+          border-left: 8px solid transparent;
+          border-right: 8px solid transparent;
+          border-bottom: 16px solid #3b82f6;
+          transform: rotate(-30deg);
+          filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        #agent-pointer::after {
+          content: '';
+          position: absolute;
+          top: 16px;
+          left: 4px;
+          width: 12px;
+          height: 12px;
+          background: radial-gradient(circle, rgba(59,130,246,0.4) 0%, transparent 70%);
+          border-radius: 50%;
+        }
+
+        /* Thought Stream - Above capsule */
+        #agent-thought-stream {
+          position: absolute;
+          bottom: 75px;
+          left: 50%;
+          transform: translateX(-50%);
+          max-width: 450px;
+          padding: 10px 16px;
+          background: rgba(15, 23, 42, 0.75);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 12px;
+          color: rgba(203, 213, 225, 0.9);
+          font-size: 12px;
+          line-height: 1.5;
+          display: none;
+          animation: agent-slide-in 0.3s ease-out;
+          z-index: 2147483645;
+        }
+        #agent-thought-stream::before {
+          content: '💭';
+          margin-right: 8px;
+        }
+        #agent-thought-stream.visible {
+          display: block;
         }
       `;
       document.head.appendChild(style);
 
+      // Build DOM
       const root = document.createElement('div');
-      root.id = 'agent-overlay-root';
-      root.style.position = 'fixed';
-      root.style.inset = '0';
-      root.style.pointerEvents = 'none';
-      root.style.zIndex = '2147483647';
+      root.id = 'agent-hud-root';
 
-      const frame = document.createElement('div');
-      frame.id = 'agent-overlay-frame';
-      frame.style.position = 'absolute';
-      frame.style.inset = '12px';
-      frame.style.borderRadius = '18px';
-      frame.style.animation = 'agentPulse 1.4s ease-in-out infinite';
+      // Scan Line
+      const scanLine = document.createElement('div');
+      scanLine.id = 'agent-scan-line';
+      root.appendChild(scanLine);
 
-      const status = document.createElement('div');
-      status.id = 'agent-overlay-status';
-      status.style.position = 'absolute';
-      status.style.left = '50%';
-      status.style.bottom = '18px';
-      status.style.transform = 'translateX(-50%)';
-      status.style.padding = '6px 12px';
-      status.style.background = 'rgba(15, 23, 42, 0.9)';
-      status.style.color = '#e2e8f0';
-      status.style.border = '1px solid rgba(148, 163, 184, 0.4)';
-      status.style.borderRadius = '999px';
-      status.style.fontSize = '12px';
-      status.style.display = 'flex';
-      status.style.alignItems = 'center';
-      status.style.gap = '8px';
-      status.style.boxShadow = '0 8px 24px rgba(0,0,0,0.35)';
+      // Status Capsule
+      const capsule = document.createElement('div');
+      capsule.id = 'agent-status-capsule';
 
-      const dot = document.createElement('span');
-      dot.id = 'agent-overlay-status-dot';
-      dot.textContent = '●';
-      dot.style.color = '#ef4444';
-      dot.style.animation = 'agentBlink 1s ease-in-out infinite';
-      status.appendChild(dot);
+      const pill = document.createElement('div');
+      pill.className = 'agent-pill';
 
-      const text = document.createElement('span');
-      text.id = 'agent-overlay-status-text';
-      text.textContent = 'AI Running';
-      status.appendChild(text);
+      const dot = document.createElement('div');
+      dot.className = 'agent-dot';
+      dot.id = 'agent-status-dot';
 
+      const content = document.createElement('div');
+      content.className = 'agent-content';
+
+      const label = document.createElement('span');
+      label.className = 'agent-label';
+      label.textContent = 'AI AGENT';
+
+      const message = document.createElement('span');
+      message.className = 'agent-message';
+      message.id = 'agent-status-text';
+      message.textContent = '';
+
+      content.appendChild(label);
+      content.appendChild(message);
+      pill.appendChild(dot);
+      pill.appendChild(content);
+      capsule.appendChild(pill);
+      root.appendChild(capsule);
+
+      // Thought Stream
+      const thoughtStream = document.createElement('div');
+      thoughtStream.id = 'agent-thought-stream';
+      thoughtStream.textContent = '';
+      root.appendChild(thoughtStream);
+
+      // Ghost Pointer
       const pointer = document.createElement('div');
-      pointer.id = 'agent-overlay-pointer';
-      pointer.style.position = 'absolute';
-      pointer.style.width = '14px';
-      pointer.style.height = '14px';
-      pointer.style.borderRadius = '999px';
-      pointer.style.background = 'rgba(248, 250, 252, 0.95)';
-      pointer.style.border = '2px solid rgba(15, 23, 42, 0.9)';
-      pointer.style.boxShadow = '0 6px 16px rgba(0,0,0,0.25)';
-      pointer.style.transform = 'translate(-50%, -50%)';
-      pointer.style.display = 'none';
-
-      root.appendChild(frame);
-      root.appendChild(status);
+      pointer.id = 'agent-pointer';
       root.appendChild(pointer);
+
       document.body.appendChild(root);
     }
     """
 
+    # Update HUD State
+    update_script = """
+    (statusText, isActive, isThinking, isError) => {
+      const root = document.getElementById('agent-hud-root');
+      const scanLine = document.getElementById('agent-scan-line');
+      const capsule = document.getElementById('agent-status-capsule');
+      const dotEl = document.getElementById('agent-status-dot');
+
+      if (!root) return;
+
+      // Toggle visibility
+      root.style.display = isActive ? 'block' : 'none';
+      if (capsule) capsule.style.display = isActive ? 'block' : 'none';
+
+      // Scan line for thinking state
+      if (scanLine) {
+        if (isThinking) {
+          scanLine.classList.add('scanning');
+        } else {
+          scanLine.classList.remove('scanning');
+        }
+      }
+
+      // Dot state
+      if (dotEl) {
+        dotEl.classList.remove('thinking', 'error');
+        if (isThinking) dotEl.classList.add('thinking');
+        if (isError) dotEl.classList.add('error');
+      }
+    }
+    """
+
     try:
-        await page.evaluate(script)
-        await page.evaluate(
-            "(statusText, isActive) => {"
-            "const statusEl = document.getElementById('agent-overlay-status');"
-            "const textEl = document.getElementById('agent-overlay-status-text');"
-            "const frameEl = document.getElementById('agent-overlay-frame');"
-            "if (textEl) textEl.textContent = statusText;"
-            "if (statusEl) statusEl.style.display = isActive ? 'flex' : 'none';"
-            "if (frameEl) frameEl.style.display = isActive ? 'block' : 'none';"
-            "}",
-            status_text,
-            active,
-        )
+        # Inject HUD
+        await page.evaluate(inject_script)
+        
+        # Determine state from status text
+        status_lower = status_text.lower()
+        is_thinking = any(kw in status_lower for kw in ['thinking', 'analyzing', '分析', '思考', '正在'])
+        is_error = any(kw in status_lower for kw in ['error', 'failed', '失败', '错误'])
+        
+        # Update state
+        await page.evaluate(update_script, status_text, active, is_thinking, is_error)
+        
     except Exception:
         return
 
-async def _set_agent_pointer(page: Any, x: float, y: float, visible: bool = True) -> None:
+async def _set_thought_stream(browser: Any, thought: str, visible: bool = True) -> None:
+    """
+    更新 Thought Stream 显示
+    
+    Args:
+        browser: Browser 实例
+        thought: Agent 的思考内容（自然语言）
+        visible: 是否显示
+    """
+    if browser is None:
+        return
+    try:
+        page = await browser.get_current_page()
+    except Exception:
+        page = None
+    if page is None:
+        return
+    
+    # Truncate long thoughts
+    display_thought = thought[:200] + "..." if len(thought) > 200 else thought
+    
     try:
         await page.evaluate(
-            "(x, y, visible) => {"
-            "const el = document.getElementById('agent-overlay-pointer');"
-            "if (!el) return;"
-            "el.style.left = `${x}px`;"
-            "el.style.top = `${y}px`;"
-            "el.style.display = visible ? 'block' : 'none';"
-            "}",
-            x,
-            y,
+            """
+            (thought, visible) => {
+                const el = document.getElementById('agent-thought-stream');
+                if (!el) return;
+                el.textContent = thought;
+                if (visible && thought) {
+                    el.classList.add('visible');
+                } else {
+                    el.classList.remove('visible');
+                }
+            }
+            """,
+            display_thought,
             visible,
         )
     except Exception:
         return
 
-async def _animate_agent_pointer(page: Any, start: Dict[str, float], end: Dict[str, float]) -> None:
-    steps = 18
-    for i in range(steps + 1):
-        t = i / steps
-        x = start["x"] + (end["x"] - start["x"]) * t
-        y = start["y"] + (end["y"] - start["y"]) * t
-        await _set_agent_pointer(page, x, y, True)
-        await asyncio.sleep(0.03)
 
-async def _maybe_perform_visual_drag(task: str, browser: Any, websocket: WebSocket) -> bool:
-    task_lower = task.lower()
-    if "drag" not in task_lower or "/lab" not in task_lower:
-        return False
-    if "drag list" not in task_lower and "drag the first item" not in task_lower:
-        return False
 
+"""
+Orchestrated Execution: /ws/run-orchestrated remains here for now.
+"""
+
+@app.websocket("/ws/run-orchestrated")
+async def run_orchestrated(websocket: WebSocket):
+    """
+    Orchestrated multi-scenario execution endpoint.
+    
+    Request format:
+    {
+        "scenarios": [
+            {"name": "登录测试", "steps": ["Step 1", "Step 2"], "expected": "..."},
+            {"name": "创建项目", "steps": ["Step 1", "Step 2"], "expected": "..."}
+        ],
+        "base_url": "http://localhost:3002",
+        "max_steps_per_scenario": 15,
+        "keep_open": false
+    }
+    
+    Response messages:
+    - {type: "log", message: "..."}
+    - {type: "scenario_start", data: {index, name, total}}
+    - {type: "step", data: {scenario_index, step, url, title, action, thought, screenshot}}
+    - {type: "scenario_done", data: {index, name, success, result, steps_taken}}
+    - {type: "done", data: {summary, passed, failed, total, scenarios: [...]}}
+    - {type: "error", message: "..."}
+    """
+    await websocket.accept()
+    
+    log_dir = Path(os.getenv("AGENT_LOG_DIR", os.path.join(os.path.dirname(__file__), "logs", "agent-runs")))
+    run_id = f"exec-{datetime.now().strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:8]}"
+    log_path = log_dir / f"run-{run_id}.jsonl"
     try:
-        page = await browser.get_current_page()
-    except Exception:
-        page = None
-
-    if page is None:
-        try:
-            page = await browser.new_page("http://localhost:3002/lab")
-        except Exception:
-            return False
-
-    try:
-        current_url = await page.get_url()
-    except Exception:
-        current_url = ""
-
-    if "/lab" not in current_url:
-        try:
-            await page.goto("http://localhost:3002/lab")
-            await asyncio.sleep(1.0)
-        except Exception:
-            return False
-
-    try:
-        await page.evaluate(
-            "() => { const el = document.querySelector('[data-testid=\"drag-list\"]');"
-            "if (el) el.scrollIntoView({ behavior: 'instant', block: 'center' }); }"
-        )
+        websocket.state.log_path = str(log_path)
     except Exception:
         pass
 
-    try:
-        items = await page.get_elements_by_css_selector('[data-testid^="drag-item-"]')
-    except Exception:
-        items = []
-
-    if len(items) < 2:
-        return False
-
-    source = items[0]
-    target = items[-1]
-    source_box = await source.get_bounding_box()
-    target_box = await target.get_bounding_box()
-    if not source_box or not target_box:
-        return False
-
-    await _safe_send_json(websocket, {"type": "log", "message": "Manual drag: performing visible drag action."})
-    await _set_agent_overlay(browser, "AI Running · drag", True)
-
-    start = {
-        "x": source_box["x"] + source_box["width"] / 2,
-        "y": source_box["y"] + source_box["height"] / 2,
-    }
-    end = {
-        "x": target_box["x"] + target_box["width"] / 2,
-        "y": target_box["y"] + target_box["height"] / 2,
-    }
-    await _set_agent_pointer(page, start["x"], start["y"], True)
-    await _animate_agent_pointer(page, start, end)
-
-    try:
-        await source.drag_to(target)
-    except Exception:
-        return False
-
-    await asyncio.sleep(0.4)
-    await _set_agent_pointer(page, end["x"], end["y"], False)
-    return True
-
-
-@app.websocket("/ws/run")
-async def run_agent(websocket: WebSocket):
-    await websocket.accept()
-    
-    real_api_key = os.getenv("OPENAI_API_KEY")
-    base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
-
-    # Prioritize ENV model over default
-    default_model = os.getenv("OPENAI_MODEL", "gpt-4o")
-    provider = os.getenv("AGENT_LLM_PROVIDER", "openai").lower()
+    browser = None
+    scenario_results = []
+    keep_open = False
     
     try:
+        import re
+
+        def infer_route_from_steps(steps: list) -> str:
+            for step in steps or []:
+                if not isinstance(step, str):
+                    continue
+                m = re.search(r"https?://[^/]+(/[^\\s\"']*)", step)
+                if m:
+                    return m.group(1) or "/"
+                m2 = re.search(r"\s(/[^\\s\"']+)", step)
+                if m2:
+                    return m2.group(1)
+            return ""
+
         data = await websocket.receive_json()
-        task = data.get("task", "")
-        max_steps = data.get("max_steps", 30)
+        scenarios = data.get("scenarios", [])
+        execution_order = data.get("execution_order", [])
+        surface_impacts = data.get("surface_impacts", [])
+        base_url = data.get("base_url", "http://localhost:3002")
+        max_steps_per_scenario = data.get("max_steps_per_scenario", 15)
         keep_open = bool(data.get("keep_open", False))
+        silent_mode = bool(data.get("silent_mode", False))  # 静默模式：只推送关键事件
+        append_run_log(log_path, {
+            "type": "request",
+            "timestamp": datetime.now().strftime("%H:%M:%S"),
+            "mode": "run-orchestrated",
+            "base_url": base_url,
+            "scenario_count": len(scenarios),
+            "max_steps_per_scenario": max_steps_per_scenario,
+            "keep_open": keep_open,
+            "silent_mode": silent_mode,
+        })
+        wait_between_actions = float(os.getenv("AGENT_WAIT_BETWEEN_ACTIONS", "0.8"))
+        page_settle_seconds = float(os.getenv("AGENT_PAGE_SETTLE_SECONDS", "2.0"))
         
-        # Determine model: Env > Request > Default
-        model_name = os.getenv("OPENAI_MODEL")
-        if not model_name:
-            model_name = data.get("model", default_model)
+        if not scenarios:
+            await safe_send_json(websocket, {"type": "error", "message": "No scenarios provided"})
+            return
         
-        guardrail = (
-            "Rules:\n"
-            "1) You must execute ALL scenarios listed in the user task sequentially. Do NOT stop after the first scenario.\n"
-            "2) For each scenario, perform the steps and verify the assertion.\n"
-            "3) If a scenario fails, log the failure but continue to the next scenario if possible.\n"
-            "4) If the form is loading or the submit button is disabled, do NOT re-type or re-click; wait until idle.\n"
-            "5) Final output must be in Simplified Chinese and Markdown, using this template:\n"
-            "   # 最终结论\n"
-            "   - 结论状态: PASS/FAIL\n"
-            "   - 场景范围: <已执行的场景列表>\n"
-            "   - 关键发现: <要点列表>\n"
-            "   - 风险与影响: <要点列表>\n"
-            "   - 建议补测: <要点列表>\n"
-            "   - 建议修复: <要点列表>\n"
-            "   - 下一步: <要点列表>\n"
+        total_scenarios = len(scenarios)
+        
+        # Initialize Artifacts Generator for VERIFICATION phase
+        artifacts = ArtifactsGenerator(
+            target_url=base_url,
+            mode="orchestrated"
         )
-        task = f"{guardrail}\nUser task:\n{task}"
+        
+        # [Disable Sorting] Respect LLM's scenario order (Login -> Tasks) to prevent dependency breaking.
+        # if scenarios:
+        #     risk_rank = {"high": 3, "medium": 2, "low": 1}
+        #     impact_map = {si.get("route"): risk_rank.get(si.get("risk", "medium"), 2) for si in surface_impacts if si.get("route")}
+        #     order_index = {r: i for i, r in enumerate(execution_order)}
+        #
+        #     def sort_key(s):
+        #         route = s.get("route") or infer_route_from_steps(s.get("steps", []))
+        #         ord_idx = order_index.get(route, 999)
+        #         risk = impact_map.get(route, 1)
+        #         return (-risk, ord_idx)
+        #
+        #     scenarios = sorted(scenarios, key=sort_key)
 
-        await websocket.send_json({"type": "log", "message": f"🚀 Starting task: {task}"})
+        # Register all scenarios (after ordering)
+        for idx, scenario in enumerate(scenarios):
+            artifacts.add_scenario(ScenarioRecord(
+                index=idx,
+                name=scenario.get("name", f"场景 {idx + 1}"),
+                steps=scenario.get("steps", []),
+                expected=scenario.get("expected", ""),
+                start_time=None,
+                end_time=None,
+            ))
+        
+        await safe_send_json(websocket, {
+            "type": "log", 
+            "message": f"🚀 开始编排执行：共 {total_scenarios} 个场景"
+        })
+        
+        # --- LLM Setup (same as /ws/run) ---
+        real_api_key = os.getenv("OPENAI_API_KEY")
+        api_base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
+        default_model = os.getenv("OPENAI_MODEL", "gpt-4o")
+        provider = os.getenv("AGENT_LLM_PROVIDER", "openai").lower()
         
         if provider in ("gemini", "google"):
             gemini_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY") or os.getenv("OPENAI_API_KEY")
             if not gemini_key:
                 raise ValueError("Missing GOOGLE_API_KEY, GEMINI_API_KEY, or OPENAI_API_KEY for Gemini provider.")
-
-            request_model = data.get("model")
-            gemini_model = os.getenv("GEMINI_MODEL")
-            if not gemini_model:
-                if isinstance(request_model, str) and request_model.startswith("gemini"):
-                    gemini_model = request_model
-                else:
-                    gemini_model = "gemini-3-pro-preview"
+            gemini_model = os.getenv("GEMINI_MODEL", "gemini-3-pro-preview")
             gemini_base_url = os.getenv("GEMINI_BASE_URL")
             if gemini_base_url:
-                print(f"Run Agent using Gemini proxy: {gemini_model} at {gemini_base_url}")
                 llm = GeminiProxyWrapper(
                     model=gemini_model,
                     base_url=gemini_base_url,
@@ -972,146 +569,382 @@ async def run_agent(websocket: WebSocket):
                     temperature=0.0,
                 )
             else:
-                print(f"Run Agent using Gemini: {gemini_model}")
                 llm = GeminiNativeWrapper(
                     model=gemini_model,
                     api_key=gemini_key,
                     temperature=0.0,
                 )
         else:
-            print(f"Run Agent using OpenAI: {model_name} at {base_url}")
-
-            # Use browser-use native OpenAI wrapper for structured outputs.
             if BrowserUseOpenAI is None:
                 raise ImportError("browser-use ChatOpenAI is not available.")
             llm = BrowserUseOpenAI(
-                model=model_name,
-                api_key="dummy-key",  # dummy key if using proxy with custom headers
-                base_url=base_url,
+                model=default_model,
+                api_key="dummy-key",
+                base_url=api_base_url,
                 default_headers={"x-auth-key": real_api_key} if real_api_key else {},
                 temperature=0.0,
             )
         
-        # Check Browser import
+        # --- Browser Setup (shared across all scenarios) ---
         if Browser is None:
             raise ImportError("browser-use library is not properly installed.")
-
-        async def handle_step(browser_state, model_output, step_number):
-            action_summary = _summarize_actions(model_output)
-            await _set_agent_overlay(browser, f"AI Running · {action_summary}", True)
-            screenshot = getattr(browser_state, "screenshot", None)
-            if not screenshot:
-                try:
-                    page = await browser.get_current_page()
-                    if page is not None:
-                        buffer = await page.screenshot(full_page=True)
-                        screenshot = base64.b64encode(buffer).decode("utf-8")
-                except Exception:
-                    screenshot = None
-            payload = {
-                "type": "step",
-                "data": {
-                    "step": step_number,
-                    "url": getattr(browser_state, "url", None),
-                    "title": getattr(browser_state, "title", None),
-                    "action": action_summary,
-                    "thought": getattr(model_output, "next_goal", None),
-                    "screenshot": screenshot,
-                },
-            }
-            await _safe_send_json(websocket, payload)
-
-        # Initialize Browser (new API)
         
-        # Unset proxy env vars to prevent interference with local CDP connection
         for key in ("http_proxy", "https_proxy", "all_proxy", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
             os.environ.pop(key, None)
         os.environ["NO_PROXY"] = "127.0.0.1,localhost"
-
-        # Initialize Browser with proxy bypass
+        
+        # New: page load timeouts for slow-rendering targets
+        min_wait_page_load = float(os.getenv("AGENT_MIN_WAIT_PAGE_LOAD", "0.25"))
+        network_idle_timeout = float(os.getenv("AGENT_NETWORK_IDLE_TIMEOUT", "0.5"))
+        
         browser_kwargs = {
             "headless": False,
             "disable_security": True,
             "enable_default_extensions": False,
             "args": ["--no-proxy-server"],
-            "keep_alive": keep_open,
-            "wait_between_actions": 0.4,
+            "keep_alive": True,  # Always keep alive during orchestration
+            "wait_between_actions": wait_between_actions,
             "window_size": {"width": 1280, "height": 800},
+            # Page load timeouts for slow-rendering targets
+            "minimum_wait_page_load_time": min_wait_page_load,
+            "wait_for_network_idle_page_load_time": network_idle_timeout,
         }
-
-        # Some browser-use versions don't accept demo_mode; remove it unconditionally for compatibility.
-        browser_kwargs.pop("demo_mode", None)
-        # Older versions also don't support interaction_highlight_duration.
-        browser_kwargs.pop("interaction_highlight_duration", None)
-
-        browser = Browser(**browser_kwargs)
         
+        browser = Browser(**browser_kwargs)
+        await safe_send_json(websocket, {"type": "log", "message": "🌐 浏览器已启动"})
+        
+        # Set active page for snapshot tool integration
         try:
-            await _safe_send_json(websocket, {"type": "log", "message": "Initializing browser..."})
-            
-            # Initialize Agent (new API)
-            manual_drag_done = await _maybe_perform_visual_drag(task, browser, websocket)
-            if manual_drag_done:
-                task = (
-                    f"{task}\n\n"
-                    "Note: The drag action has already been performed with a visible mouse path. "
-                    "Now verify the order changed and report the result."
-                )
-            agent = Agent(
-                task=task,
-                llm=llm,
-                browser=browser,
-                register_new_step_callback=handle_step,
-            )
-            
-            await _safe_send_json(websocket, {"type": "log", "message": "Agent is executing the task (Auto-Pilot Mode)..."})
-            
-            # Run Agent
-            # Note: v2 run() returns history at the end. Step updates are via callbacks (init param), 
-            # but we skipped them for stability for now.
-            history = await agent.run(max_steps=max_steps)
+            page = await browser.get_current_page()
+            if page:
+                set_active_page(page)
+                # Inject artifacts generator into browser context for tool access
+                page.context()._artifacts_generator = artifacts
+        except Exception:
+            pass  # Snapshot tool will gracefully handle missing page
+        
+        # --- Execute Scenarios Sequentially ---
+        passed_count = 0
+        failed_count = 0
+        
+        for idx, scenario in enumerate(scenarios):
+            scenario_name = scenario.get("name", f"场景 {idx + 1}")
+            scenario_steps = scenario.get("steps", [])
+            scenario_expected = scenario.get("expected", "")
+            is_blocking = scenario.get("blocking", False)  # Disable default blocking to ensure all scenarios attempt to run
 
-            await _safe_send_json(websocket, {
-                "type": "done",
+            # Notify scenario start
+            await safe_send_json(websocket, {
+                "type": "scenario_start",
                 "data": {
-                    "success": history.is_successful(),
-                    "final_result": str(history.final_result()),
-                    "steps_taken": len(history.history),
+                    "index": idx,
+                    "name": scenario_name,
+                    "total": total_scenarios
                 }
             })
-            await _set_agent_overlay(browser, "AI Completed", True)
             
-        finally:
-            # Cleanup (new API uses stop())
-            if keep_open:
-                await _safe_send_json(websocket, {"type": "log", "message": "Browser left open for manual inspection."})
-            else:
-                await browser.stop()
+            # Build scenario-specific task
+            steps_text = "\n".join([f"  {i+1}. {step}" for i, step in enumerate(scenario_steps)])
+            scenario_task = (
+                f"执行以下测试场景：\n"
+                f"场景名称：{scenario_name}\n"
+                f"目标 URL：{base_url}\n"
+                f"测试步骤：\n{steps_text}\n"
+                f"预期结果：{scenario_expected}\n\n"
+                f"规则：\n"
+                f"1) 只执行这一个场景，不要扩展或执行其他场景。\n"
+                f"2) 完成步骤后验证预期结果，然后停止并报告成功/失败。\n"
+                f"3) 如果表单正在加载或按钮禁用，请等待而不是重复操作。\n"
+                f"4) 最终输出简洁的中文结果摘要。"
+            )
+            
+            # Create step callback for this scenario
+            current_scenario_idx = idx
+            
+            async def make_step_callback(scenario_idx: int, scenario_name: str):
+                async def handle_step(browser_state, model_output, step_number):
+                    action_summary = _summarize_actions(model_output)
+                    # Use '正在' prefix to trigger scanning animation
+                    status = f"正在执行场景 {scenario_idx + 1} · {action_summary}" if action_summary != "thinking" else f"场景 {scenario_idx + 1} · 正在思考..."
+                    await _set_agent_overlay(browser, status, True)
+                    
+                    # Update Thought Stream with Agent's reasoning
+                    thought = getattr(model_output, "next_goal", None) or getattr(model_output, "thought", None)
+                    if thought:
+                        await _set_thought_stream(browser, thought, True)
+                    
+                    screenshot = getattr(browser_state, "screenshot", None)
+                    if not screenshot:
+                        try:
+                            page = await browser.get_current_page()
+                            if page is not None:
+                                buffer = await page.screenshot(full_page=True)
+                                screenshot = base64.b64encode(buffer).decode("utf-8")
+                        except Exception:
+                            screenshot = None
+                    
+                    # Record step for walkthrough generation
+                    artifacts.add_step(StepRecord(
+                        step_number=step_number,
+                        scenario_index=scenario_idx,
+                        scenario_name=scenario_name,
+                        action=action_summary,
+                        thought=getattr(model_output, "next_goal", None),
+                        url=getattr(browser_state, "url", None),
+                        title=getattr(browser_state, "title", None),
+                    ))
+                    
+                    # In silent mode, skip step-by-step WebSocket messages
+                    if not silent_mode:
+                        payload = {
+                            "type": "step",
+                            "data": {
+                                "scenario_index": scenario_idx,
+                                "step": step_number,
+                                "url": getattr(browser_state, "url", None),
+                                "title": getattr(browser_state, "title", None),
+                                "action": action_summary,
+                                "thought": getattr(model_output, "next_goal", None),
+                                "screenshot": screenshot,
+                            },
+                        }
+                        await safe_send_json(websocket, payload)
+                return handle_step
+            
+            step_callback = await make_step_callback(idx, scenario_name)
+            
+            try:
+                # Create Agent for this scenario
+                agent = Agent(
+                    task=scenario_task,
+                    llm=llm,
+                    browser=browser,
+                    register_new_step_callback=step_callback,
+                )
+                
+                await safe_send_json(websocket, {
+                    "type": "log", 
+                    "message": f"▶️ 执行场景 {idx + 1}/{total_scenarios}: {scenario_name}"
+                })
+                if page_settle_seconds > 0:
+                    await safe_send_json(websocket, {"type": "log", "message": f"⏳ 等待页面稳定 {page_settle_seconds:.1f}s"})
+                    await asyncio.sleep(page_settle_seconds)
+                
+                # Run scenario
+                history = await agent.run(max_steps=max_steps_per_scenario)
+                
+                success = history.is_successful()
+                result_text = str(history.final_result())
+                steps_taken = len(history.history)
+                
+                # Update scenario in artifacts
+                artifacts.update_scenario(
+                    idx,
+                    success=success,
+                    result=result_text,
+                    steps_taken=steps_taken,
+                    end_time=datetime.now().isoformat()
+                )
+                
+                scenario_result = {
+                    "index": idx,
+                    "name": scenario_name,
+                    "success": success,
+                    "result": result_text,
+                    "steps_taken": steps_taken,
+                }
+                scenario_results.append(scenario_result)
+                
+                if success:
+                    passed_count += 1
+                else:
+                    failed_count += 1
+                
+                # Notify scenario done
+                await safe_send_json(websocket, {
+                    "type": "scenario_done",
+                    "data": scenario_result
+                })
+                
+                # Hide Thought Stream after scenario completes
+                await _set_thought_stream(browser, "", False)
+                
+                status_emoji = "✅" if success else "❌"
+                await safe_send_json(websocket, {
+                    "type": "log",
+                    "message": f"{status_emoji} 场景 {idx + 1} 完成: {scenario_name} - {'通过' if success else '失败'}"
+                })
+                
+                # If blocking scenario failed, stop execution
+                if not success and is_blocking:
+                    await safe_send_json(websocket, {
+                        "type": "log",
+                        "message": f"⚠️ 阻塞性场景失败，跳过后续场景"
+                    })
+                    break
+                    
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                
+                scenario_result = {
+                    "index": idx,
+                    "name": scenario_name,
+                    "success": False,
+                    "result": f"执行错误: {str(e)}",
+                    "steps_taken": 0,
+                }
+                scenario_results.append(scenario_result)
+                failed_count += 1
+                
+                await safe_send_json(websocket, {
+                    "type": "scenario_done",
+                    "data": scenario_result
+                })
+                
+                await safe_send_json(websocket, {
+                    "type": "log",
+                    "message": f"❌ 场景 {idx + 1} 执行出错: {str(e)}"
+                })
+                
+                if is_blocking:
+                    await safe_send_json(websocket, {
+                        "type": "log",
+                        "message": f"⚠️ 阻塞性场景失败，跳过后续场景"
+                    })
+                    break
+        
+        # --- Final Summary (Enhanced Report) ---
+        # Determine overall status
+        overall_status = "PASS" if failed_count == 0 else "FAIL"
+        
+        # Build scenario details
+        passed_scenarios = [s for s in scenario_results if s["success"]]
+        failed_scenarios = [s for s in scenario_results if not s["success"]]
+        
+        # Generate detailed report
+        summary_lines = [
+            f"# 最终结论",
+            f"",
+            f"- **结论状态**: {overall_status}",
+            f"- **场景范围**: {', '.join([s['name'] for s in scenario_results])}",
+            f"",
+            f"## 执行统计",
+            f"",
+            f"| 指标 | 数值 |",
+            f"|------|------|",
+            f"| 总场景数 | {total_scenarios} |",
+            f"| 已执行 | {len(scenario_results)} |",
+            f"| 通过 | {passed_count} |",
+            f"| 失败 | {failed_count} |",
+            f"",
+        ]
+        
+        # Add passed scenarios summary
+        if passed_scenarios:
+            summary_lines.append("## ✅ 通过的场景")
+            summary_lines.append("")
+            for s in passed_scenarios:
+                summary_lines.append(f"### {s['name']}")
+                summary_lines.append(f"- 执行步骤: {s['steps_taken']} 步")
+                result_text = s.get('result', '')
+                if result_text:
+                    summary_lines.append(f"- 结果摘要:")
+                    summary_lines.append(f"```")
+                    summary_lines.append(result_text)
+                    summary_lines.append(f"```")
+                summary_lines.append("")
+        
+        # Add failed scenarios with details
+        if failed_scenarios:
+            summary_lines.append("## ❌ 失败的场景")
+            summary_lines.append("")
+            for s in failed_scenarios:
+                summary_lines.append(f"### {s['name']}")
+                summary_lines.append(f"- 执行步骤: {s['steps_taken']} 步")
+                result_text = s.get('result', '未知错误')
+                # Show more details for failures
+                summary_lines.append(f"- 失败原因:")
+                summary_lines.append(f"```")
+                summary_lines.append(result_text[:500] if len(result_text) > 500 else result_text)
+                summary_lines.append(f"```")
+                summary_lines.append("")
+        
+        # Add recommendations
+        summary_lines.append("## 建议")
+        summary_lines.append("")
+        if failed_count > 0:
+            summary_lines.append("### 建议补测")
+            for s in failed_scenarios:
+                summary_lines.append(f"- 重新验证场景「{s['name']}」的测试步骤和预期结果")
+            summary_lines.append("")
+            summary_lines.append("### 建议修复")
+            summary_lines.append("- 检查失败场景的目标元素是否存在变更")
+            summary_lines.append("- 确认测试数据和环境状态是否正确")
+            summary_lines.append("- 查看详细日志定位具体失败点")
+        else:
+            summary_lines.append("- 所有场景均已通过，建议将当前测试用例纳入回归测试套件")
+            summary_lines.append("- 考虑补充边界条件和异常场景的测试覆盖")
+        
+        summary_lines.append("")
+        summary_lines.append("## 下一步")
+        summary_lines.append("")
+        if failed_count > 0:
+            summary_lines.append("- 优先修复失败场景后重新执行")
+            summary_lines.append("- 检查目标应用的功能实现是否符合预期")
+        else:
+            summary_lines.append("- 继续执行更多测试场景扩大覆盖范围")
+            summary_lines.append("- 将通过的测试用例固化为自动化回归入口")
+        
+        summary = "\n".join(summary_lines)
+        
+        await safe_send_json(websocket, {
+            "type": "done",
+            "data": {
+                "summary": summary,
+                "passed": passed_count,
+                "failed": failed_count,
+                "total": total_scenarios,
+                "executed": len(scenario_results),
+                "scenarios": scenario_results,
+            }
+        })
+        
+        # Finalize and save artifacts (VERIFICATION phase output)
+        overall_status = "passed" if failed_count == 0 else "failed"
+        artifacts.finalize(status=overall_status, final_result=summary)
+        artifact_paths = artifacts.save()
+        
+        await safe_send_json(websocket, {
+            "type": "log",
+            "message": f"📄 测试报告已保存: {artifact_paths.get('walkthrough', 'N/A')}"
+        })
+        
+        if keep_open:
+            await _set_agent_overlay(browser, "✓ 编排执行完成", True)
         
     except WebSocketDisconnect as e:
-        try:
-            print(f"Client disconnected: code={getattr(e, 'code', None)} reason={getattr(e, 'reason', None)}")
-        except Exception:
-            print("Client disconnected")
+        print(f"Client disconnected during orchestration: code={getattr(e, 'code', None)}")
     except Exception as e:
         import traceback
         traceback.print_exc()
-        try:
-            await _set_agent_overlay(browser, "AI Paused", True)
-        except Exception:
-            pass
-        await _safe_send_json(websocket, {"type": "error", "message": str(e)})
-        print(f"Error: {e}")
+        await safe_send_json(websocket, {"type": "error", "message": str(e)})
+        print(f"Orchestration error: {e}")
     finally:
-        try:
-            if 'browser' in locals() and browser is not None:
-                await browser.stop()
-        except Exception:
-            pass
+        # Cleanup browser
+        if browser is not None:
+            try:
+                if keep_open:
+                    await safe_send_json(websocket, {"type": "log", "message": "浏览器保持打开状态"})
+                else:
+                    await browser.stop()
+            except Exception:
+                pass
         try:
             await websocket.close()
         except:
             pass
+
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)

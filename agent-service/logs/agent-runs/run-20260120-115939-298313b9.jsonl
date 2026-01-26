@@ -1,0 +1,18 @@
+{"type": "request", "timestamp": "11:59:39", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/开发/aicoin-web/aicoin-universal-web"}
+{"type": "status", "timestamp": "11:59:39", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "11:59:40", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "11:59:40", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "11:59:40", "message": "✅ 发现 51 个页面"}
+{"type": "status", "timestamp": "11:59:40", "message": "⚠️ Active Exploration 失败: name '_get_git_change_details' is not defined"}
+{"type": "status", "timestamp": "11:59:40", "message": "📚 尝试加载 LLM 索引..."}
+{"type": "status", "timestamp": "11:59:40", "message": "✅ LLM 索引加载成功"}
+{"type": "status", "timestamp": "11:59:40", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "11:59:44", "message": "🔧 LLM 请求工具调用 (第 1 轮)"}
+{"type": "status", "timestamp": "11:59:44", "message": "  → get_page_ui_details: /lab"}
+{"type": "status", "timestamp": "11:59:44", "message": "  ✓ get_page_ui_details 完成"}
+{"type": "status", "timestamp": "11:59:46", "message": "🔧 LLM 请求工具调用 (第 2 轮)"}
+{"type": "status", "timestamp": "11:59:46", "message": "  → get_page_ui_details: /"}
+{"type": "status", "timestamp": "11:59:46", "message": "  ✓ get_page_ui_details 完成"}
+{"type": "status", "timestamp": "12:00:20", "message": "✅ LLM 响应完成 (共 3 轮对话)"}
+{"type": "status", "timestamp": "12:00:20", "message": "📊 测试方案生成完成"}
+{"type": "result", "timestamp": "12:00:20", "data": {"analysis": {"summary": "该应用包含两个主要页面：登录表单和交互实验室。登录表单页面包含一个简单的表单提交流程，而交互实验室页面包含多种复杂的交互元素，如下拉菜单、模态窗口、抽屉、表格、分页、拖动列表和可访问性表单。", "complexity": "High", "key_findings": ["登录表单页面包含一个简单的表单提交流程，包括邮箱输入、密码输入和提交按钮。", "交互实验室页面包含多种复杂的交互元素，如下拉菜单、模态窗口、抽屉、表格、分页、拖动列表和可访问性表单。"], "risks": ["由于交互实验室页面的复杂性，可能存在交互元素无法正确工作的风险。", "登录表单页面的表单提交流程可能存在验证错误或提交失败的风险。"]}, "scenarios": [{"name": "登录表单提交", "steps": ["访问登录表单页面", "在邮箱输入框中输入有效的邮箱地址", "在密码输入框中输入有效的密码", "点击提交按钮"], "expected": "表单提交成功，用户被重定向到其他页面或看到成功消息。"}, {"name": "交互实验室页面的交互元素操作", "steps": ["访问交互实验室页面", "操作各种交互元素，如下拉菜单、模态窗口、抽屉、表格、分页、拖动列表和可访问性表单", "验证交互元素的功能和响应"], "expected": "所有交互元素都能正确工作，没有错误或异常。"}], "raw_plan": "## 测试计划\n\n### 前置检查清单\n- 确保目标URL（http://localhost:3000）可访问\n- 确保所有必要的环境变量已加载\n- 检查API的可达性\n- 检查鉴权（如果需要）\n\n### 模块断言\n- 对每个模块进行三类断言：存在/渲染、数据/回退、交互/事件\n- 列出空状态/骨架屏/加载状态的预期\n\n### 场景层级\n- 包括：Happy path、接口失败/空数据、未登录权限\n- 可以再包括：数据形态变化（有/无tokenSymbol）、404、移动端/桌面布局\n\n### 接口契约\n- 对每个依赖接口进行“成功预期 + 失败处理/隐藏逻辑”的描述\n- 如果接口不需要特定的token（如AIC_HEADER_TOKEN可以为空），明确写出“无需依赖”以避免误报\n\n### 执行步骤\n- 可执行的步骤，注明data-testid/role/文案定位方式，以可见结果为主\n\n## 测试场景\n\n### 场景1：登录表单提交\n1. 访问登录表单页面\n2. 在邮箱输入框中输入有效的邮箱地址\n3. 在密码输入框中输入有效的密码\n4. 点击提交按钮\n预期结果：表单提交成功，用户被重定向到其他页面或看到成功消息。\n\n### 场景2：交互实验室页面的交互元素操作\n1. 访问交互实验室页面\n2. 操作各种交互元素，如下拉菜单、模态窗口、抽屉、表格、分页、拖动列表和可访问性表单\n3. 验证交互元素的功能和响应\n预期结果：所有交互元素都能正确工作，没有错误或异常。", "reasoning": "该应用包含两个主要页面：登录表单和交互实验室。登录表单页面包含一个简单的表单提交流程，而交互实验室页面包含多种复杂的交互元素，如下拉菜单、模态窗口、抽屉、表格、分页、拖动列表和可访问性表单。"}}

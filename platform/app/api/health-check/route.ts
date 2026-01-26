@@ -34,14 +34,24 @@ export async function GET(request: NextRequest) {
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 1500);
+  // Increase timeout to 8s for slow-starting services (e.g., Next.js dev mode compilation)
+  const timeout = setTimeout(() => controller.abort(), 8000);
   try {
-    const response = await fetch(parsed.toString(), { signal: controller.signal });
-    return Response.json({ ok: response.ok, status: response.status });
+    const response = await fetch(parsed.toString(), {
+      signal: controller.signal,
+      // Skip following redirects to speed up check
+      redirect: 'manual',
+    });
+    return Response.json({ ok: response.ok || response.status < 400, status: response.status });
   } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    // Provide a friendlier error message for abort
+    const friendlyError = message.includes('aborted')
+      ? '服务响应超时（8秒），请确认服务已启动'
+      : message;
     return Response.json({
       ok: false,
-      error: error instanceof Error ? error.message : "Unknown error",
+      error: friendlyError,
     });
   } finally {
     clearTimeout(timeout);

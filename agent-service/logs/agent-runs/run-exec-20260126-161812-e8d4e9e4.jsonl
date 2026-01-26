@@ -1,0 +1,7 @@
+{"type": "request", "timestamp": "16:18:12", "mode": "run-orchestrated", "base_url": "http://localhost:3000", "scenario_count": 1, "max_steps_per_scenario": 15, "keep_open": false, "silent_mode": false}
+{"type": "ws", "timestamp": 290001.536261958, "payload": {"type": "log", "message": "🚀 开始编排执行：共 1 个场景"}}
+{"type": "ws", "timestamp": 290001.552391958, "payload": {"type": "log", "message": "🌐 浏览器已启动"}}
+{"type": "ws", "timestamp": 290001.553913375, "payload": {"type": "scenario_start", "data": {"index": 0, "name": "验证 '/settings' 页面的功能", "total": 1}}}
+{"type": "ws", "timestamp": 290001.726817041, "payload": {"type": "log", "message": "▶️ 执行场景 1/1: 验证 '/settings' 页面的功能"}}
+{"type": "ws", "timestamp": 290001.727017541, "payload": {"type": "log", "message": "⏳ 等待页面稳定 0.1s"}}
+{"type": "ws", "timestamp": 290024.378343958, "payload": {"type": "step", "data": {"scenario_index": 0, "step": 1, "url": "about:blank", "title": "Empty Tab", "action": "done", "thought": "结束任务并用简洁中文说明本场景因工具不可用而执行失败。", "screenshot": null}}}

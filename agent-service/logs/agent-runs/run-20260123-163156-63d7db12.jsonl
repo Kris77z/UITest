@@ -1,0 +1,23 @@
+{"type": "request", "timestamp": "16:31:56", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app"}
+{"type": "status", "timestamp": "16:31:56", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "16:31:56", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "16:31:56", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "16:31:56", "message": "✅ 发现 5 个页面"}
+{"type": "status", "timestamp": "16:31:58", "message": "🎯 依赖回溯命中 2 个入口页面"}
+{"type": "status", "timestamp": "16:31:58", "message": "🎯 Focus mode: 扫描 2 个变更页面"}
+{"type": "status", "timestamp": "16:31:58", "message": "🧭 扫描列表: /, /dashboard"}
+{"type": "status", "timestamp": "16:31:58", "message": "🔎 提取 / 页面 UI 元素..."}
+{"type": "status", "timestamp": "16:31:58", "message": "✅ /: 6 个 data-testid"}
+{"type": "status", "timestamp": "16:31:59", "message": "🔎 提取 /dashboard 页面 UI 元素..."}
+{"type": "status", "timestamp": "16:31:59", "message": "✅ /dashboard: 17 个 data-testid"}
+{"type": "status", "timestamp": "16:32:00", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "16:32:00", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "16:32:05", "message": "🔧 LLM 请求工具调用 (第 1 轮)"}
+{"type": "status", "timestamp": "16:32:05", "message": "  → get_page_ui_details: /"}
+{"type": "status", "timestamp": "16:32:05", "message": "  ✓ get_page_ui_details 完成"}
+{"type": "status", "timestamp": "16:32:08", "message": "🔧 LLM 请求工具调用 (第 2 轮)"}
+{"type": "status", "timestamp": "16:32:08", "message": "  → get_page_ui_details: /dashboard"}
+{"type": "status", "timestamp": "16:32:08", "message": "  ✓ get_page_ui_details 完成"}
+{"type": "status", "timestamp": "16:32:41", "message": "✅ LLM 响应完成 (共 3 轮对话)"}
+{"type": "status", "timestamp": "16:32:41", "message": "📊 测试方案生成完成"}
+{"type": "result", "timestamp": "16:32:41", "data": {"analysis": {"summary": "该应用包含两个页面：登录页面和仪表盘页面。登录页面包含一个表单，用户可以输入邮箱和密码进行登录。仪表盘页面包含导航、用户信息、欢迎卡片、概览区域、任务区域和分析区域。", "complexity": "Medium", "key_findings": ["登录页面包含一个表单，用户可以输入邮箱和密码进行登录。", "仪表盘页面包含导航、用户信息、欢迎卡片、概览区域、任务区域和分析区域。", "仪表盘页面包含一个输入框和一个按钮，用户可以添加新的任务。"], "risks": ["登录表单可能没有进行正确的输入验证。", "仪表盘页面的导航可能没有正确的路由。", "仪表盘页面的添加任务功能可能没有正确的实现。"]}, "scenarios": [{"name": "登录页面测试", "route": "/", "steps": ["访问登录页面。", "检查页面标题是否存在。", "检查邮箱输入框和密码输入框是否存在。", "输入无效的邮箱和密码，点击提交按钮，检查错误消息是否显示。", "输入有效的邮箱和密码，点击提交按钮，检查是否跳转到仪表盘页面。"], "expected": "登录页面应正确显示，输入验证应正确工作，用户应能够通过输入有效的邮箱和密码登录。"}, {"name": "仪表盘页面测试", "route": "/dashboard", "steps": ["访问仪表盘页面。", "检查页面标题是否存在。", "检查导航链接是否存在并正确路由。", "检查用户邮箱和注销按钮是否存在。", "检查欢迎卡片、概览区域、任务区域和分析区域是否存在。", "在任务区域的输入框中输入新的任务，点击添加任务按钮，检查新的任务是否被添加到任务列表中。", "点击注销按钮，检查是否跳转到登录页面。"], "expected": "仪表盘页面应正确显示，导航链接应正确路由，用户应能够添加新的任务和注销。"}], "raw_plan": "## 测试计划\n\n### 前置检查\n\n- 确保目标 URL 可访问\n- 确保所有必要的环境变量已加载\n- 确保所有依赖的 API 可达\n\n### 模块断言\n\n- 登录页面：\n  - 存在/渲染：页面标题、邮箱输入框、密码输入框、提交按钮\n  - 数据/回退：输入无效的邮箱和密码后，应显示错误消息\n  - 交互/事件：输入有效的邮箱和密码后，点击提交按钮，应跳转到仪表盘页面\n- 仪表盘页面：\n  - 存在/渲染：页面标题、导航链接、用户邮箱、注销按钮、欢迎卡片、概览区域、任务区域、分析区域\n  - 数据/回退：任务列表应显示所有任务\n  - 交互/事件：在任务区域的输入框中输入新的任务，点击添加任务按钮，新的任务应被添加到任务列表中；点击注销按钮，应跳转到登录页面\n\n### 场景层次\n\n- Happy path：用户可以通过输入有效的邮箱和密码登录，然后在仪表盘页面添加新的任务和注销\n- 接口失败/空数据兜底：如果登录接口失败，应显示错误消息；如果获取任务接口返回空数据，任务列表应显示空状态\n- 未登录权限：如果用户未登录，访问仪表盘页面应被重定向到登录页面\n\n### 接口契约\n\n- 登录接口：成功预期 - 返回用户信息，失败处理 - 显示错误消息\n- 获取任务接口：成功预期 - 返回任务列表，失败处理 - 显示错误消息\n- 添加任务接口：成功预期 - 返回新的任务，失败处理 - 显示错误消息\n\n### 执行步骤\n\n- 登录页面：\n  - 访问登录页面\n  - 检查页面标题是否存在（通过 data-testid 定位）\n  - 检查邮箱输入框和密码输入框是否存在（通过 data-testid 定位）\n  - 输入无效的邮箱和密码，点击提交按钮（通过 data-testid 定位），检查错误消息是否显示（通过 data-testid 定位）\n  - 输入有效的邮箱和密码，点击提交按钮（通过 data-testid 定位），检查是否跳转到仪表盘页面\n- 仪表盘页面：\n  - 访问仪表盘页面\n  - 检查页面标题是否存在（通过 data-testid 定位）\n  - 检查导航链接是否存在并正确路由（通过 data-testid 定位）\n  - 检查用户邮箱和注销按钮是否存在（通过 data-testid 定位）\n  - 检查欢迎卡片、概览区域、任务区域和分析区域是否存在（通过 data-testid 定位）\n  - 在任务区域的输入框中输入新的任务，点击添加任务按钮（通过 data-testid 定位），检查新的任务是否被添加到任务列表中\n  - 点击注销按钮（通过 data-testid 定位），检查是否跳转到登录页面", "reasoning": "该应用包含两个页面：登录页面和仪表盘页面。登录页面包含一个表单，用户可以输入邮箱和密码进行登录。仪表盘页面包含导航、用户信息、欢迎卡片、概览区域、任务区域和分析区域。", "surface_impacts": [{"route": "/", "entry": "src/app/page.tsx", "reasons": ["import chain: src/components/Button.tsx → src/app/page.tsx"], "risk": "medium"}, {"route": "/dashboard", "entry": "src/app/dashboard/page.tsx", "reasons": ["import chain: src/components/Button.tsx → src/app/dashboard/page.tsx"], "risk": "medium"}], "execution_order": ["/", "/dashboard"]}}

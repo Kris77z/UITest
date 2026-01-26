@@ -1,0 +1,97 @@
+{
+  "run_id": "2026-01-19_16-21-05",
+  "target_url": "http://localhost:3001",
+  "mode": "orchestrated",
+  "start_time": "2026-01-19T16:21:05.705288",
+  "end_time": "2026-01-19T16:22:01.965930",
+  "status": "failed",
+  "total_steps": 2,
+  "final_result": "# 最终结论\n\n- **结论状态**: FAIL\n- **场景范围**: 验证项目头部信息展示正确\n\n## 执行统计\n\n| 指标 | 数值 |\n|------|------|\n| 总场景数 | 4 |\n| 已执行 | 1 |\n| 通过 | 0 |\n| 失败 | 1 |\n\n## ❌ 失败的场景\n\n### 验证项目头部信息展示正确\n- 执行步骤: 3 步\n- 失败原因:\n```\n测试场景：验证项目头部信息展示正确\n\n1. 访问页面：\n- 实际结果：访问 http://localhost:3001/zh-Hans 后，页面显示“500 Page Error”，提示“Oops...您访问的页面出错啦！请联系客服”。\n- 尝试操作：点击页面中的“回到首页”按钮后，仍然停留在同样的 500 错误页，没有跳转到正常首页。\n\n2. 检查项目头部信息：\n- 当前页面为错误页，仅有导航栏和错误提示，中间为“500 Page Error”文案。\n- 未看到用于本场景验证的项目头部信息区域：没有正常的背景图、头像区域，也无法确认项目名称是否按设计展示。\n\n结论：\n- 预期结果“项目头部信息应正确展示”无法满足，本次场景测试结果：**失败**。\n- 失败原因：目标 URL 返回 500 Page Error，即使点击“回到首页”也无法进入正常首页，因此无法验证项目头部信息的展示情况。\n```\n\n## 建议\n\n### 建议补测\n- 重新验证场景「验证项目头部信息展示正确」的测试步骤和预期结果\n\n### 建议修复\n- 检查失败场景的目标元素是否存在变更\n- 确认测试数据和环境状态是否正确\n- 查看详细日志定位具体失败点\n\n## 下一步\n\n- 优先修复失败场景后重新执行\n- 检查目标应用的功能实现是否符合预期",
+  "error_message": null,
+  "scenarios": [
+    {
+      "index": 0,
+      "name": "验证项目头部信息展示正确",
+      "steps": [
+        "访问页面",
+        "检查项目头部信息是否正确展示，包括背景图、头像和项目名称"
+      ],
+      "expected": "项目头部信息应正确展示",
+      "success": false,
+      "result": "测试场景：验证项目头部信息展示正确\n\n1. 访问页面：\n- 实际结果：访问 http://localhost:3001/zh-Hans 后，页面显示“500 Page Error”，提示“Oops...您访问的页面出错啦！请联系客服”。\n- 尝试操作：点击页面中的“回到首页”按钮后，仍然停留在同样的 500 错误页，没有跳转到正常首页。\n\n2. 检查项目头部信息：\n- 当前页面为错误页，仅有导航栏和错误提示，中间为“500 Page Error”文案。\n- 未看到用于本场景验证的项目头部信息区域：没有正常的背景图、头像区域，也无法确认项目名称是否按设计展示。\n\n结论：\n- 预期结果“项目头部信息应正确展示”无法满足，本次场景测试结果：**失败**。\n- 失败原因：目标 URL 返回 500 Page Error，即使点击“回到首页”也无法进入正常首页，因此无法验证项目头部信息的展示情况。",
+      "steps_taken": 3,
+      "start_time": null,
+      "end_time": "2026-01-19T16:22:01.956733"
+    },
+    {
+      "index": 1,
+      "name": "验证详情内容展示正确",
+      "steps": [
+        "访问页面",
+        "检查详情内容是否正确展示"
+      ],
+      "expected": "详情内容应正确展示",
+      "success": false,
+      "result": "",
+      "steps_taken": 0,
+      "start_time": null,
+      "end_time": null
+    },
+    {
+      "index": 2,
+      "name": "验证推文流展示正确",
+      "steps": [
+        "访问页面",
+        "检查推文流是否正确展示"
+      ],
+      "expected": "推文流应正确展示",
+      "success": false,
+      "result": "",
+      "steps_taken": 0,
+      "start_time": null,
+      "end_time": null
+    },
+    {
+      "index": 3,
+      "name": "验证 Tab 切换功能",
+      "steps": [
+        "访问页面",
+        "点击不同的 Tab，检查对应的内容是否正确展示"
+      ],
+      "expected": "点击不同的 Tab 后，应正确展示对应的内容",
+      "success": false,
+      "result": "",
+      "steps_taken": 0,
+      "start_time": null,
+      "end_time": null
+    }
+  ],
+  "step_records": [
+    {
+      "step_number": 1,
+      "scenario_index": 0,
+      "scenario_name": "验证项目头部信息展示正确",
+      "action": "click",
+      "thought": "点击“回到首页”按钮尝试加载正常首页，从而再次检查项目头部信息是否可见。",
+      "url": "http://localhost:3001/zh-Hans",
+      "title": "localhost:3001/zh-Hans",
+      "timestamp": "2026-01-19T16:21:33.735147",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 2,
+      "scenario_index": 0,
+      "scenario_name": "验证项目头部信息展示正确",
+      "action": "done",
+      "thought": "结束场景执行并向用户简要汇报此次测试结果为失败及主要原因。",
+      "url": "http://localhost:3001/zh-Hans",
+      "title": "AiCoin - 为价值，更高效 - AiCoin",
+      "timestamp": "2026-01-19T16:21:48.253255",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    }
+  ]
+}

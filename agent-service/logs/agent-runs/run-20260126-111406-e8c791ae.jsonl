@@ -1,0 +1,17 @@
+{"type": "request", "timestamp": "11:14:06", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app"}
+{"type": "status", "timestamp": "11:14:06", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "11:14:06", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "11:14:06", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "11:14:07", "message": "✅ 发现 5 个页面"}
+{"type": "status", "timestamp": "11:14:08", "message": "🎯 依赖回溯命中 1 个入口页面"}
+{"type": "status", "timestamp": "11:14:08", "message": "🎯 Focus mode: 扫描 1 个变更页面"}
+{"type": "status", "timestamp": "11:14:08", "message": "🧭 扫描列表: /settings"}
+{"type": "status", "timestamp": "11:14:08", "message": "🔎 提取 /settings 页面 UI 元素..."}
+{"type": "status", "timestamp": "11:14:08", "message": "✅ /settings: 24 个 data-testid"}
+{"type": "status", "timestamp": "11:14:09", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "11:14:09", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "11:14:11", "message": "🔧 AI 正在深入分析..."}
+{"type": "status", "timestamp": "11:14:11", "message": "  🔍 获取页面 UI 元素 (/settings)"}
+{"type": "status", "timestamp": "11:14:11", "message": "  ✅ 获取页面 UI 元素 完成"}
+{"type": "status", "timestamp": "11:14:59", "message": "✅ LLM 响应完成 (共 2 轮对话)"}
+{"type": "error", "timestamp": "11:14:59", "message": "JSON 解析失败: Expecting value: line 1 column 1 (char 0). 内容预览: ## 分析\n\n根据项目的上下文和页面 UI 详细信息，我们可以得出以下分析：\n\n**概述**：这是一个基于 Next.js 和 TypeScript 构建的 Web 应用，主要包含一个设置页面，用户可..."}

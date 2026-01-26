@@ -1,0 +1,17 @@
+{"type": "request", "timestamp": "16:00:48", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app"}
+{"type": "status", "timestamp": "16:00:48", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "16:00:48", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "16:00:48", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "16:00:48", "message": "✅ 发现 5 个页面"}
+{"type": "status", "timestamp": "16:00:50", "message": "🎯 依赖回溯命中 1 个入口页面"}
+{"type": "status", "timestamp": "16:00:50", "message": "🎯 Focus mode: 扫描 1 个变更页面"}
+{"type": "status", "timestamp": "16:00:50", "message": "🧭 扫描列表: /settings"}
+{"type": "status", "timestamp": "16:00:50", "message": "🔎 提取 /settings 页面 UI 元素..."}
+{"type": "status", "timestamp": "16:00:50", "message": "✅ 虚拟锚点 (project_structure.json) 生成完成"}
+{"type": "status", "timestamp": "16:00:51", "message": "⚠️ Active Exploration 失败: string indices must be integers, not 'str'"}
+{"type": "status", "timestamp": "16:00:51", "message": "📚 尝试加载 LLM 索引..."}
+{"type": "status", "timestamp": "16:00:51", "message": "✅ LLM 索引加载成功"}
+{"type": "status", "timestamp": "16:00:51", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "16:01:46", "message": "✅ LLM 响应完成 (共 1 轮对话)"}
+{"type": "status", "timestamp": "16:01:46", "message": "📊 测试方案生成完成"}
+{"type": "result", "timestamp": "16:01:46", "data": {"analysis": {"summary": "应用包含登录表单和交互实验室两个主要功能，需要全面测试各种交互元素和流程。", "complexity": "High", "key_findings": ["发现 1: 登录表单包含电子邮件和密码输入框，提交按钮和错误消息。", "发现 2: 交互实验室包含多种交互元素，如下拉菜单、模态窗口、抽屉、表格搜索、分页、拖拽列表和可访问性表单。"], "risks": ["风险 1: 复杂的交互元素可能存在交互问题或可访问性问题。", "风险 2: 登录表单的错误处理可能存在问题，需要测试各种错误情况。"]}, "scenarios": [{"name": "登录表单提交", "route": "/", "steps": ["1. 访问 /", "2. 在 [data-testid='email-input'] 输入有效的电子邮件", "3. 在 [data-testid='password-input'] 输入有效的密码", "4. 点击 [data-testid='submit-button']", "5. 验证是否显示错误消息 [data-testid='error-message']"], "expected": "如果电子邮件和密码有效，应该成功登录；如果无效，应该显示错误消息。"}, {"name": "交互实验室功能测试", "route": "/lab", "steps": ["1. 访问 /lab", "2. 测试各种交互元素的功能，如下拉菜单、模态窗口、抽屉、表格搜索、分页、拖拽列表和可访问性表单。"], "expected": "所有交互元素应该按预期工作，没有交互问题或可访问性问题。"}], "raw_plan": "# 测试计划\n\n## 一、前置检查\n\n在执行测试前，请确认以下条件已满足：\n\n| 检查项 | 预期状态 | 验证方式 |\n|:---|:---|:---|\n| 目标 URL 可访问 | HTTP 200 | 浏览器访问目标地址 |\n| 测试账号可用 | 凭据有效 | 使用测试账号登录 |\n| API 服务正常 | 接口响应 | 检查 /api/health 或关键接口 |\n\n## 二、测试场景\n\n### 场景 1: 登录表单提交\n\n**测试路由**: `/`\n\n**测试目标**: 验证登录表单的提交流程，包括输入有效的电子邮件和密码，点击提交按钮，以及处理可能的错误消息。\n\n**操作步骤**:\n1. 访问页面 `/`\n2. 在输入框 `[data-testid=\"email-input\"]` 中输入有效的电子邮件\n3. 在输入框 `[data-testid=\"password-input\"]` 中输入有效的密码\n4. 点击按钮 `[data-testid=\"submit-button\"]`\n5. 验证是否显示错误消息 `[data-testid=\"error-message\"]`\n\n**预期结果**:\n- ✅ 如果电子邮件和密码有效，应该成功登录\n- ✅ 如果电子邮件和密码无效，应该显示错误消息\n\n### 场景 2: 交互实验室功能测试\n\n**测试路由**: `/lab`\n\n**测试目标**: 测试交互实验室的各种交互元素和功能，包括下拉菜单、模态窗口、抽屉、表格搜索、分页、拖拽列表和可访问性表单。\n\n**操作步骤**:\n1. 访问页面 `/lab`\n2. 测试各种交互元素的功能\n\n**预期结果**:\n- ✅ 所有交互元素应该按预期工作，没有交互问题或可访问性问题\n\n## 三、接口依赖\n\n| 接口 | 触发时机 | 成功响应 | 失败处理 |\n|:---|:---|:---|:---|\n| `POST /api/login` | 点击登录 | 返回 token | 显示错误消息 |\n\n## 四、风险提示\n\n- 🔴 **[高]** 复杂的交互元素可能存在交互问题或可访问性问题\n- 🟡 **[中]** 登录表单的错误处理可能存在问题，需要测试各种错误情况", "reasoning": "应用包含登录表单和交互实验室两个主要功能，需要全面测试各种交互元素和流程。"}}

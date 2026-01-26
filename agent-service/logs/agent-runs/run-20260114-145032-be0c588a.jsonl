@@ -1,0 +1,26 @@
+{"type": "request", "timestamp": "14:50:32", "target_url": "http://localhost:3001", "project_path": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app"}
+{"type": "status", "timestamp": "14:50:32", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "14:50:32", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "14:50:32", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "14:50:32", "message": "✅ 发现 5 个页面"}
+{"type": "status", "timestamp": "14:50:33", "message": "🎯 Focus mode: 扫描 3 个变更页面"}
+{"type": "status", "timestamp": "14:50:33", "message": "🧭 扫描列表: /settings, /projects, /dashboard"}
+{"type": "status", "timestamp": "14:50:33", "message": "🔎 提取 /settings 页面 UI 元素..."}
+{"type": "status", "timestamp": "14:50:33", "message": "✅ /settings: 24 个 data-testid"}
+{"type": "status", "timestamp": "14:50:33", "message": "🔎 提取 /projects 页面 UI 元素..."}
+{"type": "status", "timestamp": "14:50:33", "message": "✅ /projects: 11 个 data-testid"}
+{"type": "status", "timestamp": "14:50:33", "message": "🔎 提取 /dashboard 页面 UI 元素..."}
+{"type": "status", "timestamp": "14:50:33", "message": "✅ /dashboard: 17 个 data-testid"}
+{"type": "status", "timestamp": "14:50:33", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "14:50:33", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "14:50:37", "message": "🔧 LLM 请求工具调用 (第 1 轮)"}
+{"type": "status", "timestamp": "14:50:37", "message": "  → 调用 get_page_ui_details({\"route\": \"/dashboard\"})"}
+{"type": "status", "timestamp": "14:50:37", "message": "  ✓ get_page_ui_details 返回 415 字符"}
+{"type": "status", "timestamp": "14:50:39", "message": "🔧 LLM 请求工具调用 (第 2 轮)"}
+{"type": "status", "timestamp": "14:50:39", "message": "  → 调用 get_page_ui_details({\"route\": \"/projects\"})"}
+{"type": "status", "timestamp": "14:50:39", "message": "  ✓ get_page_ui_details 返回 332 字符"}
+{"type": "status", "timestamp": "14:50:40", "message": "🔧 LLM 请求工具调用 (第 3 轮)"}
+{"type": "status", "timestamp": "14:50:40", "message": "  → 调用 get_page_ui_details({\"route\": \"/settings\"})"}
+{"type": "status", "timestamp": "14:50:40", "message": "  ✓ get_page_ui_details 返回 582 字符"}
+{"type": "status", "timestamp": "14:51:05", "message": "✅ LLM 响应完成 (共 4 轮对话)"}
+{"type": "error", "timestamp": "14:51:05", "message": "Expecting value: line 1 column 1 (char 0)"}

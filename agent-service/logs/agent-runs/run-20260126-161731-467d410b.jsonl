@@ -1,0 +1,15 @@
+{"type": "request", "timestamp": "16:17:31", "target_url": "http://localhost:3000", "project_path": "/Users/applychart/Desktop/Automated-Testing/UITest/demo-app"}
+{"type": "status", "timestamp": "16:17:31", "message": "🔍 启动 Active Exploration..."}
+{"type": "status", "timestamp": "16:17:31", "message": "✅ 检测到框架: Next.js + TypeScript"}
+{"type": "status", "timestamp": "16:17:31", "message": "🗺️  扫描路由中..."}
+{"type": "status", "timestamp": "16:17:31", "message": "✅ 发现 5 个页面"}
+{"type": "status", "timestamp": "16:17:33", "message": "🎯 依赖回溯命中 1 个入口页面"}
+{"type": "status", "timestamp": "16:17:33", "message": "🎯 Focus mode: 扫描 1 个变更页面"}
+{"type": "status", "timestamp": "16:17:33", "message": "🧭 扫描列表: /settings"}
+{"type": "status", "timestamp": "16:17:33", "message": "🔎 提取 /settings 页面 UI 元素..."}
+{"type": "status", "timestamp": "16:17:33", "message": "✅ 虚拟锚点 (project_structure.json) 生成完成"}
+{"type": "status", "timestamp": "16:17:34", "message": "✅ UI Context Index 生成完成 (Tool-Based Retrieval)"}
+{"type": "status", "timestamp": "16:17:34", "message": "🤖 调用 LLM 生成测试方案..."}
+{"type": "status", "timestamp": "16:17:54", "message": "✅ LLM 响应完成 (共 1 轮对话)"}
+{"type": "status", "timestamp": "16:17:54", "message": "📊 测试方案生成完成"}
+{"type": "result", "timestamp": "16:17:54", "data": {"analysis": {"summary": "这是一个使用 Next.js 和 TypeScript 构建的 Web 应用，主要包含用户设置页面，用户可以在这里修改他们的个人信息或应用设置。", "complexity": "Medium", "key_findings": ["应用包含 5 个路由，其中 '/settings' 路由受到影响", "应用使用了 Storybook，可以利用这个工具来获取组件的预览 URL"], "risks": ["'/settings' 页面包含表单，需要认证，有导航，但没有数据展示，可能存在用户体验问题或安全风险"]}, "scenarios": [{"name": "验证 '/settings' 页面的功能", "route": "/settings", "steps": ["调用 `get_page_ui_details(route=\"/settings\")` 和 `get_change_details(file_path=\"src/app/settings/page.tsx\")` 工具来获取更多信息"], "expected": "获取 '/settings' 页面的详细 UI 元素信息和变更的具体内容"}], "reasoning": "这是一个使用 Next.js 和 TypeScript 构建的 Web 应用，主要包含用户设置页面，用户可以在这里修改他们的个人信息或应用设置。", "surface_impacts": [{"route": "/", "entry": "page.tsx", "risk": "medium"}, {"route": "/dashboard", "entry": "page.tsx", "risk": "medium"}], "execution_order": ["/", "/dashboard"]}}

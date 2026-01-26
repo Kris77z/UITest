@@ -1,0 +1,82 @@
+{
+  "run_id": "2026-01-23_11-57-56",
+  "target_url": "http://localhost:3002",
+  "mode": "orchestrated",
+  "start_time": "2026-01-23T11:57:56.886213",
+  "end_time": "2026-01-23T11:59:21.898519",
+  "status": "failed",
+  "total_steps": 3,
+  "final_result": "# 最终结论\n\n- **结论状态**: FAIL\n- **场景范围**: 访问Dashboard页面\n\n## 执行统计\n\n| 指标 | 数值 |\n|------|------|\n| 总场景数 | 2 |\n| 已执行 | 1 |\n| 通过 | 0 |\n| 失败 | 1 |\n\n## ❌ 失败的场景\n\n### 访问Dashboard页面\n- 执行步骤: 4 步\n- 失败原因:\n```\n测试结论：失败。\n\n执行过程：\n1. 打开应用：成功，访问 http://localhost:3002，显示 Demo App 登录页面。\n2. 导航到 `/dashboard`：通过浏览器直接访问 http://localhost:3002/dashboard，但页面最终显示为 Demo App 登录页，当前 URL 为根路径 http://localhost:3002/，未见任何 Dashboard 相关内容。\n\n结果验证：\n- 预期是“应能成功加载并显示Dashboard页面”。\n- 实际情况是访问 `/dashboard` 后未进入 Dashboard，而是停留/被重定向到登录页。\n\n结论：未能成功加载并显示 Dashboard 页面，本测试场景判定为失败（/dashboard 目前不可直接访问）。\n```\n\n## 建议\n\n### 建议补测\n- 重新验证场景「访问Dashboard页面」的测试步骤和预期结果\n\n### 建议修复\n- 检查失败场景的目标元素是否存在变更\n- 确认测试数据和环境状态是否正确\n- 查看详细日志定位具体失败点\n\n## 下一步\n\n- 优先修复失败场景后重新执行\n- 检查目标应用的功能实现是否符合预期",
+  "error_message": null,
+  "scenarios": [
+    {
+      "index": 0,
+      "name": "访问Dashboard页面",
+      "steps": [
+        "打开应用",
+        "导航到'/dashboard'页面"
+      ],
+      "expected": "应能成功加载并显示Dashboard页面",
+      "success": false,
+      "result": "测试结论：失败。\n\n执行过程：\n1. 打开应用：成功，访问 http://localhost:3002，显示 Demo App 登录页面。\n2. 导航到 `/dashboard`：通过浏览器直接访问 http://localhost:3002/dashboard，但页面最终显示为 Demo App 登录页，当前 URL 为根路径 http://localhost:3002/，未见任何 Dashboard 相关内容。\n\n结果验证：\n- 预期是“应能成功加载并显示Dashboard页面”。\n- 实际情况是访问 `/dashboard` 后未进入 Dashboard，而是停留/被重定向到登录页。\n\n结论：未能成功加载并显示 Dashboard 页面，本测试场景判定为失败（/dashboard 目前不可直接访问）。",
+      "steps_taken": 4,
+      "start_time": null,
+      "end_time": "2026-01-23T11:59:21.889688"
+    },
+    {
+      "index": 1,
+      "name": "访问Projects页面",
+      "steps": [
+        "打开应用",
+        "导航到'/projects'页面"
+      ],
+      "expected": "应能成功加载并显示Projects页面",
+      "success": false,
+      "result": "",
+      "steps_taken": 0,
+      "start_time": null,
+      "end_time": null
+    }
+  ],
+  "step_records": [
+    {
+      "step_number": 1,
+      "scenario_index": 0,
+      "scenario_name": "访问Dashboard页面",
+      "action": "navigate",
+      "thought": "通过浏览器直接导航到 http://localhost:3002/dashboard，加载完成后检查页面是否为 Dashboard 页面。",
+      "url": "http://localhost:3002/",
+      "title": "Create Next App",
+      "timestamp": "2026-01-23T11:58:17.477476",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 2,
+      "scenario_index": 0,
+      "scenario_name": "访问Dashboard页面",
+      "action": "navigate",
+      "thought": "通过浏览器直接导航到 http://localhost:3002/dashboard，为随后的Dashboard页面验证做准备。",
+      "url": "http://localhost:3002/",
+      "title": "Create Next App",
+      "timestamp": "2026-01-23T11:58:31.564479",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 3,
+      "scenario_index": 0,
+      "scenario_name": "访问Dashboard页面",
+      "action": "done",
+      "thought": "结束测试场景并用简洁中文报告：按步骤操作但未能显示 Dashboard，判定为测试失败。",
+      "url": "http://localhost:3002/",
+      "title": "Create Next App",
+      "timestamp": "2026-01-23T11:59:02.666515",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    }
+  ]
+}
