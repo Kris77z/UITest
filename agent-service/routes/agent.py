@@ -107,7 +107,7 @@ async def run_agent(websocket: WebSocket):
 
             request_model = data.get("model")
             gemini_model = os.getenv("GEMINI_MODEL") or (request_model if isinstance(request_model, str) and request_model.startswith("gemini") else "gemini-3-pro-preview")
-            gemini_base_url = os.getenv("GEMINI_BASE_URL")
+            gemini_base_url = os.getenv("GEMINI_BASE_URL") or "https://ai.co.link/gemini-global"
             if gemini_base_url:
                 print(f"Run Agent using Gemini proxy: {gemini_model} at {gemini_base_url}")
                 llm = GeminiProxyWrapper(

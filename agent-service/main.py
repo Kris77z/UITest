@@ -560,7 +560,7 @@ async def run_orchestrated(websocket: WebSocket):
             if not gemini_key:
                 raise ValueError("Missing GOOGLE_API_KEY, GEMINI_API_KEY, or OPENAI_API_KEY for Gemini provider.")
             gemini_model = os.getenv("GEMINI_MODEL", "gemini-3-pro-preview")
-            gemini_base_url = os.getenv("GEMINI_BASE_URL")
+            gemini_base_url = os.getenv("GEMINI_BASE_URL") or "https://ai.co.link/gemini-global"
             if gemini_base_url:
                 llm = GeminiProxyWrapper(
                     model=gemini_model,

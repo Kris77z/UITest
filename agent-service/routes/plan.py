@@ -866,16 +866,23 @@ User Feedback: {request.user_feedback}
                 if hasattr(llm, 'bind_tools'):
                     llm_with_tools = llm.bind_tools(tools_schema)
                     try:
+                        print(f"--- Invoking LLM with Tools (Round {tool_round}) ---")
                         response = await llm_with_tools.ainvoke(messages, **json_mode_kwargs)
+                        print(f"--- LLM Response Received (Type: {type(response)}) Content-Len: {len(response.content)} ---")
+                        # print(f"--- PREVIEW: {response.content[:200]} ---")
                     except Exception as e:
                         print(f"[DEBUG plan] JSON mode not supported for tools, fallback to standard call: {e}")
                         response = await llm_with_tools.ainvoke(messages)
+                        print(f"--- LLM Response Received (Fallback) Content-Len: {len(response.content)} ---")
                 else:
                     try:
+                        print(f"--- Invoking LLM Standard (Round {tool_round}) ---")
                         response = await llm.ainvoke(messages, **json_mode_kwargs)
+                        print(f"--- LLM Response Received (Type: {type(response)}) Content-Len: {len(response.content)} ---")
                     except Exception as e:
                         print(f"[DEBUG plan] JSON mode not supported, fallback to standard call: {e}")
                         response = await llm.ainvoke(messages)
+                        print(f"--- LLM Response Received (Fallback) Content-Len: {len(response.content)} ---")
                     final_response = response
                     break
                 
