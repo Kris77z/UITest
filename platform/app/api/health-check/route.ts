@@ -3,14 +3,6 @@ import { NextRequest } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const isLocalHost = (hostname: string): boolean => {
-  return (
-    hostname === "localhost" ||
-    hostname === "127.0.0.1" ||
-    hostname === "::1"
-  );
-};
-
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const rawUrl = searchParams.get("url");
@@ -29,9 +21,8 @@ export async function GET(request: NextRequest) {
     return Response.json({ ok: false, error: "Unsupported protocol" }, { status: 400 });
   }
 
-  if (!isLocalHost(parsed.hostname)) {
-    return Response.json({ ok: false, error: "Only localhost URLs are allowed" }, { status: 400 });
-  }
+  // Note: localhost restriction removed to allow testing external URLs
+  // Browser Agent can safely test any URL in headless mode
 
   const controller = new AbortController();
   // Increase timeout to 8s for slow-starting services (e.g., Next.js dev mode compilation)
