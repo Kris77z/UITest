@@ -79,3 +79,47 @@
 3.  **Prompt Refining**: 彻底优化 Prompt，移除所有关于“代码引用”的指令，强化“视觉感知”。
 
 这个重构将使整个系统变得极其轻便和专注。
+
+## 6. 实施进展 (Implementation Status - 2026-01-28)
+
+### 已完成 (Completed)
+1.  **Light Mode Core**:
+    *   后端 `_generate_light_mode_plan` 实现，支持纯意图驱动。
+    *   API `generate-plan-stream` 修复字段转发问题，确保 `test_intent` 到达 LLM。
+    *   Prompt 优化：将 User Feedback 提升为最高优先级，解决 Plan 更新不听指挥的问题。
+
+2.  **Frontend UX**:
+    *   `UnifiedTestFlow` 改造：引入 Tabs (Codebase vs Light Mode)。
+    *   **Git-to-Intent**: 支持从本地 Git 变更自动生成 Summary 并填入 Intent 框，实现了"代码变更"到"自然语言意图"的桥接。
+    *   Auto-Exploration: 支持空 Intent 自动探索模式。
+
+### 验证情况 (Verification)
+*   ✅ **数据流**: 前端 -> API Proxy -> Agent Service -> LLM 全链路打通。
+*   ✅ **回退机制**: 若 Git 检测失败或用户未输入，能平滑降级到通用冒烟测试。
+
+---
+
+## 7. 下一步产品演进讨论 (Future Roadmap Discussion)
+
+基于当前痛点（代码扫描噪音大、本地环境不稳定），未来的演进方向讨论：
+
+### 痛点一：精准度与覆盖面的矛盾 (Precision vs Coverage)
+*   **现状**: 全量扫描代码导致 Token 爆炸且噪音大；仅扫 Diff 则上下文不足，需人工补充。
+*   **破局思路**: **依赖图引导的语义采样 (Structure-Guided Sampling)**。
+    *   不再把源码直接 dump 给 LLM。
+    *   先生成 **Impact Graph** (File A -> imports File B)。
+    *   仅提取受影响组件的 **Interface/Props** 变化，而非实现细节。
+    *   Target: 实现 "改动哪怕一行代码，也能自动推导出受影响的 3 个页面路径"。
+
+### 痛点二：本地环境脆弱性 (Localhost Fragility)
+*   **现状**: 本地服务启动慢、端口冲突、渲染失败，极大消耗测试稳定性。
+*   **破局思路**: **拥抱 Preview 环境 (Shift Right to Preview)**。
+    *   承认"本地完美测试"的成本过高。
+    *   战略性放弃 Localhost 测试，专注于 **Staging / Vercel Preview URL** 测试。
+    *   **价值**: 这里的环境更接近生产，测出来的 Bug 更真实。虽然牺牲了"改一行代码立刻测"的极致反馈速度，但换来了极高的稳定性及可复现性。
+
+### 痛点三：执行力不足 (Execution Adherence)
+*   **现状**: Plan 很好，但 Executor (Browser Agent) 有时"自我发挥"，不严格照做。
+*   **破局思路**: **引入成熟执行引擎 (e.g., browser-use)**。
+    *   将 `agent-service` 定位为 **Orchestrator (大脑)**：负责理解 Git 变更、生成 Plan。
+    *   将 Execution 委托给 `browser-use` 或类似成熟库 (四肢)：它们在 DOM 操作、视觉定位上的鲁棒性远优于手写脚本。

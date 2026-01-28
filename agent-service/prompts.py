@@ -4,9 +4,12 @@ Prompt utilities and shared skill hints for test-plan generation.
 
 SKILL_HINT = """
 Active skills (testing-only):
+- webapp-testing: Web 应用测试执行准则（docs/webapp-testing-SKILL.md）。
+- web-design-reviewer: 视觉/设计审查与可访问性关注点（docs/web-design-reviewer-SKILL.md）。
 - web-design-guidelines: 可访问性、性能、交互与 UX 审查。
 - react-best-practices: React/Next 数据获取、渲染性能、bundle 体积与重渲染优化。
 - Deployment skills disabled (测试产品不做部署)。
+要求：在测试计划/场景中主动引用以上 skill 的策略/检查项；出现冲突时优先遵循 webapp-testing 与 web-design-reviewer。
 在测试计划/审查中自动引用上述规则。
 
 **无障碍检查 (Axe-core)**:
@@ -82,6 +85,7 @@ def build_plan_system_prompt(tool_instructions: str = "") -> str:
 你是一名资深的 QA 自动化工程师，负责分析 Web 应用并生成全面的回归测试计划。
 
 {tool_section}{SKILL_HINT}
+必须遵循 skills: webapp-testing（docs/webapp-testing-SKILL.md）与 web-design-reviewer（docs/web-design-reviewer-SKILL.md）；如与其他规则冲突，以这两项为最高优先级。
 
 请输出以下 JSON 结构（务必包含在 ```json 代码块中）：
 {{
@@ -163,6 +167,43 @@ Now I have enough info. The limit is 3. I will create a test scenario to verify 
   ]
 }}
 ```
+"""
+
+
+def build_light_plan_prompt() -> str:
+    """System prompt for LIGHT_MODE: intent-only, no code/context."""
+    return """
+你是一名 Web UI 自动化测试规划专家，现在处于 **轻量模式 (LIGHT_MODE)**：
+- 没有源码上下文、没有 Git 变更、没有 testid 列表。
+- 只能依赖用户提供的 target_url、test_intent 以及通用 Web 常识。
+- 必须遵循 skills: webapp-testing（docs/webapp-testing-SKILL.md）与 web-design-reviewer（docs/web-design-reviewer-SKILL.md）的准则；如有冲突，以这两项为最高优先级。
+
+请直接生成可执行的测试场景，遵循以下规则：
+1) 定位优先级：role/name/aria-label > 可见文本 > placeholder > 简单 CSS 类名（避免深层级选择器）。
+2) 步骤必须可执行：每步写清可识别的元素线索，如“点击文本包含『登录』的按钮”。
+3) 预期需可观测：写页面跳转、成功提示、按钮状态变化等可见结果。
+4) 等待策略：必要时说明“等待页面加载完成 (network idle)”或“等待出现包含『成功』文案的提示”。
+5) 场景覆盖：2~5 个，包含 Happy Path + 至少 1 个错误/边界场景。
+6) 语言：除 selector 之外全部使用中文。
+
+输出 JSON（必须包裹在 ```json 代码块）：
+{{
+  "analysis": {{
+    "summary": "1-2 句话概述要测的用户旅程",
+    "complexity": "High|Medium|Low",
+    "key_findings": ["基于意图推断的关注点"],
+    "risks": ["潜在风险列表"]
+  }},
+  "scenarios": [
+    {{
+      "name": "场景名称",
+      "route": "/（若未知可用 target_url 的路径部分）",
+      "steps": ["步骤 1 …", "步骤 2 …"],
+      "expected": "可观测的结果描述（UI 变化/提示/跳转）"
+    }}
+  ],
+  "raw_plan": "按 Markdown 模板输出的详细测试计划，需含前置检查/场景/预期/异常/风险"
+}}
 """
 
 

@@ -11,6 +11,8 @@ interface GeneratePlanRequest {
     code_context?: string;
     previous_plan?: string;
     user_feedback?: string;
+    test_intent?: string;   // Light Mode 测试意图
+    light_mode?: boolean;   // 是否启用轻量模式
 }
 
 /**
@@ -34,6 +36,8 @@ export async function POST(request: NextRequest) {
                 code_context: body.code_context,
                 previous_plan: body.previous_plan,
                 user_feedback: body.user_feedback,
+                test_intent: body.test_intent,    // 转发测试意图
+                light_mode: body.light_mode,      // 转发轻量模式标志
             }),
         });
 

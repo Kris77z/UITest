@@ -10,6 +10,7 @@ import { Loader } from "@/components/ui/loader";
 import { AiTrigger } from "@/components/ai-trigger";
 import { MarkdownView } from "@/components/ui/markdown-view";
 import { toast } from "sonner";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
     motion,
     useMotionValue,
@@ -964,8 +965,10 @@ export function UnifiedTestFlow() {
     const [gitInfo, setGitInfo] = useState<GitChangeInfo | null>(null);
     const [isLoadingGit, setIsLoadingGit] = useState(false);
     const [projectPath, setProjectPath] = useState(""); // 目标项目路径（留空则使用默认 demo-app）
-    const [compareBranch, setCompareBranch] = useState<string>("develop"); // Diff 基准分支 (默认 develop，空则自动)
+    const [compareBranch, setCompareBranch] = useState<string>(""); // Diff 基准分支 (空则自动选择)
     const [streamingMessages, setStreamingMessages] = useState<StreamingMessage[]>([]);
+    const [testMode, setTestMode] = useState<'light' | 'codebase'>('light'); // 测试模式切换
+    const [testIntent, setTestIntent] = useState<string>(''); // Light Mode 测试意图
 
     // Check Agent Service connectivity
     const checkAgent = async (options?: { silent?: boolean }) => {
@@ -1035,13 +1038,14 @@ export function UnifiedTestFlow() {
         }
     };
 
-    const detectGitChanges = async (options?: { silent?: boolean }) => {
+    const detectGitChanges = async (options?: { silent?: boolean }): Promise<GitChangeInfo | null> => {
         // 如果没有提供 projectPath，不发送请求
         if (!projectPath) {
+            const errorInfo = { success: false, error: "Agent 将基于 Git 变更自动聚焦测试范围" };
             if (!options?.silent) {
-                setGitInfo({ success: false, error: "Agent 将基于 Git 变更自动聚焦测试范围" });
+                setGitInfo(errorInfo);
             }
-            return;
+            return errorInfo;
         }
 
         if (!options?.silent) {
@@ -1057,13 +1061,17 @@ export function UnifiedTestFlow() {
 
             const res = await fetch(url.toString());
             if (!res.ok) {
-                setGitInfo({ success: false, error: "无法检测 Git 变更" });
-                return;
+                const errorInfo = { success: false, error: "无法检测 Git 变更" };
+                setGitInfo(errorInfo);
+                return errorInfo;
             }
             const data = await res.json();
             setGitInfo(data);
+            return data;
         } catch {
-            setGitInfo({ success: false, error: "Git 检测失败" });
+            const errorInfo = { success: false, error: "Git 检测失败" };
+            setGitInfo(errorInfo);
+            return errorInfo;
         } finally {
             if (!options?.silent) {
                 setIsLoadingGit(false);
@@ -1082,9 +1090,13 @@ export function UnifiedTestFlow() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     target_url: targetUrl,
-                    project_path: projectPath,  // 传递项目路径
+                    project_path: testMode === 'codebase' ? projectPath : undefined,  // Light Mode 不传 project_path
                     previous_plan: plan?.raw_plan,
                     user_feedback: feedback,
+                    light_mode: testMode === 'light',  // 传递 light_mode 参数
+                    test_intent: testMode === 'light'
+                        ? (testIntent.trim() || '对当前页面进行标准视觉冒烟测试，验证核心功能可用性、页面布局正常、无明显错误。')
+                        : undefined, // Light Mode 传递测试意图（空则使用默认）
                 }),
             });
 
@@ -1308,6 +1320,20 @@ export function UnifiedTestFlow() {
                             transition={{ duration: 0.3 }}
                             className="w-full flex flex-col items-center justify-center gap-4"
                         >
+                            {/* Mode Tabs - Outside card, left-aligned */}
+                            <div className="w-full max-w-2xl">
+                                <Tabs value={testMode} onValueChange={(v) => setTestMode(v as 'light' | 'codebase')} className="w-full">
+                                    <TabsList className="grid w-[280px] grid-cols-2 h-8">
+                                        <TabsTrigger value="light" className="text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                                            ✨ Intent (轻量)
+                                        </TabsTrigger>
+                                        <TabsTrigger value="codebase" className="text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                                            📁 Codebase
+                                        </TabsTrigger>
+                                    </TabsList>
+                                </Tabs>
+                            </div>
+
                             <div className="w-full max-w-2xl border rounded-lg bg-zinc-50 dark:bg-zinc-900/50 p-4 text-xs space-y-4">
 
                                 <div className="space-y-2">
@@ -1401,75 +1427,174 @@ export function UnifiedTestFlow() {
                                     )}
                                 </div>
 
-                                {/* Git Changes Section (Replaces Change Doc) */}
-                                <div className="space-y-2">
-                                    <div className="flex items-center justify-between">
-                                        <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold flex items-center gap-1.5">
-                                            <GitBranch className="w-3 h-3" />
-                                            Git 变更检测
+                                {/* Conditional Content based on Mode */}
+                                {testMode === 'light' ? (
+                                    /* Light Mode: Test Intent Input with optional Git Integration */
+                                    <div className="space-y-3">
+                                        {/* Optional Git Source */}
+                                        <div className="space-y-2 p-3 rounded-md border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-900/30">
+                                            <div className="flex items-center justify-between">
+                                                <div className="text-muted-foreground text-[10px] uppercase tracking-wider font-medium flex items-center gap-1.5">
+                                                    <GitBranch className="w-3 h-3" />
+                                                    从 Git 变更生成（可选）
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <input
+                                                    className="flex-1 h-7 rounded-md border border-input bg-background px-2 text-xs"
+                                                    value={projectPath}
+                                                    onChange={(e) => setProjectPath(e.target.value)}
+                                                    placeholder="项目路径（可选，用于读取 Git 变更）"
+                                                />
+                                                <select
+                                                    className="w-24 h-7 rounded-md border border-input bg-background px-1 text-xs"
+                                                    value={compareBranch}
+                                                    onChange={(e) => setCompareBranch(e.target.value)}
+                                                >
+                                                    <option value="">自动</option>
+                                                    <option value="main">main</option>
+                                                    <option value="develop">develop</option>
+                                                    <option value="master">master</option>
+                                                </select>
+                                                <Button
+                                                    size="sm"
+                                                    variant="outline"
+                                                    className="h-7 text-[10px] px-2 gap-1"
+                                                    disabled={!projectPath || isLoadingGit}
+                                                    onClick={async () => {
+                                                        const result = await detectGitChanges();
+                                                        // Auto-fill intent after detection using returned data
+                                                        if (result?.success) {
+                                                            const lines: string[] = [];
+                                                            if (result.summary) {
+                                                                lines.push(`## 变更概要\n${result.summary}`);
+                                                            }
+                                                            if (result.affected_routes?.length) {
+                                                                lines.push(`\n## 影响路由\n${result.affected_routes.map(r => `• ${r}`).join('\n')}`);
+                                                            }
+                                                            if (result.changes) {
+                                                                const fileList = [
+                                                                    ...result.changes.modified.map(f => `M ${f}`),
+                                                                    ...result.changes.added.map(f => `A ${f}`),
+                                                                ].slice(0, 10);
+                                                                if (fileList.length) {
+                                                                    lines.push(`\n## 变更文件\n${fileList.join('\n')}`);
+                                                                }
+                                                            }
+                                                            if (lines.length) {
+                                                                setTestIntent(lines.join('\n'));
+                                                                toast.success("已从 Git 变更生成测试意图");
+                                                            } else {
+                                                                toast.info("未检测到有意义的变更内容");
+                                                            }
+                                                        }
+                                                    }}
+                                                >
+                                                    <RefreshCw className={cn("w-3 h-3", isLoadingGit && "animate-spin")} />
+                                                    {isLoadingGit ? "检测中" : "生成意图"}
+                                                </Button>
+                                            </div>
+                                            {gitInfo?.success && (
+                                                <div className="text-[10px] text-green-600 dark:text-green-400 flex items-center gap-1">
+                                                    <CheckCircle2 className="w-3 h-3" />
+                                                    已检测到 {(gitInfo.changes?.modified?.length || 0) + (gitInfo.changes?.added?.length || 0)} 个变更文件
+                                                </div>
+                                            )}
                                         </div>
-                                        <Button
-                                            size="sm"
-                                            variant="ghost"
-                                            onClick={() => detectGitChanges()}
-                                            disabled={isLoadingGit}
-                                            className="h-6 w-6 p-0"
-                                        >
-                                            <RefreshCw className="w-3 h-3" />
-                                        </Button>
+
+                                        {/* Main Intent Input */}
+                                        <div className="space-y-2">
+                                            <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold flex items-center gap-1.5">
+                                                <MessageSquare className="w-3 h-3" />
+                                                测试意图 (Intent)
+                                            </div>
+                                            <Textarea
+                                                className="min-h-[140px] text-sm resize-none"
+                                                value={testIntent}
+                                                onChange={(e) => setTestIntent(e.target.value)}
+                                                placeholder="描述你想测试的功能或变更...&#10;&#10;示例：&#10;• 测试登录流程，包括正确和错误密码场景&#10;• Header 颜色从蓝色改为红色，验证视觉效果&#10;• 购物车添加商品后总价计算是否正确&#10;&#10;💡 提示：可点击上方「生成意图」从 Git 自动填充"
+                                            />
+                                        </div>
                                     </div>
-                                    {/* Project Path Input */}
-                                    <input
-                                        className="w-full h-8 rounded-md border border-input bg-background px-3 text-xs"
-                                        value={projectPath}
-                                        onChange={(event) => setProjectPath(event.target.value)}
-                                        placeholder="请输入项目绝对路径"
-                                    />
-                                    <div className="flex items-center gap-2">
-                                        <select
-                                            className="flex-1 h-8 rounded-md border border-input bg-background px-3 text-xs"
-                                            value={compareBranch}
-                                            onChange={(event) => setCompareBranch(event.target.value)}
-                                        >
-                                            <option value="">自动选择 (main/develop/master)</option>
-                                            <option value="main">main</option>
-                                            <option value="develop">develop</option>
-                                        </select>
-                                        <span className="text-[11px] text-muted-foreground whitespace-nowrap">
-                                            对比分支
-                                        </span>
+                                ) : (
+                                    /* Codebase Mode: Git Changes Section */
+                                    <div className="space-y-2">
+                                        <div className="flex items-center justify-between">
+                                            <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold flex items-center gap-1.5">
+                                                <GitBranch className="w-3 h-3" />
+                                                Git 变更检测
+                                            </div>
+                                            <Button
+                                                size="sm"
+                                                variant="ghost"
+                                                onClick={() => detectGitChanges()}
+                                                disabled={isLoadingGit}
+                                                className="h-6 w-6 p-0"
+                                            >
+                                                <RefreshCw className="w-3 h-3" />
+                                            </Button>
+                                        </div>
+                                        {/* Project Path Input */}
+                                        <input
+                                            className="w-full h-8 rounded-md border border-input bg-background px-3 text-xs"
+                                            value={projectPath}
+                                            onChange={(event) => setProjectPath(event.target.value)}
+                                            placeholder="请输入项目绝对路径"
+                                        />
+                                        <div className="flex items-center gap-2">
+                                            <select
+                                                className="flex-1 h-8 rounded-md border border-input bg-background px-3 text-xs"
+                                                value={compareBranch}
+                                                onChange={(event) => setCompareBranch(event.target.value)}
+                                            >
+                                                <option value="">自动选择 (main/develop/master)</option>
+                                                <option value="main">main</option>
+                                                <option value="develop">develop</option>
+                                            </select>
+                                            <span className="text-[11px] text-muted-foreground whitespace-nowrap">
+                                                对比分支
+                                            </span>
+                                        </div>
+                                        {/* Git Changes Display */}
+                                        <div className="rounded-md border p-3 bg-background">
+                                            <GitChangesCard gitInfo={gitInfo} isLoading={isLoadingGit} />
+                                        </div>
                                     </div>
-                                    {/* Git Changes Display */}
-                                    <div className="rounded-md border p-3 bg-background">
-                                        <GitChangesCard gitInfo={gitInfo} isLoading={isLoadingGit} />
-                                    </div>
-                                </div>
+                                )}
 
                                 <div className="flex items-center justify-end gap-3 pt-2">
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        className="h-8 text-xs px-4"
-                                        onClick={() => {
-                                            ensureServices();
-                                            detectGitChanges();
-                                        }}
-                                        disabled={isLoadingGit}
-                                    >
-                                        <RefreshCw className={cn("w-3.5 h-3.5 mr-2", isLoadingGit && "animate-spin")} />
-                                        {isLoadingGit ? "刷新中..." : "刷新"}
-                                    </Button>
+                                    {testMode === 'codebase' && (
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            className="h-8 text-xs px-4"
+                                            onClick={() => {
+                                                ensureServices();
+                                                detectGitChanges();
+                                            }}
+                                            disabled={isLoadingGit}
+                                        >
+                                            <RefreshCw className={cn("w-3.5 h-3.5 mr-2", isLoadingGit && "animate-spin")} />
+                                            {isLoadingGit ? "刷新中..." : "刷新"}
+                                        </Button>
+                                    )}
                                     <Button
                                         size="sm"
                                         onClick={handleStartAnalysis}
-                                        disabled={!agentStatus?.ok || !targetStatus?.ok || !projectPath || !gitInfo?.success || isLoadingPlan}
+                                        disabled={
+                                            !agentStatus?.ok ||
+                                            !targetStatus?.ok ||
+                                            isLoadingPlan ||
+                                            (testMode === 'codebase' && (!projectPath || !gitInfo?.success))
+                                        }
                                         className="h-8 text-xs px-4 bg-primary text-primary-foreground shadow-sm"
                                         title={
                                             !agentStatus?.ok ? "Agent 服务不可用" :
                                                 !targetStatus?.ok ? "目标服务不可用" :
-                                                    !projectPath ? "Agent 将基于 Git 变更自动聚焦测试范围" :
-                                                        !gitInfo?.success ? "请先检测 Git 变更" :
-                                                            ""
+                                                    testMode === 'codebase' && !projectPath ? "请输入项目路径" :
+                                                        testMode === 'codebase' && !gitInfo?.success ? "请先检测 Git 变更" :
+                                                            testMode === 'light' && !testIntent.trim() ? "将使用自动探索模式" :
+                                                                ""
                                         }
                                     >
                                         <Sparkles className="w-3.5 h-3.5 mr-2 fill-current" />

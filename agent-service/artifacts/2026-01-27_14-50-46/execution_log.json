@@ -1,0 +1,229 @@
+{
+  "run_id": "2026-01-27_14-50-46",
+  "target_url": "http://localhost:3002",
+  "mode": "orchestrated",
+  "start_time": "2026-01-27T14:50:46.074669",
+  "end_time": "2026-01-27T14:54:45.996179",
+  "status": "failed",
+  "total_steps": 13,
+  "final_result": "# 最终结论\n\n- **结论状态**: FAIL\n- **场景范围**: 查看 drop-radar 页面, 查看特定 id 的 drop-radar 详情, 切换语言\n\n## 执行统计\n\n| 指标 | 数值 |\n|------|------|\n| 总场景数 | 3 |\n| 已执行 | 3 |\n| 通过 | 2 |\n| 失败 | 1 |\n\n## ✅ 通过的场景\n\n### 查看 drop-radar 页面\n- 执行步骤: 3 步\n- 结果摘要:\n```\n场景名称：查看 drop-radar 页面\n\n执行步骤：\n1）已访问 URL：http://localhost:3002/zh-Hans/drop-radar?lang=cn。\n2）已等待页面加载完成（当前可正常看到页面内容，无明显加载中或按钮禁用状态）。\n\n验证结果：\n- 页面顶部显示标题“探索加密空投”和描述文案。\n- 页面中部展示多个项目卡片，如 “ARO Network”“ink”“Mocaverse”等。\n- 每个项目卡片中包含：状态（如“确认”“潜在”）、任务数量（如“任务 1 个”“任务 7 个”）、热度分数、任务类型（如“DePIN”“主网”“社交”等），属于清晰的项目信息和任务相关列表展示。\n\n结论：\n预期结果“页面显示项目信息和任务列表”已满足，本场景测试通过。\n```\n\n### 切换语言\n- 执行步骤: 5 步\n- 结果摘要:\n```\n场景名称：切换语言\n\n执行步骤：\n1. 访问 http://localhost:3002/zh-Hans/drop-radar?lang=cn 成功，空投雷达页面正常加载。\n2. 点击右上角语言切换按钮，语言菜单展开正常。\n3. 在菜单中选择 “English”，页面完成跳转。\n\n验证结果：\n- 跳转后 URL 变为 http://localhost:3002/en/drop-radar?lang=cn。\n- 页面主标题为 “Explore Crypto Airdrops”，导航和筛选项显示为 “Products, Charts, Data, News, Flash, VIP, Market Cap, API, Rankings, Legacy, All, Following, Search, Popular, Funding, User Manual, Join Community”等英文文案。\n- 原先的中文文案已经被英文替换。\n\n结论：\n语言切换功能按预期工作，选择 English 后页面语言成功切换为英文，本测试场景通过。\n```\n\n## ❌ 失败的场景\n\n### 查看特定 id 的 drop-radar 详情\n- 执行步骤: 8 步\n- 失败原因:\n```\n场景名称：查看特定 id 的 drop-radar 详情\n\n执行过程简要回顾：\n1. 已访问首页并进入 /zh-Hans/drop-radar?lang=cn 空投雷达列表页，页面加载正常，看到多个项目卡片。\n2. 在列表页点击了 “ARO Network” 项目卡片，系统在新标签页成功打开详情页，URL 为 /zh-Hans/drop-radar/ARO%20Network?id=69780100a905aa5c73141aa2，说明跳转到特定 id 的 drop-radar 详情页这一点是满足的。\n3. 在详情页中查看顶部 Tab，并向下滚动页面进行确认。\n\n观察结果：\n- 详情页顶部可以看到的 Tab 为：\n  - 「概况」\n  - 「任务」\n  - 「新闻」\n- 页面中还有「动态」内容区域，但在 Tab 区域中没有出现：\n  - 「代币」相关 Tab；\n  - 「推文流」相关 Tab。\n\n结论：\n- 跳转行为：点击项目卡片后成功跳转到对应 id 的 drop-radar 详情页，符合预期。\n- Tab 展示：只看到了「概况」「任务」「新闻」三个 Tab，没有发现预期中的「代币」\n```\n\n## 建议\n\n### 建议补测\n- 重新验证场景「查看特定 id 的 drop-radar 详情」的测试步骤和预期结果\n\n### 建议修复\n- 检查失败场景的目标元素是否存在变更\n- 确认测试数据和环境状态是否正确\n- 查看详细日志定位具体失败点\n\n## 下一步\n\n- 优先修复失败场景后重新执行\n- 检查目标应用的功能实现是否符合预期",
+  "error_message": null,
+  "scenarios": [
+    {
+      "index": 0,
+      "name": "查看 drop-radar 页面",
+      "steps": [
+        "访问 /zh-Hans/drop-radar?lang=cn",
+        "等待页面加载完成"
+      ],
+      "expected": "页面显示项目信息和任务列表",
+      "success": true,
+      "result": "场景名称：查看 drop-radar 页面\n\n执行步骤：\n1）已访问 URL：http://localhost:3002/zh-Hans/drop-radar?lang=cn。\n2）已等待页面加载完成（当前可正常看到页面内容，无明显加载中或按钮禁用状态）。\n\n验证结果：\n- 页面顶部显示标题“探索加密空投”和描述文案。\n- 页面中部展示多个项目卡片，如 “ARO Network”“ink”“Mocaverse”等。\n- 每个项目卡片中包含：状态（如“确认”“潜在”）、任务数量（如“任务 1 个”“任务 7 个”）、热度分数、任务类型（如“DePIN”“主网”“社交”等），属于清晰的项目信息和任务相关列表展示。\n\n结论：\n预期结果“页面显示项目信息和任务列表”已满足，本场景测试通过。",
+      "steps_taken": 3,
+      "start_time": null,
+      "end_time": "2026-01-27T14:51:31.177671"
+    },
+    {
+      "index": 1,
+      "name": "查看特定 id 的 drop-radar 详情",
+      "steps": [
+        "访问 /zh-Hans/drop-radar?lang=cn",
+        "等待页面加载完成",
+        "点击一个项目卡片"
+      ],
+      "expected": "页面跳转到特定 id 的 drop-radar 详情页，显示概况、代币（如果有）、任务、新闻和推文流等 Tab",
+      "success": false,
+      "result": "场景名称：查看特定 id 的 drop-radar 详情\n\n执行过程简要回顾：\n1. 已访问首页并进入 /zh-Hans/drop-radar?lang=cn 空投雷达列表页，页面加载正常，看到多个项目卡片。\n2. 在列表页点击了 “ARO Network” 项目卡片，系统在新标签页成功打开详情页，URL 为 /zh-Hans/drop-radar/ARO%20Network?id=69780100a905aa5c73141aa2，说明跳转到特定 id 的 drop-radar 详情页这一点是满足的。\n3. 在详情页中查看顶部 Tab，并向下滚动页面进行确认。\n\n观察结果：\n- 详情页顶部可以看到的 Tab 为：\n  - 「概况」\n  - 「任务」\n  - 「新闻」\n- 页面中还有「动态」内容区域，但在 Tab 区域中没有出现：\n  - 「代币」相关 Tab；\n  - 「推文流」相关 Tab。\n\n结论：\n- 跳转行为：点击项目卡片后成功跳转到对应 id 的 drop-radar 详情页，符合预期。\n- Tab 展示：只看到了「概况」「任务」「新闻」三个 Tab，没有发现预期中的「代币」和「推文流」Tab。\n\n综合评估：\n本测试场景**预期结果未完全满足**，判定为：**失败**。\n建议后续由产品/开发确认：\n- 当前设计是否仍要求展示「代币」「推文流」Tab；\n- 若仍要求，则相应 Tab 目前在该详情页上缺失，需要补齐实现或调整配置。",
+      "steps_taken": 8,
+      "start_time": null,
+      "end_time": "2026-01-27T14:53:35.813315"
+    },
+    {
+      "index": 2,
+      "name": "切换语言",
+      "steps": [
+        "访问 /zh-Hans/drop-radar?lang=cn",
+        "点击切换语言按钮",
+        "选择一种语言"
+      ],
+      "expected": "页面语言切换为所选语言",
+      "success": true,
+      "result": "场景名称：切换语言\n\n执行步骤：\n1. 访问 http://localhost:3002/zh-Hans/drop-radar?lang=cn 成功，空投雷达页面正常加载。\n2. 点击右上角语言切换按钮，语言菜单展开正常。\n3. 在菜单中选择 “English”，页面完成跳转。\n\n验证结果：\n- 跳转后 URL 变为 http://localhost:3002/en/drop-radar?lang=cn。\n- 页面主标题为 “Explore Crypto Airdrops”，导航和筛选项显示为 “Products, Charts, Data, News, Flash, VIP, Market Cap, API, Rankings, Legacy, All, Following, Search, Popular, Funding, User Manual, Join Community”等英文文案。\n- 原先的中文文案已经被英文替换。\n\n结论：\n语言切换功能按预期工作，选择 English 后页面语言成功切换为英文，本测试场景通过。",
+      "steps_taken": 5,
+      "start_time": null,
+      "end_time": "2026-01-27T14:54:45.986314"
+    }
+  ],
+  "step_records": [
+    {
+      "step_number": 1,
+      "scenario_index": 0,
+      "scenario_name": "查看 drop-radar 页面",
+      "action": "navigate, wait",
+      "thought": "导航到指定的 /zh-Hans/drop-radar?lang=cn 页面，等待其加载完成以便验证是否显示项目信息和任务列表。",
+      "url": "http://localhost:3002/zh-Hans",
+      "title": "localhost:3002/zh-Hans",
+      "timestamp": "2026-01-27T14:51:01.179820",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 2,
+      "scenario_index": 0,
+      "scenario_name": "查看 drop-radar 页面",
+      "action": "done",
+      "thought": "结束场景执行并用简洁中文给出本次测试的成功结论和简要说明。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar?lang=cn",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-27T14:51:21.577742",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 1,
+      "scenario_index": 1,
+      "scenario_name": "查看特定 id 的 drop-radar 详情",
+      "action": "navigate",
+      "thought": "导航到 /zh-Hans/drop-radar?lang=cn 开始执行测试场景的第 1 步。",
+      "url": "http://localhost:3002/zh-Hans",
+      "title": "localhost:3002/zh-Hans",
+      "timestamp": "2026-01-27T14:51:44.757352",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 2,
+      "scenario_index": 1,
+      "scenario_name": "查看特定 id 的 drop-radar 详情",
+      "action": "wait, click",
+      "thought": "在当前列表页上点击一个项目卡片尝试跳转至详情页。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar?lang=cn",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-27T14:52:02.014444",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 3,
+      "scenario_index": 1,
+      "scenario_name": "查看特定 id 的 drop-radar 详情",
+      "action": "click",
+      "thought": "点击任意一个项目卡片（如第一个 ARO Network）以跳转到 drop-radar 详情页。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar?lang=cn",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-27T14:52:11.319797",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 4,
+      "scenario_index": 1,
+      "scenario_name": "查看特定 id 的 drop-radar 详情",
+      "action": "click",
+      "thought": "点击 ARO Network 卡片的 article 元素以触发路由跳转到 drop-radar 详情页。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar?lang=cn",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-27T14:52:24.575422",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 5,
+      "scenario_index": 1,
+      "scenario_name": "查看特定 id 的 drop-radar 详情",
+      "action": "switch",
+      "thought": "切换到详情页标签 5DCA，检查是否存在概况、代币、任务、新闻和推文流等 Tab，以判定场景是否通过。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar?lang=cn",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-27T14:52:39.846818",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 6,
+      "scenario_index": 1,
+      "scenario_name": "查看特定 id 的 drop-radar 详情",
+      "action": "scroll, done",
+      "thought": "向下滚动详情页检查是否存在“代币”和“推文流”相关 Tab，然后根据观察结果输出本场景的测试结论。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar/ARO%20Network?id=69780100a905aa5c73141aa2",
+      "title": "ARO Network - 空投雷达 - AiCoin",
+      "timestamp": "2026-01-27T14:53:00.285292",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 7,
+      "scenario_index": 1,
+      "scenario_name": "查看特定 id 的 drop-radar 详情",
+      "action": "done",
+      "thought": "结束测试场景并向用户报告本次用例执行结果和结论。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar/ARO%20Network?id=69780100a905aa5c73141aa2",
+      "title": "ARO Network - 空投雷达 - AiCoin",
+      "timestamp": "2026-01-27T14:53:17.348437",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 1,
+      "scenario_index": 2,
+      "scenario_name": "切换语言",
+      "action": "switch",
+      "thought": "切换到已打开的目标 URL 标签页 4BF4，以便在正确页面上查找语言切换按钮并继续测试步骤。",
+      "url": "http://localhost:3002/zh-Hans",
+      "title": "localhost:3002/zh-Hans",
+      "timestamp": "2026-01-27T14:53:47.326630",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 2,
+      "scenario_index": 2,
+      "scenario_name": "切换语言",
+      "action": "click",
+      "thought": "点击右上角疑似语言切换按钮 [3308]，以弹出语言选择菜单，为下一步选择具体语言做准备。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar?lang=cn",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-27T14:54:05.201842",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 3,
+      "scenario_index": 2,
+      "scenario_name": "切换语言",
+      "action": "click, wait",
+      "thought": "点击语言菜单中的 English 选项以切换页面语言，并等待页面完成切换。",
+      "url": "http://localhost:3002/zh-Hans/drop-radar?lang=cn",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-27T14:54:19.636043",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    },
+    {
+      "step_number": 4,
+      "scenario_index": 2,
+      "scenario_name": "切换语言",
+      "action": "done",
+      "thought": "结束本次测试场景并用简洁中文总结结果。",
+      "url": "http://localhost:3002/en/drop-radar?lang=cn",
+      "title": "空投雷达 - AiCoin - AiCoin",
+      "timestamp": "2026-01-27T14:54:31.565498",
+      "screenshot_path": null,
+      "success": true,
+      "error": null
+    }
+  ],
+  "accessibility": []
+}

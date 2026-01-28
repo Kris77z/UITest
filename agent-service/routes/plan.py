@@ -9,7 +9,12 @@ from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from langchain_core.messages import HumanMessage, SystemMessage
 from fastapi.responses import StreamingResponse
 
-from prompts import build_plan_system_prompt, build_plan_dsl_prompt, build_plan_patch_prompt
+from prompts import (
+    build_plan_system_prompt,
+    build_plan_dsl_prompt,
+    build_plan_patch_prompt,
+    build_light_plan_prompt,
+)
 from llm_utils import get_llm
 from utils.log_utils import append_run_log
 from utils.context_utils import build_code_context
@@ -26,6 +31,109 @@ from tools.dependency_graph import compute_affected_entries
 
 router = APIRouter()
 
+
+def _supports_json_mode(llm) -> bool:
+    """Best-effort check whether response_format=json_object is supported."""
+    provider = os.getenv("AGENT_LLM_PROVIDER", "openai").lower()
+    if provider in ("gemini", "google"):
+        return False
+    model_name = str(getattr(llm, "model_name", "") or getattr(llm, "model", "") or os.getenv("OPENAI_MODEL", "")).lower()
+    return any(key in model_name for key in ["gpt-4o", "gpt-4.1", "o1", "o3"])
+async def _generate_light_mode_plan(request: PlanRequest, log_path: Optional[Path] = None) -> Dict[str, Any]:
+    """
+    Lightweight plan generation: no project scan, no tool calls.
+    Uses intent + target_url + optional previous_plan/user_feedback.
+    """
+    from urllib.parse import urlparse
+
+    llm = get_llm()
+    system_prompt = build_light_plan_prompt()
+
+    fallback_intent = (
+        request.test_intent
+        or "对当前页面进行标准视觉冒烟测试，验证核心功能可用性、页面布局正常、无明显错误。"
+    )
+
+    user_prompt = f"Target URL: {request.target_url}\n"
+    user_prompt += f"Test Intent: {fallback_intent}\n"
+    if request.previous_plan:
+        user_prompt += f"Previous Plan (for refinement): {request.previous_plan}\n"
+    if request.user_feedback:
+        user_prompt += f"""
+CRITICAL INSTRUCTION: The user has provided feedback to ADJUST the plan.
+You MUST prioritize the User Feedback below over the Previous Plan.
+If the Previous Plan conflicts with the User Feedback, the User Feedback WINS.
+Incorporating ALL points from the User Feedback is MANDATORY.
+
+User Feedback: {request.user_feedback}
+"""
+
+    json_mode_kwargs = {"response_format": {"type": "json_object"}} if _supports_json_mode(llm) else {}
+
+    try:
+        response = await llm.ainvoke([
+            SystemMessage(content=system_prompt),
+            HumanMessage(content=user_prompt)
+        ], **json_mode_kwargs) if json_mode_kwargs else await llm.ainvoke([
+            SystemMessage(content=system_prompt),
+            HumanMessage(content=user_prompt)
+        ])
+    except Exception as e:
+        print(f"[LIGHT_MODE] JSON mode not supported, fallback: {e}")
+        response = await llm.ainvoke([
+            SystemMessage(content=system_prompt),
+            HumanMessage(content=user_prompt)
+        ])
+
+    content = response.content
+    original_content = content
+    content = extract_json_from_text(content)
+
+    try:
+        plan_data = json.loads(content)
+    except json.JSONDecodeError:
+        plan_data = _build_fallback_plan(original_content)
+
+    # Safety nets for required fields
+    if not plan_data.get("analysis"):
+        plan_data["analysis"] = {
+            "summary": request.test_intent or "轻量模式生成的测试计划",
+            "complexity": "Medium",
+            "key_findings": [],
+            "risks": [],
+        }
+    plan_data.setdefault("scenarios", [])
+
+    # Normalize fields
+    for scenario in plan_data.get("scenarios", []):
+        if isinstance(scenario.get("expected"), list):
+            scenario["expected"] = "; ".join(scenario["expected"])
+        # Fill missing route from target_url path if possible
+        if not scenario.get("route") and request.target_url:
+            parsed = urlparse(request.target_url)
+            scenario["route"] = parsed.path or "/"
+
+    if "reasoning" not in plan_data and "analysis" in plan_data:
+        plan_data["reasoning"] = plan_data["analysis"].get("summary", "")
+    if not plan_data.get("reasoning"):
+        plan_data["reasoning"] = "AI 已完成分析，测试方案见下。"
+
+    if "raw_plan" not in plan_data:
+        plan_data["raw_plan"] = original_content if original_content else "无可用计划内容"
+
+    # Light mode explicitly has no surface impacts / execution order
+    plan_data.setdefault("surface_impacts", [])
+    plan_data.setdefault("execution_order", [])
+
+    # Logging hook
+    if log_path:
+        append_run_log(log_path, {
+            "type": "result",
+            "timestamp": datetime.now().strftime("%H:%M:%S"),
+            "data": {"mode": "light", **plan_data},
+        })
+
+    return plan_data
 
 def extract_json_from_text(text: str) -> str:
     """
@@ -338,12 +446,23 @@ async def generate_plan(request: PlanRequest):
     log_dir = Path(os.getenv("AGENT_LOG_DIR", os.path.join(os.path.dirname(__file__), "..", "logs", "agent-runs"))).resolve()
     run_id = f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:8]}"
     log_path = log_dir / f"run-{run_id}.jsonl"
+    effective_intent = request.test_intent or "对当前页面进行标准视觉冒烟测试，验证核心功能可用性、页面布局正常、无明显错误。"
+
     append_run_log(log_path, {
         "type": "request",
         "timestamp": datetime.now().strftime("%H:%M:%S"),
         "target_url": request.target_url,
         "project_path": request.project_path,
+        "test_intent": request.test_intent,
+        "light_mode": request.light_mode,
+        "request_payload": request.dict(by_alias=True, exclude_none=False),
+        "effective_test_intent": effective_intent,
     })
+
+    # Light Mode: skip all scanning/tool logic
+    if request.light_mode:
+        plan_data = await _generate_light_mode_plan(request, log_path)
+        return TestPlan(**plan_data)
 
     # Active Exploration could be re-used via shared utils; here we only load legacy index if provided
     if not request.code_context:
@@ -358,6 +477,8 @@ async def generate_plan(request: PlanRequest):
     user_prompt = f"Target URL: {request.target_url}\n"
     if request.previous_plan:
         user_prompt += f"Previous Plan (for refinement): {request.previous_plan}\n"
+    if request.test_intent:
+        user_prompt += f"Test Intent: {request.test_intent}\n"
     if request.user_feedback:
         user_prompt += f"""
 CRITICAL INSTRUCTION: The user has provided specific feedback to ADJUST the plan.
@@ -373,12 +494,15 @@ User Feedback: {request.user_feedback}
     print("--- LLM Request Start ---")
     append_run_log(log_path, {"type": "status", "timestamp": datetime.now().strftime("%H:%M:%S"), "message": "🤖 调用 LLM 生成测试方案..."})
     try:
-        json_mode_kwargs = {"response_format": {"type": "json_object"}}
+        json_mode_kwargs = {"response_format": {"type": "json_object"}} if _supports_json_mode(llm) else {}
         try:
             response = await llm.ainvoke([
                 SystemMessage(content=system_prompt),
                 HumanMessage(content=user_prompt)
-            ], **json_mode_kwargs)
+            ], **json_mode_kwargs) if json_mode_kwargs else await llm.ainvoke([
+                SystemMessage(content=system_prompt),
+                HumanMessage(content=user_prompt)
+            ])
         except Exception as e:
             print(f"[DEBUG generate-plan] JSON mode not supported, fallback to standard call: {e}")
             response = await llm.ainvoke([
@@ -468,12 +592,26 @@ async def generate_plan_stream(request: PlanRequest):
             return f"data: {json_lib.dumps(payload, ensure_ascii=False)}\n\n"
 
         try:
+            effective_intent = request.test_intent or "对当前页面进行标准视觉冒烟测试，验证核心功能可用性、页面布局正常、无明显错误。"
+
             append_run_log(log_path, {
                 "type": "request",
                 "timestamp": datetime.now().strftime("%H:%M:%S"),
                 "target_url": request.target_url,
                 "project_path": request.project_path,
+                "test_intent": request.test_intent,
+                "light_mode": request.light_mode,
+                "request_payload": request.dict(by_alias=True, exclude_none=False),
+                "effective_test_intent": effective_intent,
             })
+
+            # Light Mode short-circuit: no Active Exploration / tools
+            if request.light_mode:
+                yield emit("status", "🚦 轻量模式: 跳过代码扫描，直接生成计划")
+                plan_data = await _generate_light_mode_plan(request, log_path)
+                yield emit("result", data=plan_data)
+                return
+
             # =========================================================================
             # Active Exploration: Auto-scan project for UI context (with streaming)
             # =========================================================================
@@ -823,16 +961,18 @@ async def generate_plan_stream(request: PlanRequest):
             
             # Select LLM
             llm = get_llm()
+            json_mode_kwargs = {"response_format": {"type": "json_object"}} if _supports_json_mode(llm) else {}
             
             # Build system prompt with tool instructions
             tool_instructions = get_tool_instructions()
             
             system_prompt = build_plan_system_prompt(tool_instructions)
-            json_mode_kwargs = {"response_format": {"type": "json_object"}}
 
             user_prompt = f"Target URL: {request.target_url}\n"
             if request.previous_plan:
                 user_prompt += f"Previous Plan (for refinement): {request.previous_plan}\n"
+            if request.test_intent:
+                user_prompt += f"Test Intent: {request.test_intent}\n"
             if request.user_feedback:
                 user_prompt += f"""
 CRITICAL INSTRUCTION: The user has provided specific feedback to ADJUST the plan.
@@ -867,7 +1007,7 @@ User Feedback: {request.user_feedback}
                     llm_with_tools = llm.bind_tools(tools_schema)
                     try:
                         print(f"--- Invoking LLM with Tools (Round {tool_round}) ---")
-                        response = await llm_with_tools.ainvoke(messages, **json_mode_kwargs)
+                        response = await llm_with_tools.ainvoke(messages, **json_mode_kwargs) if json_mode_kwargs else await llm_with_tools.ainvoke(messages)
                         print(f"--- LLM Response Received (Type: {type(response)}) Content-Len: {len(response.content)} ---")
                         # print(f"--- PREVIEW: {response.content[:200]} ---")
                     except Exception as e:
