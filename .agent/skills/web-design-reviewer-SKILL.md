@@ -42,13 +42,42 @@ This skill enables visual inspection and validation of website design quality, i
 
 ```mermaid
 flowchart TD
-    A[Step 1: Information Gathering] --> B[Step 2: Visual Inspection]
+    Z[Step 0: Smoke Test] --> A[Step 1: Information Gathering]
+    A --> B[Step 2: Visual Inspection]
     B --> C[Step 3: Issue Fixing]
     C --> D[Step 4: Re-verification]
     D --> E{Issues Remaining?}
     E -->|Yes| B
     E -->|No| F[Completion Report]
 ```
+
+---
+
+## Step 0: Automated Quality Smoke Test (NEW)
+
+**Before visual inspection, run browser-agent smoke test to catch obvious issues:**
+
+```bash
+curl -X POST http://localhost:8001/api/skills/smoke-test \
+  -H "Content-Type: application/json" \
+  -d '{"url": "http://localhost:3000", "headless": true}'
+```
+
+**Checks performed automatically:**
+| Skill | Description |
+|-------|-------------|
+| `console_check` | Detects JavaScript runtime errors and warnings |
+| `broken_link` | Detects 404 links (planned) |
+| `performance` | Performance metrics (planned) |
+
+**If smoke test fails:**
+- Report console errors/warnings to user
+- Ask whether to continue with visual inspection
+- Log issues in final report
+
+**If smoke test passes:**
+- Proceed to Step 1: Information Gathering
+
 
 ---
 

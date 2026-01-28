@@ -59,3 +59,27 @@ Thumbs.db
 
 # Reference code (large external repos)
 reference_code/
+
+# =========================
+# Additional entries
+# =========================
+
+# Next.js build output
+.next/
+out/
+
+# Playwright browser binaries
+.pw-browsers/
+
+# Screenshots (generated test artifacts)
+screenshots/
+!screenshots/.gitkeep
+
+# Python compiled files
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Vendored JS libraries (can be re-downloaded)
+browser-agent/skills/axe.min.js

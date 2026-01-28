@@ -169,5 +169,378 @@ browser-agent/
 3.  **任务输入 UI**: Browser Agent 模式专用任务描述输入框
 4.  **执行按钮**: 紫色渐变的「运行 Agent」按钮，调用 `runBrowserAgentTask`
 5.  **结果展示**: 成功/失败状态和输出内容展示
+6.  **组件拆分**: 将 `unified-test-flow.tsx` 拆分为多个子组件 (`PreparePanel`, `ExecutionView`, `StrategyCard` 等)
 
+---
 
+## 8. Standard Skill Pack 设计方案 (Design Specification)
+
+### 8.1 设计原则
+
+**核心理念**: "隐形守护者"模式
+- **默认开启**: Agent 运行时自动执行基础检查 (Console + 网络错误)
+- **异常才报**: 检查通过则静默处理；发现问题则弹出提示卡片
+
+**执行策略**: 混合模式 (Hybrid Execution)
+| 类型 | 实现方式 | 适用场景 |
+|------|---------|---------|
+| **确定性 (Deterministic)** | 纯 Playwright/CDP 代码 | Console Error, Broken Link, Performance Metrics |
+| **AI 驱动 (Agent-based)** | browser-use + VLM | 响应式布局判断, 复杂交互验证 |
+
+### 8.2 技术架构
+
+```
+browser-agent/
+├── main.py                    # FastAPI 入口
+├── skills/                    # Skill Pack 目录 (自动扫描)
+│   ├── __init__.py            # 自动注册逻辑
+│   ├── base.py                # Skill 基类 + @skill 装饰器
+│   ├── console_check.py       # Console Error/Warning Check
+│   ├── broken_link.py         # Broken Link Check  
+│   └── performance.py         # Performance Metrics
+├── executor/
+│   └── skill_executor.py      # 统一执行器
+└── controller/
+    └── custom_controller.py   # 扩展 browser-use Controller
+```
+
+### 8.3 Skill 注册机制
+
+采用 **自动扫描 + 装饰器注册** 模式：
+
+```python
+# skills/base.py
+_registry = {}
+
+def skill(name: str, description: str, category: str = "quality", deterministic: bool = True):
+    """Skill 装饰器，自动注册到全局 Registry"""
+    def decorator(func):
+        _registry[name] = {
+            "name": name,
+            "description": description,
+            "category": category,
+            "deterministic": deterministic,
+            "function": func
+        }
+        return func
+    return decorator
+
+# skills/__init__.py
+def discover_skills():
+    """自动扫描 skills/ 目录下所有 @skill 装饰的函数"""
+    import pkgutil, importlib
+    for module_info in pkgutil.iter_modules([str(Path(__file__).parent)]):
+        if module_info.name not in ('base', '__init__'):
+            importlib.import_module(f'.{module_info.name}', package='skills')
+```
+
+### 8.4 初期 Skill Pack 清单
+
+| Skill Pack | 类型 | 技术实现 | 优先级 |
+|------------|------|---------|--------|
+| **Console Error Check** | 确定性 | `page.on('console')` + `page.on('pageerror')` | P0 |
+| **Broken Link Check** | 确定性 | 扫描 `<a>` 标签, HEAD 请求检测 4xx/5xx | P1 |
+| **Performance Metrics** | 确定性 | `performance.getEntriesByType('navigation')` | P1 |
+| **Console Warning Check** | 确定性 | 过滤 console.warn 日志 | P2 |
+| **Responsive Layout Check** | Agent | 截图 + VLM 判断溢出/重叠 | P2 |
+
+### 8.5 结果数据模型
+
+```python
+@dataclass
+class SkillResult:
+    skill_name: str           # e.g. "console_check"
+    passed: bool              # 是否通过
+    issues: List[str]         # 发现的问题列表
+    warnings: List[str]       # 警告列表 (非阻塞)
+    details: Dict[str, Any]   # 额外详情
+    execution_time_ms: int    # 执行耗时
+```
+
+### 8.6 前端集成方式
+
+与现有 Intent 模式融合：
+1. 用户点击「运行 Agent」
+2. 后台 **先自动执行** 所有 deterministic Skills
+3. 如发现问题，在 UI 弹出 **"⚠️ 发现潜在问题"** 提示卡片
+4. 然后继续执行用户的 Intent 任务
+
+---
+
+## 9. 参考代码索引 (Reference Code Index)
+
+以下是本项目参考的核心开源项目，已同步到 `UITest/reference_code/` 目录：
+
+### 9.1 browser-use (核心执行引擎)
+
+**路径**: `UITest/reference_code/browser-use/`
+
+**核心文件**:
+| 文件 | 用途 |
+|------|------|
+| `examples/simple.py` | Agent 基础用法示例 |
+| `browser_use/llm/__init__.py` | LLM 懒加载机制 (ChatOpenAI 导入方式) |
+| `browser_use/llm/openai/chat.py` | ChatOpenAI 实现 (注意是 browser-use 自己的类，非 LangChain) |
+| `pyproject.toml` | 依赖声明 (Python >= 3.11) |
+
+**关键学习点**:
+- `Agent(task=..., llm=ChatOpenAI(...)).run()` 基础模式
+- `browser_use.llm.ChatOpenAI` 而非 `langchain_openai.ChatOpenAI`
+
+### 9.2 web-ui (browser-use 官方 Web UI)
+
+**路径**: `UITest/reference_code/web-ui/`
+
+**核心文件**:
+| 文件 | 用途 |
+|------|------|
+| `src/controller/custom_controller.py` | **⭐ 扩展 Controller 的范例**，演示如何用 `@registry.action()` 注册自定义 Action |
+| `src/browser/custom_browser.py` | 自定义 Browser 配置 (窗口大小、调试端口等) |
+| `src/agent/browser_use/browser_use_agent.py` | 继承 Agent 类的自定义实现 |
+| `src/webui/webui_manager.py` | 状态管理模式 (Browser/Agent 生命周期) |
+
+**关键学习点**:
+```python
+# 自定义 Action 注册模式 (可用于 Skill Pack)
+@self.registry.action("Description of the action")
+async def my_custom_action(query: str, browser: BrowserContext):
+    # 执行逻辑
+    return ActionResult(extracted_content="结果...")
+```
+
+### 9.3 HyperAgent (Action Caching)
+
+**路径**: `UITest/reference_code/HyperAgent/`
+
+**核心概念**:
+- **Action Caching**: 将 AI 探索路径录制为确定性脚本
+- **createScriptFromActionCache**: 导出为独立 TypeScript 脚本
+
+**应用场景**:
+- 回归测试: "Run Once (by AI), Replay Forever (by Code)"
+
+### 9.4 BrowserOS (未来参考)
+
+**路径**: `UITest/reference_code/BrowserOS/`
+
+**核心能力**:
+- 本地 LLM 执行 (隐私保护)
+- MCP Server 集成
+
+---
+
+## ✅ Milestone 3: Console Check Skill 实现 (2026-01-28)
+
+**已完成**:
+1.  **Skills 框架**: 创建 `browser-agent/skills/` 目录，实现 `@skill` 装饰器自动注册机制
+2.  **Console Check Skill**: 首个确定性 Skill，检测页面 Console 错误和警告
+3.  **Skills API**: 
+    - `GET /api/skills` - 列出所有可用 Skills
+    - `POST /api/skills/run` - 执行单个 Skill
+    - `POST /api/skills/smoke-test` - 执行所有确定性 Skills (冒烟测试)
+4.  **前端代理路由**:
+    - `/api/browser-agent/skills` - Skills 列表
+    - `/api/browser-agent/smoke-test` - 冒烟测试
+
+**验证结果**:
+```bash
+# Skills 列表
+curl http://localhost:8001/api/skills
+# {"skills": [{"name": "console_check", "description": "...", "deterministic": true}]}
+
+# 执行 Console Check
+curl -X POST http://localhost:8001/api/skills/run \
+  -d '{"skill": "console_check", "url": "https://example.com"}'
+# {"skill_name": "console_check", "passed": true, "issues": [], ...}
+```
+
+---
+
+## ✅ Milestone 3.1: Broken Link Check Skill (2026-01-28)
+
+新增第二个确定性 Skill：
+- `broken_link_check.py` - 扫描页面所有 `<a>` 标签，检测 404/5xx 死链
+- 并发检测 (5 个同时)，超时 5 秒
+- 自动跳过外部大站 (Google, GitHub 等)
+
+**验证结果**:
+```json
+{
+  "passed": true,
+  "total": 2,
+  "skills": [
+    {"skill_name": "broken_link_check", "passed": true, "details": {"checked_links": 1}},
+    {"skill_name": "console_check", "passed": true}
+  ]
+}
+```
+
+---
+
+## ✅ Milestone 3.2: 前端 Smoke Test 集成 (2026-01-28)
+
+**已完成**:
+1.  **状态管理**: 添加 `smokeTestResult`, `isRunningSmokeTest` 状态
+2.  **自动执行**: `runBrowserAgentTask` 在执行前自动调用 `runSmokeTest`
+3.  **Quality Report 卡片**: Browser Agent 模式下展示质量检查结果
+    - 🛡️ 通过时显示绿色卡片
+    - ⚠️ 发现问题时显示黄色卡片，列出具体 issues
+
+**工作流**:
+```
+用户点击 "运行 Agent"
+    ↓
+🔍 正在执行质量检查... (toast)
+    ↓
+调用 /api/browser-agent/smoke-test
+    ↓
+显示 Quality Report 卡片
+    ↓
+继续执行 Browser Agent 任务
+```
+
+---
+
+## ✅ Milestone 3.3: Performance Check + SKILL.md 规范化 (2026-01-28)
+
+**Performance Check Skill**:
+- 收集 Core Web Vitals: LCP, FCP, CLS
+- 收集其他指标: TTFB, DOM Content Loaded, Resource Count, JS Heap Size
+- 自动评估指标合格状态，超标报警
+
+**SKILL.md 迁移**:
+```
+docs/*.SKILL.md  →  .agent/skills/*.SKILL.md
+```
+- `Code-First Interface_SKILL.md`
+- `release-testing_SKILL.md`
+- `web-design-reviewer-SKILL.md`
+- `webapp-testing-SKILL.md`
+
+**验证结果 (Google.com)**:
+```json
+{
+  "lcp_ms": 1772,      // ✅ Good (≤2500ms)
+  "fcp_ms": 1772,      // ✅ Good (≤1800ms)
+  "cls": 0,            // ✅ Good (≤0.1)
+  "ttfb_ms": 1378,
+  "resource_count": 32
+}
+```
+
+---
+
+## 📋 当前 Skills 清单 (5 个)
+
+| Skill | 行业标准术语 | 推荐复用库 (GitHub) | 描述 |
+|-------|------------|-------------------|------|
+| `console_check` | **Log Analysis** | Playwright Native | 检测 Console 错误和警告 |
+| `broken_link_check` | **Link Checker** | [muffet](https://github.com/raviqqe/muffet) / [broken-link-checker](https://github.com/steqv/broken-link-checker) | 检测页面死链 404/5xx |
+| `performance_check` | **Web Vitals** | [web-vitals](https://github.com/GoogleChrome/web-vitals) / [Lighthouse](https://github.com/GoogleChrome/lighthouse) | 收集 Core Web Vitals (LCP, FCP, CLS) |
+| `accessibility_check` | **A11y Testing** | **[axe-core](https://github.com/dequelabs/axe-core)** (Python: `axe-playwright-python`) | 检测无障碍问题 (alt, label, 标题层级等) |
+| `screenshot_capture` | **Visual Regression** | [BackstopJS](https://github.com/garris/BackstopJS) / [reg-cli](https://github.com/reg-viz/reg-cli) | 截取页面截图，支持 full_page 模式 |
+
+---
+
+## ✅ Milestone 3.4: Accessibility + Screenshot Skills (2026-01-28)
+
+**新增 Skills**:
+- `accessibility_check` - 10 项无障碍检查 (图片 alt、表单 label、标题层级等)
+- `screenshot_capture` - 页面截图保存，为后续视觉对比提供基准
+
+**验证结果 (example.com)**:
+```json
+{
+  "passed": true,
+  "total": 5,
+  "passed_count": 5
+}
+```
+
+---
+
+## ✅ Milestone 3.5: axe-core 专业升级 (2026-01-28)
+
+**升级内容**:
+- 将 `accessibility_check` 从手写 JS 升级为 **axe-core 4.10.0**
+- 完整覆盖 **WCAG 2.0/2.1 Level A + AA** 规则
+- 自动提供 **修复建议链接** (Deque University)
+- 影响等级分类: critical/serious/moderate/minor
+
+**对比**:
+| 项目 | 升级前 | 升级后 (axe-core) |
+|------|--------|-------------------|
+| 规则数量 | ~10 条 | **90+ 条** |
+| WCAG 覆盖 | 部分 | **完整 2.0/2.1** |
+| 修复建议 | 无 | ✅ helpUrl |
+| 企业级 | ❌ | ✅ DequeLabs 认证 |
+
+**验证结果 (example.com)**:
+```
+violations_count: 2 (moderate)
+passes_count: 13
+inapplicable_count: 75
+```
+
+---
+
+## ✅ Milestone 3.6: Screenshot Visual Diff (2026-01-28)
+
+**实现内容**:
+- 使用 **Pillow** 进行像素级图像对比
+- 支持保存基准图 (`as_baseline: true`)
+- 自动与基准图对比，生成差异高亮图
+- 差异阈值可配置 (默认 1%)
+
+**API 用法**:
+```bash
+# Step 1: 保存基准图
+curl -X POST .../api/skills/run -d '{
+  "skill": "screenshot_capture",
+  "url": "...",
+  "options": {"as_baseline": true}
+}'
+
+# Step 2: 对比当前截图与基准图
+curl -X POST .../api/skills/run -d '{
+  "skill": "screenshot_capture",
+  "url": "..."
+}'
+```
+
+**对比结果**:
+```json
+{
+  "mode": "compare",
+  "matched": true,
+  "comparison": {
+    "diff_pixels": 0,
+    "total_pixels": 921600,
+    "diff_percent": 0.0
+  }
+}
+```
+
+**目录结构**:
+```
+browser-agent/screenshots/
+├── baseline/           # 基准图
+│   └── example_com_index.png
+├── diff/               # 差异高亮图 (红色表示差异)
+└── example_com_*.png   # 当前截图
+```
+
+---
+
+## 🔜 Next Steps
+
+1.  ✅ ~~实现更多 Skills~~: 已完成 5 个
+2.  ✅ ~~前端集成冒烟测试~~: 已完成
+3.  ✅ ~~UI 展示~~: Quality Report 卡片已完成
+4.  ✅ ~~Performance Metrics Skill~~: 已完成
+5.  ✅ ~~SKILL.md 规范化~~: 已迁移到 `.agent/skills/`
+6.  ✅ ~~Accessibility + Screenshot Skills~~: 已完成
+7.  ✅ ~~axe-core 专业升级~~: 已完成
+8.  ✅ ~~Screenshot Visual Diff~~: Pillow 像素对比已完成
+9.  **端到端测试**: 启动前端验证完整工作流
+10. **CI/CD 集成**: 将 Smoke Test 集成到持续集成流水线

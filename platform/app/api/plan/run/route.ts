@@ -38,13 +38,13 @@ export async function GET(request: NextRequest) {
     start(controller) {
       controller.enqueue(encoder.encode(`data: {"type":"status","message":"Starting plan run..."}\n\n`));
 
-      const process = spawn("npx", ["playwright", "test", "tests/plan-runner.spec.ts"], {
+      const child = spawn("npx", ["playwright", "test", "tests/plan-runner.spec.ts"], {
         cwd: uiTestsDir,
-        env: { ...env, FORCE_COLOR: "0" },
+        env: { ...env, FORCE_COLOR: "0", NODE_ENV: process.env.NODE_ENV ?? "development" },
         shell: true,
       });
 
-      process.stdout.on("data", (data: Buffer) => {
+      child.stdout?.on("data", (data: Buffer) => {
         const lines = data.toString().split("\n").filter((line) => line.trim());
         for (const line of lines) {
           controller.enqueue(
@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
         }
       });
 
-      process.stderr.on("data", (data: Buffer) => {
+      child.stderr?.on("data", (data: Buffer) => {
         const lines = data.toString().split("\n").filter((line) => line.trim());
         for (const line of lines) {
           controller.enqueue(
@@ -62,7 +62,7 @@ export async function GET(request: NextRequest) {
         }
       });
 
-      process.on("close", (code) => {
+      child.on("close", (code) => {
         controller.enqueue(
           encoder.encode(
             `data: ${JSON.stringify({
@@ -75,7 +75,7 @@ export async function GET(request: NextRequest) {
         controller.close();
       });
 
-      process.on("error", (err) => {
+      child.on("error", (err) => {
         controller.enqueue(
           encoder.encode(`data: ${JSON.stringify({ type: "error", message: err.message })}\n\n`),
         );

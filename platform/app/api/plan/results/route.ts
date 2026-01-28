@@ -10,9 +10,9 @@ type FileMatch = {
 };
 
 const walk = async (dir: string, matches: FileMatch[]) => {
-  let entries: Awaited<ReturnType<typeof fs.readdir>>;
+  let entries: Array<import("fs").Dirent>;
   try {
-    entries = await fs.readdir(dir, { withFileTypes: true });
+    entries = await fs.readdir(dir, { withFileTypes: true, encoding: "utf8" }) as unknown as Array<import("fs").Dirent>;
   } catch {
     return;
   }

@@ -5,6 +5,7 @@ export const dynamic = "force-dynamic";
 
 const DEFAULT_AGENT_URL = process.env.AGENT_SERVICE_URL || "http://localhost:8000";
 const DEFAULT_DEMO_URL = process.env.DEMO_APP_URL || "http://localhost:3002";
+const DEFAULT_BROWSER_AGENT_URL = process.env.BROWSER_AGENT_URL || "http://localhost:8001";
 
 const checkUrl = async (url: string, timeoutMs = 4000) => {
   const controller = new AbortController();
@@ -25,13 +26,16 @@ export async function GET(request: NextRequest) {
   // Allow overriding URLs via query so前端输入框能生效
   const agentUrl = searchParams.get("agent_url") || DEFAULT_AGENT_URL;
   const demoUrl = searchParams.get("demo_url") || DEFAULT_DEMO_URL;
+  const browserAgentUrl = searchParams.get("browser_agent_url") || DEFAULT_BROWSER_AGENT_URL;
 
   const agentConfigured = Boolean(process.env.AGENT_SERVICE_URL);
   const demoConfigured = Boolean(process.env.DEMO_APP_URL);
+  const browserAgentConfigured = Boolean(process.env.BROWSER_AGENT_URL);
 
-  const [agentStatus, demoStatus] = await Promise.all([
+  const [agentStatus, demoStatus, browserAgentStatus] = await Promise.all([
     checkUrl(agentUrl),
     checkUrl(demoUrl),
+    checkUrl(`${browserAgentUrl}/health`),
   ]);
 
   return Response.json({
@@ -44,6 +48,11 @@ export async function GET(request: NextRequest) {
       url: demoUrl,
       configured: demoConfigured,
       ...demoStatus,
+    },
+    browserAgent: {
+      url: browserAgentUrl,
+      configured: browserAgentConfigured,
+      ...browserAgentStatus,
     },
   });
 }

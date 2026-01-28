@@ -16,8 +16,8 @@ export async function GET() {
             const content = fs.readFileSync(path.join(tasksDir, file), 'utf-8');
             const name = file.replace('.ts', '');
 
-            // Basic heuristic to extract params type definition
-            const typeMatch = content.match(/type\s+(\w+)\s*=\s*{([^}]+)}/s);
+            // Basic heuristic to extract params type definition (use [\\s\\S] to avoid dotAll flag)
+            const typeMatch = content.match(/type\\s+(\\w+)\\s*=\\s*{([\\s\\S]+?)}/);
 
             return {
                 id: name,
