@@ -122,3 +122,52 @@
 3.  **Phase 3: Engine Migration & Hybrid Architecture**
     *   集成 `browser-use` 替换底层 Playwright 操作。
     *   引入 `HyperAgent` 的 **Action Caching** 机制，构建"录制-回放"的回归测试闭环。
+
+---
+
+## 7. 实施进展 (Implementation Progress)
+
+### ✅ Milestone 1: browser-agent 服务初始化 (2026-01-28)
+
+**已完成**:
+1.  **服务目录创建**: `UITest/browser-agent/`
+2.  **Python 环境**: Python 3.11 + `browser-use` 0.11.5 依赖安装成功
+3.  **Hello World 验证**: Agent 成功执行 "访问百度 -> 搜索 -> 返回标题" 任务
+
+**目录结构**:
+```
+browser-agent/
+├── .env.example       # LLM 配置模板 (复用 agent-service)
+├── .venv/             # Python 3.11 虚拟环境
+├── main.py            # FastAPI 服务入口 (待启动)
+├── pyproject.toml     # 依赖声明
+├── README.md          # 使用文档
+└── scripts/
+    └── hello_world.py # ✅ 已验证通过
+```
+
+**Hello World 执行日志**:
+```
+🎯 Task: 访问 https://www.baidu.com，搜索 'browser-use'，并告诉我搜索结果页面的标题
+📍 Step 1: Navigate to https://www.baidu.com ✅
+📍 Step 2: Type "browser-use" and click search ✅
+📍 Step 3: Wait for results and get title ✅
+📄 Final Result: browser-use_百度搜索
+✅ Task completed successfully
+```
+
+### 🔜 Next Steps
+1.  ~~启动 FastAPI 服务~~ ✅
+2.  ~~对接前端 UnifiedTestFlow~~ ✅ 已添加 Browser Agent Tab
+3.  实现第一个 Standard Skill Pack (Console Error Check)
+
+### ✅ Milestone 2: 前端集成 (2026-01-28)
+
+**已完成**:
+1.  **API 代理路由**: 创建 `/api/browser-agent/run` 代理到 browser-agent 服务
+2.  **新增模式 Tab**: 在 `UnifiedTestFlow` 添加「🤖 Browser Agent」选项
+3.  **任务输入 UI**: Browser Agent 模式专用任务描述输入框
+4.  **执行按钮**: 紫色渐变的「运行 Agent」按钮，调用 `runBrowserAgentTask`
+5.  **结果展示**: 成功/失败状态和输出内容展示
+
+

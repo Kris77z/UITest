@@ -27,6 +27,7 @@ playwright/.cache/
 *~
 .DS_Store
 __pycache__/
+.venv/
 
 # Logs
 log

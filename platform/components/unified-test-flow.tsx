@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { CheckCircle2, Play, FileCode2, Terminal, XCircle, Sparkles, RefreshCw, MessageSquare, Copy, Check, Upload, AlertTriangle, Activity, GitBranch, ChevronDown } from "lucide-react";
+import { CheckCircle2, Play, FileCode2, Terminal, XCircle, Sparkles, RefreshCw, MessageSquare, Copy, Check, Upload, AlertTriangle, Activity, GitBranch, ChevronDown, Bot } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
@@ -967,8 +967,11 @@ export function UnifiedTestFlow() {
     const [projectPath, setProjectPath] = useState(""); // 目标项目路径（留空则使用默认 demo-app）
     const [compareBranch, setCompareBranch] = useState<string>(""); // Diff 基准分支 (空则自动选择)
     const [streamingMessages, setStreamingMessages] = useState<StreamingMessage[]>([]);
-    const [testMode, setTestMode] = useState<'light' | 'codebase'>('light'); // 测试模式切换
+    const [testMode, setTestMode] = useState<'light' | 'codebase' | 'browser-agent'>('light'); // 测试模式切换
     const [testIntent, setTestIntent] = useState<string>(''); // Light Mode 测试意图
+    const [browserAgentTask, setBrowserAgentTask] = useState<string>(''); // Browser Agent 任务描述
+    const [isBrowserAgentRunning, setIsBrowserAgentRunning] = useState(false); // Browser Agent 执行状态
+    const [browserAgentResult, setBrowserAgentResult] = useState<{ success: boolean; output?: string; error?: string } | null>(null);
 
     // Check Agent Service connectivity
     const checkAgent = async (options?: { silent?: boolean }) => {
@@ -1076,6 +1079,46 @@ export function UnifiedTestFlow() {
             if (!options?.silent) {
                 setIsLoadingGit(false);
             }
+        }
+    };
+
+    // Run Browser Agent task via the new browser-agent service
+    const runBrowserAgentTask = async () => {
+        if (!browserAgentTask.trim() && !targetUrl.trim()) {
+            toast.error("请输入任务描述或目标 URL");
+            return;
+        }
+
+        setIsBrowserAgentRunning(true);
+        setBrowserAgentResult(null);
+
+        try {
+            const task = browserAgentTask.trim() || `访问并探索 ${targetUrl}，检查页面基本功能是否正常`;
+
+            const res = await fetch('/api/browser-agent/run', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    task: task,
+                    url: targetUrl.trim() || undefined,
+                    headless: false,
+                }),
+            });
+
+            const data = await res.json();
+            setBrowserAgentResult(data);
+
+            if (data.success) {
+                toast.success("Browser Agent 任务完成");
+            } else {
+                toast.error(`任务失败: ${data.error}`);
+            }
+        } catch (error) {
+            const errorMsg = error instanceof Error ? error.message : "未知错误";
+            setBrowserAgentResult({ success: false, error: errorMsg });
+            toast.error(`执行出错: ${errorMsg}`);
+        } finally {
+            setIsBrowserAgentRunning(false);
         }
     };
 
@@ -1322,13 +1365,16 @@ export function UnifiedTestFlow() {
                         >
                             {/* Mode Tabs - Outside card, left-aligned */}
                             <div className="w-full max-w-2xl">
-                                <Tabs value={testMode} onValueChange={(v) => setTestMode(v as 'light' | 'codebase')} className="w-full">
-                                    <TabsList className="grid w-[280px] grid-cols-2 h-8">
+                                <Tabs value={testMode} onValueChange={(v) => setTestMode(v as 'light' | 'codebase' | 'browser-agent')} className="w-full">
+                                    <TabsList className="grid w-[400px] grid-cols-3 h-8">
                                         <TabsTrigger value="light" className="text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                                            ✨ Intent (轻量)
+                                            ✨ Intent
                                         </TabsTrigger>
                                         <TabsTrigger value="codebase" className="text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                                             📁 Codebase
+                                        </TabsTrigger>
+                                        <TabsTrigger value="browser-agent" className="text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                                            🤖 Browser Agent
                                         </TabsTrigger>
                                     </TabsList>
                                 </Tabs>
@@ -1428,7 +1474,41 @@ export function UnifiedTestFlow() {
                                 </div>
 
                                 {/* Conditional Content based on Mode */}
-                                {testMode === 'light' ? (
+                                {testMode === 'browser-agent' ? (
+                                    /* Browser Agent Mode: Direct task execution */
+                                    <div className="space-y-3">
+                                        <div className="space-y-2">
+                                            <div className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold flex items-center gap-1.5">
+                                                <Bot className="w-3 h-3" />
+                                                任务描述 (Task)
+                                            </div>
+                                            <Textarea
+                                                className="min-h-[120px] text-sm resize-none"
+                                                value={browserAgentTask}
+                                                onChange={(e) => setBrowserAgentTask(e.target.value)}
+                                                placeholder="用自然语言描述你希望 AI 在浏览器中执行的任务...&#10;&#10;示例：&#10;• 访问页面并检查所有链接是否可点击&#10;• 填写登录表单，用户名 test，密码 123456&#10;• 在购物车添加商品并验证价格计算&#10;&#10;💡 留空则自动探索目标 URL"
+                                            />
+                                        </div>
+
+                                        {browserAgentResult && (
+                                            <div className={cn(
+                                                "p-3 rounded-md text-xs",
+                                                browserAgentResult.success
+                                                    ? "bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800"
+                                                    : "bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800"
+                                            )}>
+                                                <div className="font-medium mb-1">
+                                                    {browserAgentResult.success ? "✅ 执行成功" : "❌ 执行失败"}
+                                                </div>
+                                                <div className="text-muted-foreground whitespace-pre-wrap max-h-[200px] overflow-auto">
+                                                    {browserAgentResult.success
+                                                        ? browserAgentResult.output
+                                                        : browserAgentResult.error}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : testMode === 'light' ? (
                                     /* Light Mode: Test Intent Input with optional Git Integration */
                                     <div className="space-y-3">
                                         {/* Optional Git Source */}
@@ -1563,43 +1643,67 @@ export function UnifiedTestFlow() {
                                 )}
 
                                 <div className="flex items-center justify-end gap-3 pt-2">
-                                    {testMode === 'codebase' && (
+                                    {testMode === 'browser-agent' ? (
+                                        /* Browser Agent Mode: Run button */
                                         <Button
-                                            variant="outline"
                                             size="sm"
-                                            className="h-8 text-xs px-4"
-                                            onClick={() => {
-                                                ensureServices();
-                                                detectGitChanges();
-                                            }}
-                                            disabled={isLoadingGit}
+                                            onClick={runBrowserAgentTask}
+                                            disabled={isBrowserAgentRunning || !targetUrl.trim()}
+                                            className="h-8 text-xs px-4 bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow-sm hover:from-purple-600 hover:to-indigo-600"
                                         >
-                                            <RefreshCw className={cn("w-3.5 h-3.5 mr-2", isLoadingGit && "animate-spin")} />
-                                            {isLoadingGit ? "刷新中..." : "刷新"}
+                                            {isBrowserAgentRunning ? (
+                                                <>
+                                                    <Loader variant="loading-dots" className="w-3.5 h-3.5 mr-2" />
+                                                    执行中...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Bot className="w-3.5 h-3.5 mr-2" />
+                                                    运行 Agent
+                                                </>
+                                            )}
                                         </Button>
+                                    ) : (
+                                        <>
+                                            {testMode === 'codebase' && (
+                                                <Button
+                                                    variant="outline"
+                                                    size="sm"
+                                                    className="h-8 text-xs px-4"
+                                                    onClick={() => {
+                                                        ensureServices();
+                                                        detectGitChanges();
+                                                    }}
+                                                    disabled={isLoadingGit}
+                                                >
+                                                    <RefreshCw className={cn("w-3.5 h-3.5 mr-2", isLoadingGit && "animate-spin")} />
+                                                    {isLoadingGit ? "刷新中..." : "刷新"}
+                                                </Button>
+                                            )}
+                                            <Button
+                                                size="sm"
+                                                onClick={handleStartAnalysis}
+                                                disabled={
+                                                    !agentStatus?.ok ||
+                                                    !targetStatus?.ok ||
+                                                    isLoadingPlan ||
+                                                    (testMode === 'codebase' && (!projectPath || !gitInfo?.success))
+                                                }
+                                                className="h-8 text-xs px-4 bg-primary text-primary-foreground shadow-sm"
+                                                title={
+                                                    !agentStatus?.ok ? "Agent 服务不可用" :
+                                                        !targetStatus?.ok ? "目标服务不可用" :
+                                                            testMode === 'codebase' && !projectPath ? "请输入项目路径" :
+                                                                testMode === 'codebase' && !gitInfo?.success ? "请先检测 Git 变更" :
+                                                                    testMode === 'light' && !testIntent.trim() ? "将使用自动探索模式" :
+                                                                        ""
+                                                }
+                                            >
+                                                <Sparkles className="w-3.5 h-3.5 mr-2 fill-current" />
+                                                {isLoadingPlan ? "分析中..." : "开始分析"}
+                                            </Button>
+                                        </>
                                     )}
-                                    <Button
-                                        size="sm"
-                                        onClick={handleStartAnalysis}
-                                        disabled={
-                                            !agentStatus?.ok ||
-                                            !targetStatus?.ok ||
-                                            isLoadingPlan ||
-                                            (testMode === 'codebase' && (!projectPath || !gitInfo?.success))
-                                        }
-                                        className="h-8 text-xs px-4 bg-primary text-primary-foreground shadow-sm"
-                                        title={
-                                            !agentStatus?.ok ? "Agent 服务不可用" :
-                                                !targetStatus?.ok ? "目标服务不可用" :
-                                                    testMode === 'codebase' && !projectPath ? "请输入项目路径" :
-                                                        testMode === 'codebase' && !gitInfo?.success ? "请先检测 Git 变更" :
-                                                            testMode === 'light' && !testIntent.trim() ? "将使用自动探索模式" :
-                                                                ""
-                                        }
-                                    >
-                                        <Sparkles className="w-3.5 h-3.5 mr-2 fill-current" />
-                                        {isLoadingPlan ? "分析中..." : "开始分析"}
-                                    </Button>
                                 </div>
                             </div>
                         </motion.div>
